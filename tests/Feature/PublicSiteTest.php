@@ -132,3 +132,10 @@ it('shows a branded 404 page with the site chrome', function () {
         ->where('site.site_name', 'MAN 2 Mojokerto')
         ->has('menus.header'));
 });
+
+test('sanitizer keeps editorial structure and drops scripts and foreign iframes', function () {
+    $html = clean('<h2>Visi</h2><table><tr><th>NPSN</th><td>1</td></tr></table><blockquote>q</blockquote><script>alert(1)</script><iframe src="https://evil.test"></iframe><a href="javascript:alert(1)">x</a>');
+
+    expect($html)->toContain('<h2>Visi</h2>')->toContain('<table>')->toContain('<blockquote>')
+        ->not->toContain('<script')->not->toContain('<iframe')->not->toContain('javascript:');
+});

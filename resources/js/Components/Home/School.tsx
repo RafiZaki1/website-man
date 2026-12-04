@@ -17,7 +17,9 @@ export function Services({ s }: { s: HomeSectionData<{ items: Service[] }> }) {
         <section aria-labelledby="services-title" className="bg-t py-14 sm:py-20">
             <div className="container-site grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
+                    <div className="lg:sticky lg:top-8">
                     <SectionHead id="services-title" kicker="Layanan" title={s.title} subtitle={s.subtitle} />
+                    </div>
                 </div>
                 <ul className="divide-y divide-d/15 border-y border-d/15 lg:col-span-8">
                     {s.data.items.map((it) => {

@@ -197,11 +197,16 @@ const initials = (name: string) => name.replace(/^(Drs?|Hj?|Ir|Dr)\.?\s+/i, '').
 
 export function StaffSection({ s }: { s: HomeSectionData<{ items: StaffItem[] }, Cfg> }) {
     const c = s.config;
+    // With only the head listed, a four-column grid leaves a wide hole; sit the list beside the heading instead.
+    const few = s.data.items.length < 3;
     return (
         <section aria-labelledby="staff-title" className="border-t border-ln py-14 sm:py-16">
-            <div className="container-site">
-                <SectionHead id="staff-title" kicker="Pendidik" title={s.title} action={{ label: c.more_label, url: c.more_url }} />
-                <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={few ? 'container-site grid items-center gap-8 lg:grid-cols-12' : 'container-site'}>
+                <div className={few ? 'lg:col-span-6' : undefined}>
+                    <SectionHead id="staff-title" kicker="Pendidik" title={s.title} action={few ? undefined : { label: c.more_label, url: c.more_url }} />
+                </div>
+                <div className={few ? 'lg:col-span-6' : undefined}>
+                <ul className={few ? 'grid gap-6' : 'mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'}>
                     {s.data.items.map((p) => (
                         <li key={p.name} className="flex items-center gap-4">
                             {p.photo ? (
@@ -216,7 +221,13 @@ export function StaffSection({ s }: { s: HomeSectionData<{ items: StaffItem[] },
                         </li>
                     ))}
                 </ul>
-                {s.data.items.length < 2 && c.empty_text && <p className="mt-8 border-l-2 border-a pl-4 text-m">{c.empty_text}</p>}
+                {few && c.empty_text && <p className="mt-6 border-l-2 border-a pl-4 text-m">{c.empty_text}</p>}
+                {few && c.more_label && c.more_url && (
+                    <p className="mt-4">
+                        <SmartLink href={c.more_url} className="link-more">{c.more_label}<Icon name="arrowRight" size={16} /></SmartLink>
+                    </p>
+                )}
+                </div>
             </div>
         </section>
     );
@@ -289,7 +300,7 @@ export function Agenda({ s }: { s: HomeSectionData<{ upcoming: Ev[]; past: Ev[] 
                     )}
                 </div>
                 {wa && (
-                    <aside aria-labelledby="contact-title" className="self-start rounded-sm border-2 border-d bg-w p-8 lg:col-span-4 lg:col-start-9">
+                    <aside aria-labelledby="contact-title" className="self-start rounded-md border border-ln border-t-4 border-t-a bg-w p-8 lg:col-span-4 lg:col-start-9">
                         <Icon name="whatsapp" size={32} className="text-p" />
                         <h3 id="contact-title" className="mt-4 font-serif text-2xl font-semibold">{c.contact_title}</h3>
                         <p className="mt-2 leading-relaxed text-m">{c.contact_text}</p>

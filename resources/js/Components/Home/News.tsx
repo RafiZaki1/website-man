@@ -83,7 +83,7 @@ export default function News({ s }: { s: HomeSectionData<Data, Cfg> }) {
                                                 <Link href={lead.url} className="after:absolute after:inset-0">{lead.title}</Link>
                                             </h3>
                                             {lead.excerpt && <p className="mt-4 line-clamp-5 leading-relaxed text-m">{lead.excerpt}</p>}
-                                            <p className="mt-auto pt-4 text-xs text-m">{lead.reading_minutes} menit baca</p>
+                                            <p className="mt-4 text-xs text-m">{lead.reading_minutes} menit baca</p>
                                         </div>
                                     </article>
                                 )}

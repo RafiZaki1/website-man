@@ -132,7 +132,7 @@ class ContentSeeder extends Seeder
             ['1948', 'Cikal bakal madrasah berdiri sebagai SGAI', 'Sejarah madrasah', '/profil#sejarah'],
             ['A', 'Akreditasi madrasah', 'Data institusi', '/halaman/profil-visi-misi'],
             ['214', 'Lulusan diterima PTN pada 2026', 'Berita Humas, 21 September 2026', $agenda ? route('posts.show', $agenda->slug, false) : null],
-            ['36', 'Standar pelayanan publik yang ditetapkan', 'SK Standar Pelayanan Publik', '/halaman/standar-pelayanan-publik'],
+            ['1.500+', 'Siswa aktif dalam 44 rombel, tahun ajaran 2025/2026', 'Radar Mojokerto, 28 Juli 2025', 'https://radarmojokerto.jawapos.com/pendidikan/826354819/man-2-mojokerto-antar-225-siswa-lolos-ptn-luar-negeri-dan-sekolah-kedinasan'],
         ];
         foreach ($rows as $i => [$value, $label, $source, $url]) {
             StatsItem::firstOrCreate(['label' => $label], ['value' => $value, 'source_label' => $source, 'source_url' => $url, 'sort' => $i]);

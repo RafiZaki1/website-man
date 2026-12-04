@@ -33,7 +33,7 @@ export function Hero({ s }: { s: HomeSectionData<{ cover: PostCard | null }, Cfg
     const cover = s.data.cover;
     return (
         <section aria-labelledby="hero-title" className="border-b border-ln">
-            <div className="container-site grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
+            <div className="container-site grid gap-10 py-10 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-14">
                 <div className="flex flex-col justify-center lg:col-span-7">
                     {c.kicker && <p className="kicker mb-6">{c.kicker}</p>}
                     <h1 id="hero-title" className="display text-balance">

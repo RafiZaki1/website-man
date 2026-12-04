@@ -79,22 +79,43 @@ class PageSeeder extends Seeder
             'zona-integritas' => [
                 'Zona Integritas',
                 'Pembangunan Zona Integritas di MAN 2 Mojokerto.',
-                '<p>[placeholder: penjelasan program Zona Integritas MAN 2 Mojokerto. Halaman ini kosong di situs lama dan perlu diisi oleh tim ZI madrasah.]</p>',
+                '<p>MAN 2 Mojokerto membangun Zona Integritas (ZI) untuk mewujudkan layanan yang bersih, cepat, dan akuntabel, dengan sasaran predikat Wilayah Bebas dari Korupsi (WBK) dan Wilayah Birokrasi Bersih dan Melayani (WBBM).</p>'
+                .'<h2>Perjalanan pembangunan ZI</h2><ul>'
+                .'<li><strong>Agustus 2022</strong>: madrasah menjadi pilot project pembangunan Zona Integritas satuan kerja di Kabupaten Mojokerto bersama Kantor Kemenag Kabupaten Mojokerto dan KUA Dlanggu, dengan sasaran WBK dan WBBM tahun 2023.</li>'
+                .'<li><strong>Februari 2025</strong>: pembinaan dari Kepala Kantor Kemenag Kabupaten Mojokerto dan sosialisasi persiapan ZI 2025 untuk seluruh guru dan karyawan.</li>'
+                .'<li><strong>April 2025</strong>: kepala madrasah bersama Tim Kerja ZI Area 6 mengikuti rapat koordinasi evaluasi pelayanan publik.</li>'
+                .'<li><strong>Desember 2025</strong>: madrasah menetapkan tiga Agen Perubahan Zona Integritas.</li>'
+                .'<li><strong>Mei 2026</strong>: Forum Kaur TU MAN/MTsN Mojokerto Raya melakukan studi tiru layanan PTSP terintegrasi ZI ke MAN Kota Surabaya.</li></ul>'
+                .'<h2>Enam area perubahan</h2><ol><li>Manajemen perubahan</li><li>Penataan tata laksana</li><li>Penataan sistem manajemen SDM</li><li>Penguatan akuntabilitas kinerja</li><li>Penguatan pengawasan</li><li>Peningkatan kualitas pelayanan publik</li></ol>'
+                .'<p>Masyarakat dapat menyampaikan pengaduan dan saran melalui layanan pengaduan di halaman <a href="/halaman/standar-pelayanan-publik">Standar Pelayanan Publik</a>.</p>'
+                .'<p>Sumber: <a href="https://man2mojokerto.sch.id/?s=zona+integritas">berita Humas MAN 2 Mojokerto</a>.</p>',
             ],
             'tentang-perpustakaan' => [
                 'Tentang Perpustakaan',
                 'Perpustakaan MAN 2 Mojokerto dan Taman Baca Digital.',
-                '<p>[placeholder: profil perpustakaan, jam layanan, dan tata tertib peminjaman. Halaman ini kosong di situs lama.]</p>',
+                '<p>Perpustakaan MAN 2 Mojokerto melayani siswa, guru, dan karyawan dengan koleksi cetak dan koleksi digital. Sejak 2021 perpustakaan mengembangkan layanan perpustakaan digital, yang dipaparkan dalam visitasi Madrasah Digital, dan kini dapat diakses melalui Taman Baca Digital dengan dua belas kategori bacaan.</p>'
+                .'<h2>Layanan</h2><ul><li>Peminjaman dan pengembalian buku (termasuk dalam 36 standar pelayanan publik madrasah)</li><li>Ruang baca dan referensi untuk tugas serta riset siswa</li><li>Taman Baca Digital: bacaan daring per kategori, dapat dibuka dari rumah</li><li>Informasi melalui majalah cetak, Majalah FAST digital, dan majalah dinding</li></ul>'
+                .'<h2>Catatan kegiatan</h2><ul><li><strong>2021</strong>: kepala perpustakaan mengikuti penyusunan modul pustakawan dan pelatihan digital library.</li><li><strong>Desember 2021</strong>: perpustakaan digital ditampilkan dalam visitasi Madrasah Digital.</li><li><strong>Juni 2022</strong>: perpustakaan menerima hibah buku dari Pemimpin Redaksi Media Guru.</li></ul>'
+                .'<p>[placeholder: jam layanan dan tata tertib peminjaman, mohon dilengkapi petugas perpustakaan.]</p>'
+                .'<p>Sumber: <a href="https://man2mojokerto.sch.id/?s=perpustakaan">berita Humas MAN 2 Mojokerto</a>.</p>',
             ],
             'mahad-fazat' => [
                 "Ma'had Fazat",
                 'Asrama santri MAN 2 Mojokerto.',
-                "<p>[placeholder: profil Ma'had Fazat, program, dan fasilitas asrama. Halaman ini kosong di situs lama.]</p>",
+                "<p>Ma'had Fazat adalah asrama santri MAN 2 Mojokerto, wujud program madrasah berbasis pesantren dalam program 5 M yang dicanangkan kepala madrasah. Gedung asrama dibangun melalui pembiayaan SBSN dan diresmikan pada Desember 2021.</p>"
+                ."<h2>Program santri</h2><ul><li><strong>Tahfidz Al-Qur'an</strong>: setoran hafalan terbimbing, dengan ujian terbuka tahfidz. Pada April 2023 ujian diikuti 41 siswa dengan hafalan 1 sampai 30 juz.</li><li><strong>Pengabdian masyarakat</strong>: diklat calon guru TPQ (Januari 2023) agar lulusan siap mengajar di lingkungannya.</li></ul>"
+                ."<h2>Fasilitas</h2><p>Gedung asrama santri dan aula Ma'had Fazat, yang juga dipakai untuk kegiatan madrasah dan Kemenag. Aula ini menjadi tempat berbagai acara seperti peluncuran Mojokerto Guyub (Juni 2023) dan pembinaan Zona Integritas (Februari 2025).</p>"
+                ."<p>[placeholder: kuota santri, biaya, dan alur pendaftaran asrama, mohon dilengkapi pengelola ma'had.]</p>"
+                ."<p>Sumber: <a href=\"https://man2mojokerto.sch.id/?s=mahad\">berita Humas MAN 2 Mojokerto</a>.</p>",
             ],
         ];
 
         foreach ($pages as $slug => [$title, $summary, $body]) {
-            Page::firstOrCreate(['slug' => $slug], ['title' => $title, 'summary' => $summary, 'body' => clean($body), 'meta_description' => $summary]);
+            $page = Page::firstOrCreate(['slug' => $slug], ['title' => $title, 'summary' => $summary, 'body' => clean($body), 'meta_description' => $summary]);
+            // Pages still holding the original empty-site placeholder get the researched text.
+            if (! $page->wasRecentlyCreated && str_contains($page->body, 'Halaman ini kosong di situs lama')) {
+                $page->update(['body' => clean($body)]);
+            }
         }
     }
 }
