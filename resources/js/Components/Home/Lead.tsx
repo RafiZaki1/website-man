@@ -11,12 +11,13 @@ type Cfg = Record<string, string | undefined>;
 export function AnnouncementBar({ s }: { s: HomeSectionData<{ title: string; body: string | null; url: string | null; url_label: string | null }> }) {
     const a = s.data;
     return (
-        <div className="bg-a text-d">
-            <div className="container-site flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5 text-sm">
-                <p className="font-semibold">{a.title}</p>
-                {a.body && <p className="hidden md:block">{a.body}</p>}
+        <div className="bg-t">
+            <div className="container-site flex flex-wrap items-center gap-x-4 gap-y-1 py-3 text-sm">
+                <span className="kicker shrink-0 text-xs">Pengumuman</span>
+                <p className="font-semibold text-d">{a.title}</p>
+                {a.body && <p className="hidden text-m xl:block">{a.body}</p>}
                 {a.url && (
-                    <SmartLink href={a.url} newTab={isExternal(a.url)} className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-d/40 underline-offset-4 hover:decoration-d sm:ml-auto">
+                    <SmartLink href={a.url} newTab={isExternal(a.url)} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-p underline decoration-a decoration-2 underline-offset-4 hover:text-d sm:ml-auto">
                         {a.url_label || a.title}
                         <Icon name="arrowRight" size={16} />
                     </SmartLink>
@@ -85,7 +86,7 @@ interface Stat { value: string; label: string; source_label: string | null; sour
 /** Facts strip. Every figure carries a link to where it comes from. */
 export function Stats({ s }: { s: HomeSectionData<{ items: Stat[] }> }) {
     return (
-        <section aria-label="Fakta madrasah" className="border-b border-ln bg-white">
+        <section aria-label="Fakta madrasah" className="border-b border-ln bg-w">
             <dl className="container-site grid grid-cols-2 lg:grid-cols-4">
                 {s.data.items.map((it, i) => (
                     <div key={it.label} className={`flex flex-col py-6 sm:py-8 ${i % 2 ? 'pl-5 sm:pl-8' : 'pr-5 sm:pr-8'} ${i % 2 ? 'border-l border-ln' : ''} ${i > 1 ? 'border-t border-ln lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l lg:pl-8' : ''}`}>

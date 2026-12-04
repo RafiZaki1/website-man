@@ -77,7 +77,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
                                 <span className="mr-1 text-sm text-m">Tahun</span>
                                 {[null, ...years].map((y) => (
                                     <button key={y ?? 'all'} type="button" aria-pressed={filters.tahun === y} onClick={() => go({ ...filters, tahun: y })}
-                                        className={`min-h-11 rounded-md border px-3 text-sm font-semibold ${filters.tahun === y ? 'border-p bg-p text-white' : 'border-ln bg-white text-d hover:border-p'}`}>
+                                        className={`min-h-11 rounded-md border px-3 text-sm font-semibold ${filters.tahun === y ? 'border-p bg-p text-white' : 'border-ln bg-w text-d hover:border-p'}`}>
                                         {y ?? 'Semua'}
                                     </button>
                                 ))}
@@ -94,7 +94,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
 
                     <div className={`transition-opacity ${loading ? 'opacity-50' : ''}`}>
                         {posts.data.length === 0 ? (
-                            <div className="mt-10 rounded-sm border border-dashed border-d/25 bg-white p-8">
+                            <div className="mt-10 rounded-sm border border-dashed border-d/25 bg-w p-8">
                                 <h2 className="font-serif text-2xl font-semibold">Belum ada berita yang cocok</h2>
                                 <p className="mt-2 text-m">Coba kata kunci lain, atau lihat semua berita tanpa filter.</p>
                                 <Link href="/berita" className="btn-primary mt-5">Lihat semua berita</Link>
@@ -133,7 +133,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
                                 const label = l.label.replace(/&laquo;|&raquo;/g, '').trim().replace('Previous', 'Sebelumnya').replace('Next', 'Berikutnya');
                                 return l.url ? (
                                     <Link key={i} href={l.url} preserveScroll={false} aria-current={l.active ? 'page' : undefined}
-                                        className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 text-sm font-semibold ${l.active ? 'border-p bg-p text-white' : 'border-ln bg-white text-d hover:border-p'}`}>
+                                        className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 text-sm font-semibold ${l.active ? 'border-p bg-p text-white' : 'border-ln bg-w text-d hover:border-p'}`}>
                                         {label}
                                     </Link>
                                 ) : (

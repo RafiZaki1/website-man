@@ -12,11 +12,12 @@
     --p: #0b5d4b;
     --a: #e3b94f;
     --d: #062f26;
-    --t: #e9f0ef;
-    --tl: #d8e5e2;
-    --ln: #dde8e6;
-    --m: #375851;
-    --g: #f3f5ee;
+    --t: #e9e4d1;
+    --tl: #dcd6be;
+    --ln: #d8cfb8;
+    --m: #3b523d;
+    --g: #f4f2e7;
+    --w: #fefcf6;
 }
 
 @layer base {
@@ -59,11 +60,11 @@
     }
 
     .btn-outline {
-        @apply btn border border-ln bg-white text-d hover:bg-t;
+        @apply btn border border-ln bg-w text-d hover:bg-t;
     }
 
     .field {
-        @apply block w-full rounded-md border-ln bg-white text-d shadow-sm placeholder:text-m focus:border-p focus:ring-p;
+        @apply block w-full rounded-md border-ln bg-w text-d shadow-sm placeholder:text-m focus:border-p focus:ring-p;
     }
 
     .label {
@@ -71,7 +72,7 @@
     }
 
     .card {
-        @apply rounded-lg border border-ln bg-white;
+        @apply rounded-lg border border-ln bg-w;
     }
 
     .btn-ghost-light {

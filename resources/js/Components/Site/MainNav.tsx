@@ -1,6 +1,7 @@
 import Icon from '@/Components/Icon';
 import SmartLink from '@/Components/Site/SmartLink';
 import type { MenuItem } from '@/types';
+import { usePage } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 /**
@@ -10,6 +11,18 @@ import { useEffect, useRef, useState } from 'react';
 export function DesktopNav({ items, label }: { items: MenuItem[]; label: string }) {
     const [open, setOpen] = useState<number[]>([]);
     const ref = useRef<HTMLElement>(null);
+    const url = usePage().url;
+    const path = url.split(/[?#]/)[0];
+    // A link with a query (e.g. /berita?kategori=ppdb) is current only on that exact listing.
+    const current = (href: string | null) => {
+        if (!href || /^https?:/.test(href)) return false;
+        if (href.includes('?')) return url === href;
+        const base = href.split('#')[0];
+        return base === '/' ? path === '/' : path === base || path.startsWith(base + '/');
+    };
+    const inBranch = (item: MenuItem): boolean => current(item.href) || item.children.some(inBranch);
+    // A dropdown is marked only when no plain top-level link already claims the page.
+    const topClaims = items.some((i) => !i.children.length && current(i.href));
 
     useEffect(() => {
         const onDoc = (e: MouseEvent) => {
@@ -35,7 +48,7 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
             const isOpen = open[depth] === item.id;
             const top = depth === 0;
             const base = top
-                ? 'flex min-h-12 items-center gap-1 px-3 text-sm font-semibold text-white hover:bg-d'
+                ? 'flex min-h-12 items-center gap-1 border-b-2 px-3 text-sm font-semibold text-d hover:border-a'
                 : 'flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm text-d hover:bg-t';
 
             return (
@@ -46,7 +59,7 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
                     {hasChildren ? (
                         <button
                             type="button"
-                            className={`${base} ${isOpen && top ? 'bg-d' : ''}`}
+                            className={`${base} ${top ? (isOpen || (!topClaims && inBranch(item)) ? 'border-a' : 'border-transparent') : ''}`}
                             aria-expanded={isOpen}
                             onClick={() => toggle(depth, item.id)}
                         >
@@ -54,15 +67,15 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
                             <Icon name={top ? 'chevronDown' : 'chevronRight'} size={16} />
                         </button>
                     ) : item.href ? (
-                        <SmartLink href={item.href} newTab={item.new_tab} className={base} onClick={() => setOpen([])}>
+                        <SmartLink href={item.href} newTab={item.new_tab} className={`${base} ${top ? (current(item.href) ? 'border-a' : 'border-transparent') : ''}`} aria-current={current(item.href) ? 'page' : undefined} onClick={() => setOpen([])}>
                             {item.label}
-                            {item.new_tab && <Icon name="external" size={14} className="opacity-70" />}
+                            {item.new_tab && <Icon name="external" size={14} className="text-m" />}
                         </SmartLink>
                     ) : null}
 
                     {hasChildren && isOpen && (
                         <ul
-                            className={`absolute z-40 min-w-64 rounded-md border border-ln bg-white py-1 shadow-lg ${
+                            className={`absolute z-40 min-w-64 rounded-md border border-ln bg-w py-1 shadow-lg ${
                                 top ? 'left-0 top-full' : 'left-full top-0 -mt-1'
                             }`}
                         >
@@ -81,8 +94,12 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
         });
 
     return (
-        <nav ref={ref} aria-label={label} className="hidden bg-p lg:block on-dark">
-            <ul className="container-site flex flex-wrap">{renderItems(items, 0)}</ul>
+        <nav ref={ref} aria-label={label} className="hidden bg-g lg:block">
+            <div className="container-site">
+                <div className="border-y border-d/15">
+                    <ul className="-mx-3 flex flex-wrap">{renderItems(items, 0)}</ul>
+                </div>
+            </div>
         </nav>
     );
 }

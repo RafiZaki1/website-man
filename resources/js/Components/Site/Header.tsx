@@ -23,10 +23,10 @@ export default function Header() {
     }, [drawer]);
 
     return (
-        <header className="border-b border-ln bg-white">
-            <div className="container-site flex min-h-20 items-center justify-between gap-4 py-3">
+        <header className="bg-g">
+            <div className="container-site flex min-h-20 items-center justify-between gap-6 py-4">
                 <SiteLogo />
-                <SearchForm className="hidden w-full max-w-md lg:flex" />
+                <SearchForm className="ml-auto hidden w-full max-w-xs lg:flex" />
                 <div className="flex shrink-0 items-center gap-2">
                     {ctaLabel && ctaUrl && (
                         <SmartLink href={ctaUrl} newTab={/^https?:/i.test(ctaUrl)} className="btn-accent hidden sm:inline-flex">
@@ -49,7 +49,7 @@ export default function Header() {
             <DesktopNav items={items} label={text('nav_label')} />
 
             {drawer && (
-                <div id="mobile-drawer" className="border-t border-ln bg-white lg:hidden">
+                <div id="mobile-drawer" className="border-t border-ln bg-g lg:hidden">
                     <div className="container-site space-y-3 py-4">
                         <SearchForm />
                         {ctaLabel && ctaUrl && (

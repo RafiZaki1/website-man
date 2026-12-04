@@ -14,18 +14,18 @@ interface Service { title: string; description: string | null; url: string; icon
 /** A directory, not a card grid: services read as rows like a contents page. */
 export function Services({ s }: { s: HomeSectionData<{ items: Service[] }> }) {
     return (
-        <section aria-labelledby="services-title" className="border-y border-ln bg-white py-14 sm:py-20">
+        <section aria-labelledby="services-title" className="bg-t py-14 sm:py-20">
             <div className="container-site grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
                     <SectionHead id="services-title" kicker="Layanan" title={s.title} subtitle={s.subtitle} />
                 </div>
-                <ul className="divide-y divide-ln border-y border-ln lg:col-span-8">
+                <ul className="divide-y divide-d/15 border-y border-d/15 lg:col-span-8">
                     {s.data.items.map((it) => {
                         const ext = isExternal(it.url);
                         return (
                             <li key={it.title}>
-                                <SmartLink href={it.url} newTab={ext} className="group grid min-h-11 grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-4 hover:bg-g sm:px-3">
-                                    <span className="flex h-10 w-10 items-center justify-center bg-t text-p">
+                                <SmartLink href={it.url} newTab={ext} className="group grid min-h-11 grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-4 hover:bg-w sm:px-3">
+                                    <span className="flex h-10 w-10 items-center justify-center bg-w text-p">
                                         <Icon name={(it.icon as IconName) || 'link'} size={22} />
                                     </span>
                                     <span className="min-w-0">
@@ -141,7 +141,7 @@ interface Programs { unggulan: { title: string; slug: string; description: strin
 export function ProgramsSection({ s }: { s: HomeSectionData<Programs, Cfg> }) {
     const c = s.config;
     return (
-        <section aria-labelledby="programs-title" className="bg-t py-14 sm:py-20">
+        <section aria-labelledby="programs-title" className="border-y border-ln py-14 sm:py-20">
             <div className="container-site">
                 <SectionHead id="programs-title" kicker="Program" title={s.title} subtitle={s.subtitle} action={{ label: 'Semua program', url: '/program' }} />
                 <h3 className="sr-only">{c.unggulan_title}</h3>
@@ -160,7 +160,7 @@ export function ProgramsSection({ s }: { s: HomeSectionData<Programs, Cfg> }) {
                     <div className="mt-10 flex flex-wrap items-center gap-x-2 gap-y-3">
                         <h3 className="mr-3 font-sans text-sm font-semibold text-m">{c.bidang_title}</h3>
                         {s.data.bidang.map((b) => (
-                            <Link key={b.slug} href={`/program#${b.slug}`} className="inline-flex min-h-11 items-center rounded-md border border-d/20 bg-white px-4 text-sm font-semibold text-d hover:border-p hover:text-p">
+                            <Link key={b.slug} href={`/program#${b.slug}`} className="inline-flex min-h-11 items-center rounded-md border border-d/20 bg-w px-4 text-sm font-semibold text-d hover:border-p hover:text-p">
                                 {b.title}
                             </Link>
                         ))}

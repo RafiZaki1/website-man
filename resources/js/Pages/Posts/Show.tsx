@@ -94,7 +94,7 @@ export default function PostShow({ post, related }: Props) {
             </article>
 
             {related.length > 0 && (
-                <section aria-labelledby="related-title" className="mt-16 border-t border-ln bg-white py-14">
+                <section aria-labelledby="related-title" className="mt-16 border-t border-ln bg-t py-14">
                     <div className="container-site">
                         <h2 id="related-title" className="h-section">Kabar lain</h2>
                         <div className="rail mt-8 sm:grid sm:grid-cols-3 sm:gap-6">

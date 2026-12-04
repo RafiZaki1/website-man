@@ -2,7 +2,7 @@
  * Mirror of App\Support\Theme so the admin colour picker can preview
  * the derived palette before saving.
  */
-export type Palette = Record<'p' | 'a' | 'd' | 't' | 'tl' | 'ln' | 'm' | 'g', string>;
+export type Palette = Record<'p' | 'a' | 'd' | 't' | 'tl' | 'ln' | 'm' | 'g' | 'w', string>;
 
 export function normalize(hex: string): string | null {
     const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
@@ -36,11 +36,12 @@ export function palette(primary: string, accent: string): Palette {
         p,
         a,
         d: mix(p, '#000000', 0.5),
-        t: mix(p, '#ffffff', 0.91),
-        tl: mix(p, '#ffffff', 0.84),
-        ln: mix(p, '#ffffff', 0.86),
-        m: mix(p, '#555555', 0.6),
-        g: mix(p, '#fdfbf5', 0.96),
+        t: mix(p, '#efe7d4', 0.975),
+        tl: mix(p, '#e5dbc3', 0.96),
+        ln: mix(p, '#ded3bb', 0.97),
+        m: mix(p, '#5b4b33', 0.6),
+        g: mix(p, '#f8f4e9', 0.985),
+        w: mix(p, '#fffdf7', 0.995),
     };
 }
 

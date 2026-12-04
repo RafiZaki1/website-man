@@ -23,12 +23,15 @@ class Theme
         return [
             'p' => $p,
             'a' => $a,
+            // Warm "paper" neutrals: each is a warm base with a trace of the primary,
+            // so every surface still belongs to the brand colour.
             'd' => static::mix($p, '#000000', 0.50),
-            't' => static::mix($p, '#ffffff', 0.91),
-            'tl' => static::mix($p, '#ffffff', 0.84),
-            'ln' => static::mix($p, '#ffffff', 0.86),
-            'm' => static::mix($p, '#555555', 0.60),
-            'g' => static::mix($p, '#fdfbf5', 0.96),
+            't' => static::mix($p, '#efe7d4', 0.975),
+            'tl' => static::mix($p, '#e5dbc3', 0.96),
+            'ln' => static::mix($p, '#ded3bb', 0.97),
+            'm' => static::mix($p, '#5b4b33', 0.60),
+            'g' => static::mix($p, '#f8f4e9', 0.985),
+            'w' => static::mix($p, '#fffdf7', 0.995),
         ];
     }
 

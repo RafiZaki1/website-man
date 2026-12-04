@@ -10,7 +10,7 @@ export default function Magazines({ magazines }: { magazines: Mag[] }) {
             <PageHeader title="Majalah FAST" kicker="Terbitan" summary="Majalah sekolah MAN 2 Mojokerto, dibaca langsung di peramban." crumbs={[{ label: 'Majalah' }]} />
             <div className="container-site py-12 sm:py-16">
                 {magazines.length === 0 ? (
-                    <p className="rounded-sm border border-dashed border-d/25 bg-white p-8 text-m">Belum ada edisi yang diterbitkan.</p>
+                    <p className="rounded-sm border border-dashed border-d/25 bg-w p-8 text-m">Belum ada edisi yang diterbitkan.</p>
                 ) : (
                     <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
                         {magazines.map((m) => {

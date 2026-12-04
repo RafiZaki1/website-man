@@ -7,7 +7,7 @@ export default function SearchForm({ className = '' }: { className?: string }) {
     const id = useId();
 
     return (
-        <form action="/cari" method="get" role="search" className={`flex ${className}`}>
+        <form action="/cari" method="get" role="search" className={`relative flex ${className}`}>
             <label htmlFor={id} className="sr-only">
                 {text('search_label')}
             </label>
@@ -16,10 +16,10 @@ export default function SearchForm({ className = '' }: { className?: string }) {
                 type="search"
                 name="q"
                 placeholder={text('search_placeholder')}
-                className="field min-h-11 rounded-r-none border-r-0"
+                className="field min-h-11 pr-12"
             />
-            <button type="submit" className="btn-primary rounded-l-none px-3" aria-label={text('search_label')}>
-                <Icon name="search" />
+            <button type="submit" className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-m hover:bg-t hover:text-p" aria-label={text('search_label')}>
+                <Icon name="search" size={18} />
             </button>
         </form>
     );

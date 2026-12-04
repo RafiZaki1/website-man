@@ -9,11 +9,12 @@ it('derives the palette from primary and accent', function () {
         'p' => '#0b5d4b',
         'a' => '#e3b94f',
         'd' => '#062f26', // 50% black
-        't' => '#e9f0ef', // 91% white
-        'tl' => '#d8e5e2', // 84% white
-        'ln' => '#dde8e6', // 86% white
-        'm' => '#375851', // 60% #555
-        'g' => '#f3f5ee', // 96% #fdfbf5
+        't' => '#e9e4d1', // 97.5% warm sand
+        'tl' => '#dcd6be', // 96% warm tan
+        'ln' => '#d8cfb8', // 97% warm rule
+        'm' => '#3b523d', // 60% warm brown
+        'g' => '#f4f2e7', // 98.5% paper
+        'w' => '#fefcf6', // 99.5% light paper
     ]);
 });
 
@@ -28,5 +29,5 @@ it('computes WCAG contrast ratios', function () {
 });
 
 it('renders css variables', function () {
-    expect(Theme::css(Theme::palette()))->toContain('--p:#0b5d4b')->toContain('--g:#f3f5ee');
+    expect(Theme::css(Theme::palette()))->toContain('--p:#0b5d4b')->toContain('--g:#f4f2e7');
 });

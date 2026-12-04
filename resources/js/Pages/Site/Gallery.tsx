@@ -35,7 +35,7 @@ export default function Gallery({ albums }: { albums: Album[] }) {
         <PublicLayout title="Galeri Kegiatan">
             <PageHeader title="Galeri Kegiatan" kicker="Galeri" summary="Dokumentasi kegiatan siswa dan madrasah dari liputan Humas." crumbs={[{ label: 'Galeri' }]} />
             <div className="container-site space-y-16 py-12 sm:py-16">
-                {albums.length === 0 && <p className="rounded-sm border border-dashed border-d/25 bg-white p-8 text-m">Belum ada album yang dipublikasikan.</p>}
+                {albums.length === 0 && <p className="rounded-sm border border-dashed border-d/25 bg-w p-8 text-m">Belum ada album yang dipublikasikan.</p>}
                 {albums.map((a, ai) => (
                     <section key={a.slug} id={a.slug} aria-labelledby={`${a.slug}-t`} className="scroll-mt-6">
                         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-d pb-3">

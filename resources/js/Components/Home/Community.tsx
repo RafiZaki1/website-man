@@ -57,7 +57,7 @@ export function Integrity({ s }: { s: HomeSectionData<{ services: { title: strin
 export function Mahad({ s }: { s: HomeSectionData<unknown, Cfg> }) {
     const c = s.config;
     return (
-        <section aria-labelledby="mahad-title" className="border-y border-ln bg-white">
+        <section aria-labelledby="mahad-title" className="bg-t">
             <div className="container-site grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                     <p className="kicker">Asrama</p>
@@ -170,7 +170,7 @@ export function Library({ s }: { s: HomeSectionData<{ items: LibCat[] }, Cfg> })
                     <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {items.map((it) => (
                             <li key={it.slug}>
-                                <SmartLink href={it.url || '/perpustakaan'} newTab={isExternal(it.url)} className="group flex min-h-14 items-stretch sm:min-h-[4.5rem] overflow-hidden rounded-sm border border-d/15 bg-white hover:border-p">
+                                <SmartLink href={it.url || '/perpustakaan'} newTab={isExternal(it.url)} className="group flex min-h-14 items-stretch sm:min-h-[4.5rem] overflow-hidden rounded-sm border border-d/15 bg-w hover:border-p">
                                     <span className="flex w-16 shrink-0 items-center justify-center border-r border-dashed border-d/25 font-serif text-lg font-semibold text-p">{it.code ?? '·'}</span>
                                     <span className="flex flex-1 items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-d group-hover:text-p">
                                         {it.name}
@@ -181,7 +181,7 @@ export function Library({ s }: { s: HomeSectionData<{ items: LibCat[] }, Cfg> })
                         ))}
                     </ul>
                 ) : (
-                    <div className="mt-8 rounded-sm border border-dashed border-d/25 bg-white p-6 text-m">
+                    <div className="mt-8 rounded-sm border border-dashed border-d/25 bg-w p-6 text-m">
                         <p>{c.empty_text}</p>
                         <button type="button" onClick={() => setQ('')} className="link-more mt-2">Tampilkan semua kategori</button>
                     </div>
@@ -267,29 +267,29 @@ export function Agenda({ s }: { s: HomeSectionData<{ upcoming: Ev[]; past: Ev[] 
     const { text } = useSite();
     const wa = text('whatsapp');
     return (
-        <section aria-labelledby="agenda-title" className="border-t border-ln bg-white py-14 sm:py-20">
+        <section aria-labelledby="agenda-title" className="bg-t py-14 sm:py-20">
             <div className="container-site grid gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                     <SectionHead id="agenda-title" kicker="Agenda" title={s.title} />
                     {s.data.upcoming.length ? (
-                        <ul className="mt-6 divide-y divide-ln border-y border-ln">{s.data.upcoming.map((e) => <EventRow key={e.title + e.starts_at} e={e} />)}</ul>
+                        <ul className="mt-6 divide-y divide-d/15 border-y border-d/15">{s.data.upcoming.map((e) => <EventRow key={e.title + e.starts_at} e={e} />)}</ul>
                     ) : (
                         <>
-                            <div className="mt-6 flex items-center gap-3 rounded-sm bg-g px-5 py-4 text-d">
+                            <div className="mt-6 flex items-center gap-3 rounded-sm bg-w px-5 py-4 text-d">
                                 <Icon name="calendar" className="shrink-0 text-p" />
                                 <p className="font-semibold">{c.empty_text}</p>
                             </div>
                             {s.data.past.length > 0 && (
                                 <>
                                     <h3 className="mt-8 font-sans text-sm font-semibold text-m">{c.past_label}</h3>
-                                    <ul className="mt-2 divide-y divide-ln border-y border-ln">{s.data.past.map((e) => <EventRow key={e.title + e.starts_at} e={e} muted />)}</ul>
+                                    <ul className="mt-2 divide-y divide-d/15 border-y border-d/15">{s.data.past.map((e) => <EventRow key={e.title + e.starts_at} e={e} muted />)}</ul>
                                 </>
                             )}
                         </>
                     )}
                 </div>
                 {wa && (
-                    <aside aria-labelledby="contact-title" className="self-start rounded-sm border-2 border-d p-8 lg:col-span-4 lg:col-start-9">
+                    <aside aria-labelledby="contact-title" className="self-start rounded-sm border-2 border-d bg-w p-8 lg:col-span-4 lg:col-start-9">
                         <Icon name="whatsapp" size={32} className="text-p" />
                         <h3 id="contact-title" className="mt-4 font-serif text-2xl font-semibold">{c.contact_title}</h3>
                         <p className="mt-2 leading-relaxed text-m">{c.contact_text}</p>
