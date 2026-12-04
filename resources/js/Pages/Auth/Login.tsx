@@ -29,7 +29,7 @@ export default function Login({
     };
 
     return (
-        <GuestLayout>
+        <GuestLayout title="Masuk ke panel admin" intro="Kelola berita, prestasi, galeri, agenda, dan pengaturan madrasah.">
             <Head title="Masuk" />
 
             {status && (
@@ -85,25 +85,22 @@ export default function Login({
                             }
                         />
                         <span className="ms-2 text-sm text-m">
-                            Ingat saya
+                            Ingat saya di perangkat ini
                         </span>
                     </label>
                 </div>
 
-                <div className="mt-4 flex items-center justify-end">
-                    {canResetPassword && (
-                        <Link
-                            href={route('password.request')}
-                            className="rounded-md text-sm text-m underline hover:text-d focus:outline-none focus:ring-2 focus:ring-p focus:ring-offset-2"
-                        >
+                <PrimaryButton className="mt-6 w-full" disabled={processing}>
+                    Masuk
+                </PrimaryButton>
+
+                {canResetPassword && (
+                    <p className="mt-4 text-center">
+                        <Link href={route('password.request')} className="text-sm font-semibold text-p underline decoration-a underline-offset-4 hover:text-d">
                             Lupa kata sandi?
                         </Link>
-                    )}
-
-                    <PrimaryButton className="ms-4" disabled={processing}>
-                        Masuk
-                    </PrimaryButton>
-                </div>
+                    </p>
+                )}
             </form>
         </GuestLayout>
     );
