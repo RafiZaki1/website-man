@@ -5,7 +5,6 @@ namespace App\Support;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Cached key/value access to the settings table.
@@ -73,7 +72,8 @@ class Settings
             return $path;
         }
 
-        return Storage::disk('public')->url($path);
+        // Root-relative, so the same page works on any host (local, tunnel, production).
+        return '/storage/'.ltrim($path, '/');
     }
 
     public static function flush(): void

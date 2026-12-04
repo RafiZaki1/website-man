@@ -13,6 +13,9 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             SettingSeeder::class,
             MenuSeeder::class,
+            ContentSeeder::class,
+            PageSeeder::class,
+            HomeSectionSeeder::class,
         ]);
     }
 }

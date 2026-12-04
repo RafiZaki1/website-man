@@ -1,14 +1,18 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Models\Menu;
+use App\Support\Settings;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -32,4 +36,22 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
+
+        // Branded error pages for visitors. In debug mode a 500 keeps Laravel's stack trace.
+        $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
+            $status = $response->getStatusCode();
+            $branded = in_array($status, [403, 404, 419, 429, 503], true) || ($status >= 500 && ! config('app.debug'));
+            if (! $branded || $request->expectsJson() || $request->is('admin/*')) {
+                return $response;
+            }
+
+            // A 404 for an unknown URL never reaches the web middleware, so the shared props are passed here.
+            return Inertia::render('Error', [
+                'status' => $status,
+                'auth' => ['user' => null],
+                'site' => Settings::public(),
+                'menus' => Menu::tree(),
+                'flash' => [],
+            ])->toResponse($request)->setStatusCode($status);
+        });
     })->create();

@@ -25,10 +25,10 @@ class MenuSeeder extends Seeder
                 ['Profil, Visi & Misi', '/halaman/profil-visi-misi'],
                 ['Program Madrasah', '/program', [
                     ['Program Unggulan', '/program#unggulan'],
-                    ['Bidang Kesiswaan', '/program#kesiswaan'],
-                    ['Bidang Sarana dan Prasarana', '/program#sarana-prasarana'],
-                    ['Bidang Kurikulum', '/program#kurikulum'],
-                    ['Bidang Humas', '/program#humas'],
+                    ['Bidang Kesiswaan', '/program#bidang-kesiswaan'],
+                    ['Bidang Sarana dan Prasarana', '/program#bidang-sarana-dan-prasarana'],
+                    ['Bidang Kurikulum', '/program#bidang-kurikulum'],
+                    ['Bidang Humas', '/program#bidang-humas'],
                 ]],
                 ['Guru & Tendik', '/guru'],
                 ['Alumni', '/alumni'],
@@ -37,15 +37,14 @@ class MenuSeeder extends Seeder
             ['Prestasi', '/prestasi'],
             ['Zona Integritas', '/halaman/zona-integritas'],
             ['Pelayanan', null, [
-                ['Standar Pelayanan Publik', '/pelayanan/standar'],
-                ['Persuratan', '/pelayanan/persuratan'],
-                ['Survei Layanan Publik', '/pelayanan/survei'],
-                ['Hasil Survei Pelayanan', '/pelayanan/hasil-survei'],
+                ['Standar Pelayanan Publik', '/halaman/standar-pelayanan-publik'],
+                ['Persuratan', 'https://man2mojokerto.sch.id/persuratan/', [], true],
+                ['Survei Layanan Publik', 'https://man2mojokerto.sch.id/elementor-11228/', [], true],
+                ['Hasil Survei Pelayanan', 'https://man2mojokerto.sch.id/hasil-survei-pelayanan-man-2-mojokerto/', [], true],
                 ['Dumas', null, [
-                    ['Pengaduan', '/pelayanan/pengaduan'],
-                    ['Aduan Intern (WBS)', '/pelayanan/wbs'],
-                    ['Saran', '/pelayanan/saran'],
-                    ['SP4N LAPOR!', 'https://lapor.go.id/', [], true],
+                    ['Pengaduan (SP4N LAPOR!)', 'https://lapor.go.id/', [], true],
+                    ['Aduan Intern (WBS)', 'https://man2mojokerto.sch.id/aduan-intern-wbs/', [], true],
+                    ['Saran', 'https://forms.gle/YBeZraPnSg2S9eY98', [], true],
                 ]],
             ]],
             ['PPDB', null, [
@@ -55,7 +54,7 @@ class MenuSeeder extends Seeder
             ["Ma'had/Asrama", null, [
                 ["Tentang Ma'had Fazat", '/mahad'],
                 ["Berita Ma'had", '/berita?kategori=mahad'],
-                ["Galeri Ma'had", '/galeri?album=mahad'],
+                ["Galeri Ma'had", '/galeri'],
                 ["Pendaftaran Ma'had/Asrama", 'https://tinyurl.com/PENDAFTARANASRAMAMAN2MOJOKERTO', [], true],
             ]],
             ['Galeri', '/galeri'],
@@ -77,8 +76,8 @@ class MenuSeeder extends Seeder
         ];
 
         $topbar = [
-            ['Pengaduan', '/pelayanan/pengaduan'],
-            ['Survei Layanan', '/pelayanan/survei'],
+            ['Pengaduan', 'https://lapor.go.id/', [], true],
+            ['Survei Layanan', 'https://man2mojokerto.sch.id/elementor-11228/', [], true],
         ];
 
         $this->insert($header, 'header');

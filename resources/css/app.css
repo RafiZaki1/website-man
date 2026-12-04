@@ -1,4 +1,6 @@
-@import '@fontsource-variable/fraunces/index.css';
+/* Optical-size axis: display cuts for big headlines, sturdier text cuts for small headings. */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
 @import '@fontsource-variable/plus-jakarta-sans/index.css';
 
 @tailwind base;
@@ -70,6 +72,109 @@
 
     .card {
         @apply rounded-lg border border-ln bg-white;
+    }
+
+    .btn-ghost-light {
+        @apply btn border border-white/40 text-white hover:bg-white/10;
+    }
+
+    /* Identity motif: a short gold rule before a small label, like a magazine section slug. */
+    .kicker {
+        @apply flex items-center gap-3 font-sans text-sm font-semibold text-p;
+    }
+    .kicker::before {
+        content: '';
+        @apply block h-[2px] w-8 shrink-0 bg-a;
+    }
+    .on-dark .kicker,
+    .kicker-light {
+        @apply text-a;
+    }
+
+    .display {
+        @apply font-serif font-semibold leading-[1.02] tracking-[-0.02em] text-d;
+        font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.25rem);
+    }
+
+    .h-section {
+        @apply font-serif text-3xl font-semibold leading-tight tracking-[-0.01em] sm:text-4xl;
+    }
+
+    .link-more {
+        @apply inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-p underline decoration-a decoration-2 underline-offset-[6px] hover:text-d;
+    }
+    .on-dark .link-more {
+        @apply text-white hover:text-a;
+    }
+
+    /* Story card hover: the title underlines instead of the card lifting. */
+    .story:hover .story-title,
+    .story:focus-visible .story-title {
+        @apply underline decoration-a decoration-2 underline-offset-4;
+    }
+    .story img {
+        @apply transition-transform duration-300;
+    }
+    .story:hover img {
+        transform: scale(1.02);
+    }
+
+    /* Horizontal rail that snaps on touch screens and becomes a grid on desktop. */
+    .rail {
+        @apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0;
+        scrollbar-width: thin;
+    }
+    .rail > * {
+        @apply w-[72%] shrink-0 snap-start sm:w-auto;
+    }
+
+    /* Article body (HTML from the editor, already purified on save). */
+    .prose-article {
+        @apply max-w-[68ch] break-words text-[1.0625rem] leading-[1.8] text-d;
+    }
+    .prose-article > * + * {
+        @apply mt-5;
+    }
+    .prose-article h2 {
+        @apply mt-10 font-serif text-2xl font-semibold;
+    }
+    .prose-article h3 {
+        @apply mt-8 font-serif text-xl font-semibold;
+    }
+    .prose-article a {
+        @apply font-medium text-p underline decoration-a underline-offset-4;
+    }
+    .prose-article ul {
+        @apply list-disc space-y-2 pl-6;
+    }
+    .prose-article ol {
+        @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-p;
+    }
+    .prose-article blockquote {
+        @apply border-l-2 border-a pl-5 font-serif text-xl italic text-d;
+    }
+    /* Wide tables scroll inside the column instead of widening the page on phones. */
+    .prose-article table {
+        @apply block w-full max-w-full overflow-x-auto border-collapse text-left text-base;
+    }
+    .prose-article th,
+    .prose-article td {
+        @apply border-b border-ln py-2.5 pr-4 align-top;
+    }
+    .prose-article th {
+        @apply w-40 font-semibold text-m;
+    }
+    .prose-article > p:first-child::first-letter {
+        @apply float-left mr-2 mt-1 font-serif text-[3.4rem] font-semibold leading-[0.85] text-p;
+    }
+}
+
+@layer base {
+    a, button, summary, select, label[for], [role='tab'], input[type='checkbox'], input[type='radio'] {
+        cursor: pointer;
+    }
+    button:disabled {
+        cursor: not-allowed;
     }
 }
 

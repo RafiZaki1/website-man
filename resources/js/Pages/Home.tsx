@@ -1,19 +1,38 @@
+import { AlumniSection, Agenda, GallerySection, Integrity, Library, Mahad, StaffSection } from '@/Components/Home/Community';
+import { AnnouncementBar, Hero, Stats } from '@/Components/Home/Lead';
+import News from '@/Components/Home/News';
+import { Achievements, Profile, ProgramsSection, Services } from '@/Components/Home/School';
 import PublicLayout from '@/Layouts/PublicLayout';
-import { useSite } from '@/lib/site';
+import type { HomeSectionData } from '@/types';
+import type { ComponentType } from 'react';
 
-/** Stage 1 placeholder; replaced by home_sections in stage 3. All text comes from settings. */
-export default function Home() {
-    const { text } = useSite();
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const SECTIONS: Record<string, ComponentType<{ s: any }>> = {
+    announcement: AnnouncementBar,
+    hero: Hero,
+    stats: Stats,
+    news: News,
+    services: Services,
+    achievements: Achievements,
+    profile: Profile,
+    programs: ProgramsSection,
+    integrity: Integrity,
+    mahad: Mahad,
+    gallery: GallerySection,
+    library: Library,
+    staff: StaffSection,
+    alumni: AlumniSection,
+    agenda: Agenda,
+};
 
+/** Sections, their order and their copy come from home_sections; unknown keys are skipped. */
+export default function Home({ sections }: { sections: HomeSectionData[] }) {
     return (
         <PublicLayout>
-            <section className="bg-t">
-                <div className="container-site py-16 sm:py-24">
-                    <p className="text-sm font-semibold uppercase tracking-wider text-p">{text('site_full_name')}</p>
-                    <h1 className="mt-3 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">{text('home_intro_title')}</h1>
-                    <p className="mt-5 max-w-2xl text-lg text-m">{text('home_intro_text')}</p>
-                </div>
-            </section>
+            {sections.map((s) => {
+                const C = SECTIONS[s.key];
+                return C ? <C key={s.key} s={s} /> : null;
+            })}
         </PublicLayout>
     );
 }

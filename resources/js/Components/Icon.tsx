@@ -22,6 +22,19 @@ const paths = {
     logout: <><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4" /><path d="M10 16l-4-4 4-4M6 12h10" /></>,
     grid: <><rect x="4" y="4" width="7" height="7" rx="1" /><rect x="13" y="4" width="7" height="7" rx="1" /><rect x="4" y="13" width="7" height="7" rx="1" /><rect x="13" y="13" width="7" height="7" rx="1" /></>,
     globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></>,
+    // Service icons, each drawn for the service it labels.
+    register: <><path d="M14 3H6v18h12V7Z" /><path d="M14 3v4h4" /><path d="M9 12h6M9 16h4" /></>,
+    book: <><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4Z" /><path d="M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6Z" /></>,
+    clipboard: <><path d="M8 4h8v3H8Z" /><path d="M8 5.5H5V21h14V5.5h-3" /><path d="m9 14 2 2 4-4" /></>,
+    shield: <><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z" /><path d="m9 12 2 2 4-4" /></>,
+    magazine: <><path d="M5 3h12v18H5Z" /><path d="M8 7h6M8 11h6M8 15h3" /><path d="M17 6h2v15H8" /></>,
+    database: <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6" /><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></>,
+    calendar: <><path d="M4 6h16v15H4Z" /><path d="M4 10h16M9 3v5M15 3v5" /></>,
+    arrowRight: <path d="M4 12h15m-5-6 6 6-6 6" />,
+    arrowLeft: <path d="M20 12H5m5-6-6 6 6 6" />,
+    image: <><path d="M3 5h18v14H3Z" /><path d="m3 16 5-5 4 4 3-3 6 6" /><circle cx="15.5" cy="9" r="1.5" /></>,
+    link: <><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>,
+    whatsapp: <><path d="M4 20l1.4-4.2A8 8 0 1 1 8.6 19Z" /><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1a4 4 0 0 1-2-2l1-1-1-2Z" /></>,
 } as const;
 
 export type IconName = keyof typeof paths;
@@ -31,8 +44,8 @@ interface Props extends SVGProps<SVGSVGElement> {
     size?: number;
 }
 
-/** Stroke icon. Decorative by default; pass aria-label to expose it. */
-export default function Icon({ name, size = 20, strokeWidth = 1.75, ...rest }: Props) {
+/** Stroke icon with square caps (a printed, editorial line rather than the rounded app-icon look). Decorative by default; pass aria-label to expose it. */
+export default function Icon({ name, size = 20, strokeWidth = 1.6, ...rest }: Props) {
     const labelled = 'aria-label' in rest;
     return (
         <svg
@@ -42,8 +55,8 @@ export default function Icon({ name, size = 20, strokeWidth = 1.75, ...rest }: P
             fill="none"
             stroke="currentColor"
             strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            strokeLinecap="square"
+            strokeLinejoin="miter"
             aria-hidden={labelled ? undefined : true}
             role={labelled ? 'img' : undefined}
             focusable="false"

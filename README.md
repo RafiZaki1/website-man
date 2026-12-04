@@ -164,8 +164,18 @@ Set `APP_URL=https://man2mojokerto.sch.id`, lalu daftarkan proxy Cloudflare di `
 ## Tahapan
 
 - [x] Tahap 1: setup, tema, layout, pengaturan
-- [ ] Tahap 2: model, migrasi, seeder, CRUD admin (termasuk menu dan section beranda)
-- [ ] Tahap 3: beranda dinamis, berita, guru, alumni, galeri
+- [ ] Tahap 2: model, migrasi, seeder, CRUD admin (termasuk menu dan section beranda). Model, migrasi, dan seeder selesai; CRUD admin belum.
+- [x] Tahap 3: beranda dinamis, berita, guru, alumni, galeri (desain editorial, branch `redesign-beranda`)
 - [ ] Tahap 4: layanan, Ma'had, perpustakaan, pengaduan, halaman dinamis
 - [ ] Tahap 5: chatbot, pencarian, penghitung pengunjung, cache
 - [ ] Tahap 6: impor berita WordPress, SEO, test, optimasi
+
+## Konten awal dan desain beranda
+
+Seeder mengisi konten asli dari situs lama man2mojokerto.sch.id (WordPress REST API): 60 berita dan prestasi terbaru beserta posternya (`database/seeders/data/`), halaman sambutan, profil, sejarah, dan standar pelayanan, 10 agenda, 4 edisi Majalah FAST, dan 12 kategori Taman Baca Digital. Bagian yang di situs lama memang kosong (deskripsi program, Zona Integritas, profil Ma'had dan perpustakaan, direktori guru, alumni) diisi penanda `[... belum tersedia]` atau disembunyikan, tidak dikarang.
+
+Beranda dirakit dari tabel `home_sections`: urutan, judul, subjudul, dan teks tombol diatur dari sana. Section yang datanya kosong (misalnya alumni) tidak ditampilkan. Setiap angka di strip fakta wajib punya tautan sumber.
+
+Arah desain: editorial seperti sampul majalah. Fraunces untuk judul, Plus Jakarta Sans untuk teks, garis emas pendek sebelum label kecil sebagai motif, dan poster berita dipertahankan dalam rasio 4:5 karena hampir semua poster Humas berformat Instagram.
+
+URL media disimpan relatif (`/storage/...`) supaya situs jalan di domain mana pun.

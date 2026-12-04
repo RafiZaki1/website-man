@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Initial values. Facts come from man2mojokerto.sch.id (read 2026-12-04);
@@ -18,7 +19,7 @@ class SettingSeeder extends Seeder
                 ['site_name', 'MAN 2 Mojokerto', 'text', 'Nama situs (singkat)'],
                 ['site_full_name', 'Madrasah Aliyah Negeri 2 Mojokerto', 'text', 'Nama lengkap madrasah'],
                 ['site_tagline', 'Terwujudnya Lingkungan Belajar Berprestasi dan Islami', 'text', 'Tagline'],
-                ['logo', null, 'image', 'Logo', 'PNG, WebP atau SVG. Kosong = nama situs ditampilkan sebagai teks.'],
+                ['logo', $this->bundledLogo(), 'image', 'Logo', 'PNG, WebP atau SVG. Kosong = nama situs ditampilkan sebagai teks.'],
                 ['favicon', null, 'image', 'Favicon', 'PNG/ICO/SVG persegi, minimal 64x64.'],
                 ['npsn', '60728127', 'text', 'NPSN'],
                 ['nss', '131135160001', 'text', 'NSS'],
@@ -85,5 +86,17 @@ class SettingSeeder extends Seeder
                 ]);
             }
         }
+    }
+
+    /** Official logo (downloaded from man2mojokerto.sch.id) copied to the public disk. */
+    protected function bundledLogo(): ?string
+    {
+        $source = database_path('seeders/data/images/logo-man2-mojokerto.png');
+        if (! is_file($source)) {
+            return null;
+        }
+        Storage::disk('public')->put('settings/logo-man2-mojokerto.png', file_get_contents($source));
+
+        return 'settings/logo-man2-mojokerto.png';
     }
 }

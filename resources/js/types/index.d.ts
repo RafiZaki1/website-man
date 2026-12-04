@@ -33,3 +33,35 @@ export type PageProps<
         error?: string | null;
     };
 };
+
+export interface PostCard {
+    id: number;
+    title: string;
+    slug: string;
+    url: string;
+    excerpt: string | null;
+    image: string | null;
+    image_width: number | null;
+    image_height: number | null;
+    category: { name: string; slug: string } | null;
+    published_at: string | null;
+    reading_minutes: number;
+}
+
+export interface Paginated<T> {
+    data: T[];
+    current_page: number;
+    last_page: number;
+    total: number;
+    links: { url: string | null; label: string; active: boolean }[];
+    prev_page_url: string | null;
+    next_page_url: string | null;
+}
+
+export interface HomeSectionData<D = Record<string, unknown>, C = Record<string, unknown>> {
+    key: string;
+    title: string | null;
+    subtitle: string | null;
+    config: C;
+    data: D;
+}

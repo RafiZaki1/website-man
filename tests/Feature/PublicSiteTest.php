@@ -1,0 +1,134 @@
+<?php
+
+use App\Models\Category;
+use App\Models\HomeSection;
+use App\Models\Menu;
+use App\Models\Page;
+use App\Models\Post;
+use App\Support\PublicCache;
+use App\Support\Settings;
+use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
+
+beforeEach(function () {
+    Storage::fake('public');
+    $this->seed();
+    Settings::flush();
+    PublicCache::flush();
+});
+
+it('renders home sections in the configured order and drops empty ones', function () {
+    $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('Home')
+        ->where('sections.0.key', 'announcement')
+        ->where('sections.1.key', 'hero')
+        ->where('sections.1.data.cover.title', fn ($t) => str_contains($t, 'Kurikulum Berbasis Cinta'))
+        ->where('sections', fn ($s) => ! collect($s)->contains('key', 'alumni')));
+});
+
+it('hides a section the admin switched off', function () {
+    HomeSection::where('key', 'stats')->update(['is_active' => false]);
+    PublicCache::flush();
+
+    $this->get('/')->assertInertia(fn (Assert $page) => $page
+        ->where('sections', fn ($s) => ! collect($s)->contains('key', 'stats')));
+});
+
+it('every stat on the home page names its source', function () {
+    $this->get('/')->assertInertia(fn (Assert $page) => $page->where('sections', function ($s) {
+        $stats = collect($s)->firstWhere('key', 'stats');
+
+        return collect($stats['data']['items'])->every(fn ($i) => $i['source_label'] && $i['source_url']);
+    }));
+});
+
+it('lists, filters and searches news', function () {
+    $this->get('/berita')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('Posts/Index')
+        ->where('posts.total', 60)
+        ->has('posts.data', 13));
+
+    $this->get('/berita?kategori=prestasi')->assertInertia(fn (Assert $page) => $page
+        ->where('posts.total', 16)
+        ->where('posts.data', fn ($d) => collect($d)->every(fn ($p) => $p['category']['slug'] === 'prestasi')));
+
+    $this->get('/berita?q=Wushu')->assertInertia(fn (Assert $page) => $page
+        ->where('posts.data', fn ($d) => count($d) > 0 && collect($d)->every(fn ($p) => stripos($p['title'].$p['excerpt'], 'wushu') !== false)));
+
+    $this->get('/berita?q=tidakadayangcocok')->assertInertia(fn (Assert $page) => $page->where('posts.total', 0));
+});
+
+it('rejects an invalid year filter', function () {
+    $this->get('/berita?tahun=abc')->assertSessionHasErrors('tahun');
+});
+
+it('shows a published post and counts one view per session', function () {
+    $post = Post::published()->first();
+
+    $this->get("/berita/{$post->slug}")->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('Posts/Show')
+        ->where('post.title', $post->title)
+        ->has('related'));
+    $this->get("/berita/{$post->slug}");
+
+    expect($post->fresh()->views)->toBe($post->views + 1);
+});
+
+it('returns 404 for drafts and future posts', function () {
+    $cat = Category::first();
+    Post::create(['category_id' => $cat->id, 'title' => 'Draf', 'slug' => 'draf-uji', 'status' => 'draft', 'published_at' => now()->subDay()]);
+    Post::create(['category_id' => $cat->id, 'title' => 'Nanti', 'slug' => 'nanti-uji', 'status' => 'scheduled', 'published_at' => now()->addDay()]);
+
+    $this->get('/berita/draf-uji')->assertNotFound();
+    $this->get('/berita/nanti-uji')->assertNotFound();
+    $this->get('/berita/tidak-ada')->assertNotFound();
+});
+
+it('redirects the old achievements path and the header search', function () {
+    $this->get('/prestasi')->assertRedirect('/berita?kategori=prestasi');
+    $this->get('/cari?q=osn')->assertRedirect('/berita?q=osn');
+});
+
+it('renders every public page', function (string $url, string $component) {
+    $this->get($url)->assertOk()->assertInertia(fn (Assert $page) => $page->component($component));
+})->with([
+    ['/profil', 'Site/Profile'],
+    ['/program', 'Site/Programs'],
+    ['/galeri', 'Site/Gallery'],
+    ['/majalah', 'Site/Magazines'],
+    ['/perpustakaan', 'Site/Library'],
+    ['/guru', 'Site/Staff'],
+    ['/alumni', 'Site/Alumni'],
+    ['/mahad', 'Site/Mahad'],
+    ['/halaman/sejarah', 'Site/Page'],
+    ['/halaman/standar-pelayanan-publik', 'Site/Page'],
+]);
+
+it('hides unpublished pages', function () {
+    Page::where('slug', 'sejarah')->update(['is_published' => false]);
+
+    $this->get('/halaman/sejarah')->assertNotFound();
+});
+
+it('serves media as root-relative paths so any host works', function () {
+    expect(Settings::url('posts/a.webp'))->toBe('/storage/posts/a.webp')
+        ->and(Settings::url('https://x.test/a.png'))->toBe('https://x.test/a.png');
+});
+
+it('keeps internal menu links pointing at routes that exist', function () {
+    $urls = Menu::pluck('url')->filter(fn ($u) => $u && str_starts_with($u, '/'))->unique();
+
+    foreach ($urls as $url) {
+        $path = strtok($url, '#');
+        $status = $this->get($path)->status();
+        expect(in_array($status, [200, 302], true))->toBeTrue("{$url} returned {$status}");
+    }
+});
+
+it('shows a branded 404 page with the site chrome', function () {
+    $this->get('/alamat-yang-tidak-ada')->assertNotFound()->assertInertia(fn (Assert $page) => $page
+        ->component('Error')
+        ->where('status', 404)
+        ->where('site.site_name', 'MAN 2 Mojokerto')
+        ->has('menus.header'));
+});
