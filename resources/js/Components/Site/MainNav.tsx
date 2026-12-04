@@ -1,0 +1,145 @@
+import Icon from '@/Components/Icon';
+import SmartLink from '@/Components/Site/SmartLink';
+import type { MenuItem } from '@/types';
+import { useEffect, useRef, useState } from 'react';
+
+/**
+ * Desktop navigation bar. Dropdowns open on click/Enter (no hover, so a click never fights a hover),
+ * close on Escape or outside click. Nested levels fly out to the right.
+ */
+export function DesktopNav({ items, label }: { items: MenuItem[]; label: string }) {
+    const [open, setOpen] = useState<number[]>([]);
+    const ref = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const onDoc = (e: MouseEvent) => {
+            if (ref.current && !ref.current.contains(e.target as Node)) setOpen([]);
+        };
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setOpen([]);
+        };
+        document.addEventListener('mousedown', onDoc);
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('mousedown', onDoc);
+            document.removeEventListener('keydown', onKey);
+        };
+    }, []);
+
+    const toggle = (depth: number, id: number) =>
+        setOpen((prev) => (prev[depth] === id ? prev.slice(0, depth) : [...prev.slice(0, depth), id]));
+
+    const renderItems = (list: MenuItem[], depth: number) =>
+        list.map((item) => {
+            const hasChildren = item.children.length > 0;
+            const isOpen = open[depth] === item.id;
+            const top = depth === 0;
+            const base = top
+                ? 'flex min-h-12 items-center gap-1 px-3 text-sm font-semibold text-white hover:bg-d'
+                : 'flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm text-d hover:bg-t';
+
+            return (
+                <li
+                    key={item.id}
+                    className="relative"
+                >
+                    {hasChildren ? (
+                        <button
+                            type="button"
+                            className={`${base} ${isOpen && top ? 'bg-d' : ''}`}
+                            aria-expanded={isOpen}
+                            onClick={() => toggle(depth, item.id)}
+                        >
+                            {item.label}
+                            <Icon name={top ? 'chevronDown' : 'chevronRight'} size={16} />
+                        </button>
+                    ) : item.href ? (
+                        <SmartLink href={item.href} newTab={item.new_tab} className={base} onClick={() => setOpen([])}>
+                            {item.label}
+                            {item.new_tab && <Icon name="external" size={14} className="opacity-70" />}
+                        </SmartLink>
+                    ) : null}
+
+                    {hasChildren && isOpen && (
+                        <ul
+                            className={`absolute z-40 min-w-64 rounded-md border border-ln bg-white py-1 shadow-lg ${
+                                top ? 'left-0 top-full' : 'left-full top-0 -mt-1'
+                            }`}
+                        >
+                            {item.href && (
+                                <li>
+                                    <SmartLink href={item.href} newTab={item.new_tab} className="flex min-h-11 items-center px-4 py-2 text-sm font-semibold text-p hover:bg-t">
+                                        {item.label}
+                                    </SmartLink>
+                                </li>
+                            )}
+                            {renderItems(item.children, depth + 1)}
+                        </ul>
+                    )}
+                </li>
+            );
+        });
+
+    return (
+        <nav ref={ref} aria-label={label} className="hidden bg-p lg:block on-dark">
+            <ul className="container-site flex flex-wrap">{renderItems(items, 0)}</ul>
+        </nav>
+    );
+}
+
+/** Mobile navigation: accordion list inside the drawer. */
+export function MobileNav({ items, label, onNavigate }: { items: MenuItem[]; label: string; onNavigate: () => void }) {
+    const [open, setOpen] = useState<Record<number, boolean>>({});
+
+    const render = (list: MenuItem[], depth: number) => (
+        <ul className={depth ? 'border-l border-ln ml-4' : ''}>
+            {list.map((item) => {
+                const hasChildren = item.children.length > 0;
+                const isOpen = !!open[item.id];
+                return (
+                    <li key={item.id}>
+                        {hasChildren ? (
+                            <>
+                                <button
+                                    type="button"
+                                    aria-expanded={isOpen}
+                                    onClick={() => setOpen((o) => ({ ...o, [item.id]: !o[item.id] }))}
+                                    className="flex min-h-12 w-full items-center justify-between px-4 text-left font-semibold text-d"
+                                >
+                                    {item.label}
+                                    <Icon name="chevronDown" size={18} className={isOpen ? 'rotate-180' : ''} />
+                                </button>
+                                {isOpen && (
+                                    <>
+                                        {item.href && (
+                                            <SmartLink href={item.href} newTab={item.new_tab} onClick={onNavigate} className="ml-4 flex min-h-11 items-center px-4 text-p">
+                                                {item.label}
+                                            </SmartLink>
+                                        )}
+                                        {render(item.children, depth + 1)}
+                                    </>
+                                )}
+                            </>
+                        ) : item.href ? (
+                            <SmartLink
+                                href={item.href}
+                                newTab={item.new_tab}
+                                onClick={onNavigate}
+                                className="flex min-h-12 items-center gap-2 px-4 text-d"
+                            >
+                                {item.label}
+                                {item.new_tab && <Icon name="external" size={14} className="text-m" />}
+                            </SmartLink>
+                        ) : null}
+                    </li>
+                );
+            })}
+        </ul>
+    );
+
+    return (
+        <nav aria-label={label} className="divide-y divide-ln">
+            {render(items, 0)}
+        </nav>
+    );
+}

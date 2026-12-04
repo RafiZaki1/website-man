@@ -1,9 +1,82 @@
-@import 'tailwindcss';
+@import '@fontsource-variable/fraunces/index.css';
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Fallback palette; the real values are injected from settings in app.blade.php. */
+:root {
+    --p: #0b5d4b;
+    --a: #e3b94f;
+    --d: #062f26;
+    --t: #e9f0ef;
+    --tl: #d8e5e2;
+    --ln: #dde8e6;
+    --m: #375851;
+    --g: #f3f5ee;
+}
+
+@layer base {
+    html {
+        @apply bg-g text-d antialiased;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-serif text-d;
+        font-optical-sizing: auto;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--a);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: var(--a);
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply btn bg-p text-white hover:bg-d;
+    }
+
+    .btn-accent {
+        @apply btn bg-a text-d hover:brightness-95;
+    }
+
+    .btn-outline {
+        @apply btn border border-ln bg-white text-d hover:bg-t;
+    }
+
+    .field {
+        @apply block w-full rounded-md border-ln bg-white text-d shadow-sm placeholder:text-m focus:border-p focus:ring-p;
+    }
+
+    .label {
+        @apply block text-sm font-semibold text-d;
+    }
+
+    .card {
+        @apply rounded-lg border border-ln bg-white;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

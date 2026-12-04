@@ -1,58 +1,171 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website MAN 2 Mojokerto
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Redesign situs resmi Madrasah Aliyah Negeri 2 Mojokerto (man2mojokerto.sch.id). Semua teks, menu, warna, dan gambar diatur dari panel admin; komponen frontend tidak menyimpan konten.
 
-## About Laravel
+## Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Bagian | Versi |
+|---|---|
+| PHP | 8.5 (minimal 8.3) |
+| Laravel | 13 |
+| Bridge | inertiajs/inertia-laravel 2, tightenco/ziggy 2 |
+| Frontend | React 18 + TypeScript, Tailwind CSS 3 (PostCSS) |
+| Build | Vite 8 |
+| Auth & peran | Laravel Breeze (Inertia React), spatie/laravel-permission 8 |
+| Gambar | intervention/image 4 (konversi WebP, driver GD) |
+| Test | Pest |
+| Database | MySQL 8 / MariaDB 10.6+ |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Spesifikasi awal meminta Laravel 8.5 + Laravel Mix. Pemilik proyek memilih Laravel 13 + PHP 8.5, jadi build memakai Vite (bawaan Laravel 13) dan paket memakai versi yang mendukung Laravel 13. Laravel 13 masih menerima patch keamanan, sehingga jalur upgrade dari Laravel 8 tidak diperlukan.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Menjalankan di lokal
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Butuh PHP 8.3+ dengan ekstensi `gd`, `pdo_mysql`, `mbstring`, `fileinfo`; Composer 2; Node 20.19+ atau 22.12+; MySQL.
 
 ```bash
-composer require laravel/boost --dev
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
 
-php artisan boost:install
+# buat database dulu, mis. man2_mojokerto (utf8mb4_unicode_ci), lalu isi DB_* di .env
+php artisan migrate --seed
+php artisan storage:link
+
+npm run dev          # atau: npm run build
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buka `/login` dan masuk dengan `ADMIN_EMAIL` / `ADMIN_PASSWORD` dari `.env`. Ganti kata sandi setelah login pertama. Pendaftaran publik dinonaktifkan; akun baru dibuat admin.
 
-## Contributing
+### Variabel `.env` penting
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Kunci | Isi |
+|---|---|
+| `APP_URL` | URL publik, dipakai untuk tautan gambar dan sitemap |
+| `DB_*` | Koneksi MySQL |
+| `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Akun admin pertama yang dibuat seeder |
 
-## Code of Conduct
+`.env` tidak masuk repo (lihat `.gitignore`).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Test
 
-## Security Vulnerabilities
+```bash
+mysql -uroot -e "CREATE DATABASE man2_mojokerto_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+./vendor/bin/pest
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Test memakai database `man2_mojokerto_test` (lihat `phpunit.xml`), bukan database utama.
 
-## License
+## Konsep utama
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Pengaturan (`settings`)
+
+Tabel kunci/nilai dengan tipe (`text`, `textarea`, `color`, `image`, `url`, `email`, `tel`, `boolean`) dan grup. Halaman **Admin → Pengaturan** membaca tabel ini, jadi pengaturan baru cukup ditambah lewat seeder atau migrasi, tanpa mengubah form. Nilai di-cache (`App\Support\Settings`) dan cache dibersihkan otomatis saat disimpan.
+
+### Tema
+
+Admin hanya memilih dua warna: primary dan accent. `App\Support\Theme` menghitung turunannya dan memasang CSS variables di `<head>`:
+
+| Variabel | Rumus |
+|---|---|
+| `--p` | primary |
+| `--a` | accent |
+| `--d` | primary + hitam 50% |
+| `--t` | primary + putih 91% |
+| `--tl` | primary + putih 84% |
+| `--ln` | primary + putih 86% |
+| `--m` | primary + #555 60% |
+| `--g` | primary + #fdfbf5 96% |
+
+Komponen hanya memakai kelas Tailwind `p a d t tl ln m g` yang menunjuk ke variabel ini. Server menolak kombinasi warna yang membuat teks utama di bawah kontras 4.5:1. Halaman pengaturan menampilkan pratinjau dan rasio kontras sebelum disimpan.
+
+### Menu (`menus`)
+
+Bertingkat lewat `parent_id`, dengan `location` = `header`, `topbar`, atau `footer`. Setiap item berisi `url` (path internal atau URL eksternal) atau `route` (nama route Laravel), plus `sort`, `is_active`, dan `new_tab`. Pohon menu di-cache dan dibersihkan saat ada perubahan. CRUD dan pengurutan drag-and-drop menyusul di Tahap 2.
+
+### Peran
+
+| Peran | Akses |
+|---|---|
+| admin | semua |
+| humas | berita, pengumuman, galeri |
+| guru | profil sendiri |
+
+Peta peran dan izin ada di `App\Support\Roles`. Jalankan ulang `php artisan db:seed --class=RoleSeeder` setelah mengubahnya.
+
+### Gambar
+
+Unggahan raster dikonversi ke WebP dan diperkecil (`App\Services\ImageService`), lalu disimpan di disk `public`. SVG dan ICO disimpan apa adanya. Tipe yang diizinkan: PNG, JPG, WebP, SVG, ICO, maksimal 2 MB.
+
+## Sumber data awal
+
+Seeder memakai data dari man2mojokerto.sch.id (dibaca 4 Desember 2026): alamat, telepon, WhatsApp, email, media sosial, NPSN/NSS, visi, struktur menu, dan link terkait. Data yang tidak ada di sumber ditandai `[placeholder: ...]`. Meta description lama tidak disalin.
+
+## Deploy
+
+### Nginx + PHP-FPM
+
+```nginx
+server {
+    listen 80;
+    server_name man2mojokerto.sch.id;
+    root /var/www/man2-mojokerto/public;
+    index index.php;
+
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-Content-Type-Options "nosniff";
+    client_max_body_size 20M;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    location ~* \.(?:css|js|woff2|webp|png|jpg|svg|ico)$ {
+        expires 30d;
+        access_log off;
+        try_files $uri =404;
+    }
+
+    location ~ /\.(?!well-known) { deny all; }
+}
+```
+
+Langkah rilis:
+
+```bash
+composer install --no-dev --optimize-autoloader
+npm ci && npm run build
+php artisan migrate --force
+php artisan storage:link
+php artisan optimize
+```
+
+Folder `storage/` dan `bootstrap/cache/` harus bisa ditulis oleh user PHP-FPM.
+
+### Cloudflare Tunnel
+
+Untuk server tanpa IP publik, jalankan Nginx seperti di atas di `localhost:80`, lalu:
+
+```bash
+cloudflared tunnel create man2
+cloudflared tunnel route dns man2 man2mojokerto.sch.id
+cloudflared tunnel run --url http://localhost:80 man2
+```
+
+Set `APP_URL=https://man2mojokerto.sch.id`, lalu daftarkan proxy Cloudflare di `bootstrap/app.php` (`$middleware->trustProxies(at: '*')`) supaya URL HTTPS terbentuk dengan benar.
+
+## Tahapan
+
+- [x] Tahap 1: setup, tema, layout, pengaturan
+- [ ] Tahap 2: model, migrasi, seeder, CRUD admin (termasuk menu dan section beranda)
+- [ ] Tahap 3: beranda dinamis, berita, guru, alumni, galeri
+- [ ] Tahap 4: layanan, Ma'had, perpustakaan, pengaduan, halaman dinamis
+- [ ] Tahap 5: chatbot, pencarian, penghitung pengunjung, cache
+- [ ] Tahap 6: impor berita WordPress, SEO, test, optimasi
