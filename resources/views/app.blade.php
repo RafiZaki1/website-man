@@ -12,9 +12,14 @@
         <title inertia>{{ $site::get('site_name', config('app.name')) }}</title>
         <meta name="description" content="{{ $site::get('meta_description') }}" inertia="description">
 
+        {{-- An uploaded favicon wins; otherwise the icons generated from the madrasah logo. The version query busts stale browser caches. --}}
         @if ($favicon)
             <link rel="icon" href="{{ $favicon }}">
+        @else
+            <link rel="icon" href="/favicon.ico?v={{ @filemtime(public_path('favicon.ico')) }}" sizes="16x16 32x32 48x48">
+            <link rel="icon" type="image/png" href="/favicon-32.png?v={{ @filemtime(public_path('favicon-32.png')) }}" sizes="32x32">
         @endif
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v={{ @filemtime(public_path('apple-touch-icon.png')) }}">
 
         @routes
         @viteReactRefresh
