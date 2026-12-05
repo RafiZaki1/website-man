@@ -157,6 +157,17 @@
     .prose-article blockquote {
         @apply rounded-r-xl border-l-4 border-p bg-t px-5 py-4 text-lg text-d;
     }
+    /* A numbered list inside the head's letter (the "5 M" programme) is set as a grid of cards. */
+    .letter ol {
+        @apply grid list-none gap-3 space-y-0 pl-0 [counter-reset:m] sm:grid-cols-2;
+    }
+    .letter ol > li {
+        @apply flex min-h-16 items-center gap-3 rounded-2xl border border-ln bg-w p-3 pr-4 text-base font-semibold leading-snug [counter-increment:m];
+    }
+    .letter ol > li::before {
+        content: 'M' counter(m);
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-p text-sm font-extrabold text-white;
+    }
     /* Wide tables scroll inside the column instead of widening the page on phones. */
     .prose-article table {
         @apply block w-full max-w-full overflow-x-auto border-collapse text-left text-base;
