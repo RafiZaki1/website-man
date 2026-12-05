@@ -1,5 +1,4 @@
 import Icon from '@/Components/Icon';
-import Khatam from '@/Components/Site/Khatam';
 import SmartLink from '@/Components/Site/SmartLink';
 import { isExternal, useSite } from '@/lib/site';
 import type { HomeSectionData } from '@/types';
@@ -31,13 +30,13 @@ export function AnnouncementBar({ s }: { s: HomeSectionData<{ title: string; bod
 
 /**
  * Opening: headline, a search box as the main way in, and popular shortcuts on the left;
- * on the right the featured story and two recent posters fanned out over a green panel.
+ * on the right a single framed photo of the main building, as tall as the text.
  */
 interface HeroPhoto { src: string; alt: string; caption: string | null }
 
 export function Hero({ s }: { s: HomeSectionData<{ photos: HeroPhoto[] }, Cfg> }) {
     const c = s.config;
-    const { photos } = s.data;
+    const photo = s.data.photos[0];
     const { text } = useSite();
     const popular = [
         c.primary_label && c.primary_url ? { label: c.primary_label, url: c.primary_url } : null,
@@ -48,7 +47,7 @@ export function Hero({ s }: { s: HomeSectionData<{ photos: HeroPhoto[] }, Cfg> }
 
     return (
         <section aria-labelledby="hero-title" className="relative overflow-hidden">
-            <div className="container-site grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-12 lg:gap-8 lg:py-14">
+            <div className="container-site grid gap-10 py-8 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-14">
                 <div className="lg:col-span-6">
                     {c.kicker && (
                         <p className="inline-flex items-center gap-2 text-sm font-semibold text-p">
@@ -85,26 +84,18 @@ export function Hero({ s }: { s: HomeSectionData<{ photos: HeroPhoto[] }, Cfg> }
                     )}
                 </div>
 
-                <div className="relative lg:col-span-6">
-                    {/* Green panel with the madrasah motif; the photos of the school sit on top of it. */}
-                    <div aria-hidden="true" className="absolute inset-y-6 left-[8%] right-0 -z-10 overflow-hidden rounded-[2rem] bg-gradient-to-br from-p to-d sm:left-[12%]">
-                        <Khatam className="absolute -right-16 -top-16 h-80 w-80 text-white/10" strokeWidth={0.8} />
-                    </div>
-                    {photos.length > 0 && (
-                        <div className="relative mx-auto flex min-h-[18rem] max-w-[36rem] flex-col justify-center py-10 sm:min-h-[26rem]">
-                            <figure className="relative rotate-[-1.5deg] rounded-3xl bg-w p-2 shadow-2xl sm:ml-6">
-                                <img src={photos[0].src} alt={photos[0].alt} width={600} height={270} fetchPriority="high" className="aspect-[20/9] w-full rounded-2xl object-cover" />
-                                {photos[0].caption && <figcaption className="px-2 pb-1 pt-2 text-xs font-semibold text-m">{photos[0].caption}</figcaption>}
-                            </figure>
-                            {photos[1] && (
-                                <figure className="relative -mt-6 ml-auto w-[58%] rotate-[3deg] rounded-2xl bg-w p-1.5 shadow-xl sm:-mt-10 sm:mr-[-0.5rem] sm:w-[52%]">
-                                    <img src={photos[1].src} alt={photos[1].alt} width={334} height={198} loading="lazy" className="aspect-[5/3] w-full rounded-xl object-cover" />
-                                    {photos[1].caption && <figcaption className="px-1.5 pb-0.5 pt-1.5 text-xs font-semibold text-m">{photos[1].caption}</figcaption>}
-                                </figure>
-                            )}
-                        </div>
-                    )}
-                </div>
+                {/* One framed photo of the school; on desktop it stretches to the height of the text beside it. */}
+                {photo && (
+                    <figure className="relative overflow-hidden rounded-3xl bg-t shadow-[0_24px_48px_-24px_rgba(6,47,38,0.45)] lg:col-span-6">
+                        <img src={photo.src} alt={photo.alt} width={738} height={414} fetchPriority="high"
+                            className="aspect-video h-full w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto" />
+                        {photo.caption && (
+                            <figcaption className="absolute bottom-3 left-3 rounded-full bg-w/90 px-3 py-1.5 text-xs font-semibold text-d backdrop-blur">
+                                {photo.caption}
+                            </figcaption>
+                        )}
+                    </figure>
+                )}
             </div>
         </section>
     );

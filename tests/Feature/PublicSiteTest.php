@@ -22,7 +22,7 @@ it('renders home sections in the configured order and drops empty ones', functio
         ->component('Home')
         ->where('sections.0.key', 'announcement')
         ->where('sections.1.key', 'hero')
-        ->where('sections.1.data.photos', fn ($p) => count($p) === 2 && str_starts_with($p[0]['src'], '/storage/settings/hero-') && $p[0]['alt'] !== '')
+        ->where('sections.1.data.photos', fn ($p) => count($p) === 1 && $p[0]['src'] === '/storage/settings/hero-gedung-madrasah.webp' && $p[0]['alt'] !== '')
         ->where('sections', fn ($s) => ! collect($s)->contains('key', 'alumni')));
 });
 
