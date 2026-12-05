@@ -1,11 +1,8 @@
 import Icon from '@/Components/Icon';
 import Khatam from '@/Components/Site/Khatam';
-import Poster from '@/Components/Site/Poster';
 import SmartLink from '@/Components/Site/SmartLink';
-import { formatDate } from '@/lib/format';
 import { isExternal, useSite } from '@/lib/site';
-import type { HomeSectionData, PostCard } from '@/types';
-import { Link } from '@inertiajs/react';
+import type { HomeSectionData } from '@/types';
 import { IS_STATIC } from '@/lib/static';
 
 type Cfg = Record<string, string | undefined>;
@@ -36,11 +33,12 @@ export function AnnouncementBar({ s }: { s: HomeSectionData<{ title: string; bod
  * Opening: headline, a search box as the main way in, and popular shortcuts on the left;
  * on the right the featured story and two recent posters fanned out over a green panel.
  */
-export function Hero({ s }: { s: HomeSectionData<{ cover: PostCard | null; stack: PostCard[] }, Cfg> }) {
+interface HeroPhoto { src: string; alt: string; caption: string | null }
+
+export function Hero({ s }: { s: HomeSectionData<{ photos: HeroPhoto[] }, Cfg> }) {
     const c = s.config;
-    const { cover, stack } = s.data;
-    const { site, text } = useSite();
-    const photo = typeof site.hero_image === 'string' ? site.hero_image : null;
+    const { photos } = s.data;
+    const { text } = useSite();
     const popular = [
         c.primary_label && c.primary_url ? { label: c.primary_label, url: c.primary_url } : null,
         { label: 'Prestasi', url: '/berita?kategori=prestasi' },
@@ -88,39 +86,24 @@ export function Hero({ s }: { s: HomeSectionData<{ cover: PostCard | null; stack
                 </div>
 
                 <div className="relative lg:col-span-6">
-                    {/* Green panel behind the posters: the school photo when uploaded, the motif otherwise. */}
-                    <div className="absolute inset-y-6 left-[8%] right-0 -z-10 overflow-hidden rounded-[2rem] bg-gradient-to-br from-p to-d sm:left-[12%]">
-                        {photo ? (
-                            <>
-                                <img src={photo} alt="" width={1200} height={900} className="h-full w-full object-cover" />
-                                <div aria-hidden="true" className="absolute inset-0 bg-d/45" />
-                            </>
-                        ) : (
-                            <Khatam className="absolute -right-16 -top-16 h-80 w-80 text-white/10" strokeWidth={0.8} />
-                        )}
+                    {/* Green panel with the madrasah motif; the photos of the school sit on top of it. */}
+                    <div aria-hidden="true" className="absolute inset-y-6 left-[8%] right-0 -z-10 overflow-hidden rounded-[2rem] bg-gradient-to-br from-p to-d sm:left-[12%]">
+                        <Khatam className="absolute -right-16 -top-16 h-80 w-80 text-white/10" strokeWidth={0.8} />
                     </div>
-                    <div className="relative mx-auto flex min-h-[22rem] max-w-[34rem] items-center justify-center sm:min-h-[30rem]">
-                        {stack[0]?.image && (
-                            <img src={stack[0].image} alt="" width={360} height={450} loading="lazy"
-                                className="absolute left-0 top-10 hidden w-[36%] -rotate-[7deg] rounded-2xl border-4 border-w object-cover shadow-xl sm:block" />
-                        )}
-                        {stack[1]?.image && (
-                            <img src={stack[1].image} alt="" width={360} height={450} loading="lazy"
-                                className="absolute bottom-6 right-0 hidden w-[34%] rotate-[6deg] rounded-2xl border-4 border-w object-cover shadow-xl sm:block" />
-                        )}
-                        {cover && (
-                            <article className="story relative w-[72%] max-w-[17rem] rotate-[-1.5deg] rounded-3xl bg-w p-2.5 shadow-2xl sm:w-[48%] sm:max-w-none">
-                                <Poster src={cover.image} width={cover.image_width} height={cover.image_height} priority alt="" className="rounded-2xl" />
-                                <div className="px-1.5 pb-1.5 pt-3">
-                                    <p className="chip bg-t">{c.cover_label || 'Kabar utama'}</p>
-                                    <h2 className="story-title mt-1.5 line-clamp-3 text-sm font-bold leading-snug text-d">
-                                        <Link href={cover.url} className="after:absolute after:inset-0">{cover.title}</Link>
-                                    </h2>
-                                    <p className="mt-1 text-xs text-m"><time dateTime={cover.published_at ?? undefined}>{formatDate(cover.published_at)}</time></p>
-                                </div>
-                            </article>
-                        )}
-                    </div>
+                    {photos.length > 0 && (
+                        <div className="relative mx-auto flex min-h-[18rem] max-w-[36rem] flex-col justify-center py-10 sm:min-h-[26rem]">
+                            <figure className="relative rotate-[-1.5deg] rounded-3xl bg-w p-2 shadow-2xl sm:ml-6">
+                                <img src={photos[0].src} alt={photos[0].alt} width={600} height={270} fetchPriority="high" className="aspect-[20/9] w-full rounded-2xl object-cover" />
+                                {photos[0].caption && <figcaption className="px-2 pb-1 pt-2 text-xs font-semibold text-m">{photos[0].caption}</figcaption>}
+                            </figure>
+                            {photos[1] && (
+                                <figure className="relative -mt-6 ml-auto w-[58%] rotate-[3deg] rounded-2xl bg-w p-1.5 shadow-xl sm:-mt-10 sm:mr-[-0.5rem] sm:w-[52%]">
+                                    <img src={photos[1].src} alt={photos[1].alt} width={334} height={198} loading="lazy" className="aspect-[5/3] w-full rounded-xl object-cover" />
+                                    {photos[1].caption && <figcaption className="px-1.5 pb-0.5 pt-1.5 text-xs font-semibold text-m">{photos[1].caption}</figcaption>}
+                                </figure>
+                            )}
+                        </div>
+                    )}
                 </div>
             </div>
         </section>

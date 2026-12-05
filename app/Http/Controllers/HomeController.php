@@ -49,7 +49,7 @@ class HomeController extends Controller
 
         return match ($section->key) {
             'announcement' => $this->announcement(),
-            'hero' => $this->hero(),
+            'hero' => $this->hero($config),
             'stats' => $this->nonEmpty(StatsItem::where('is_active', true)->orderBy('sort')->get(['value', 'label', 'source_label', 'source_url'])->toArray()),
             'news' => $this->news((int) ($config['limit'] ?? 8)),
             'services' => $this->nonEmpty(Service::where('group', 'utama')->where('is_active', true)->orderBy('sort')->get(['title', 'description', 'url', 'icon'])->toArray()),
@@ -82,14 +82,14 @@ class HomeController extends Controller
     }
 
     /** The featured story plus two more recent posters for the hero collage. */
-    protected function hero(): array
+    /** Photos of the madrasah itself (not news posters) beside the headline, from the hero section's config. */
+    protected function hero(array $config): array
     {
-        $cover = $this->featured();
-        $stack = Post::published()->with('category')->whereNotNull('image')
-            ->when($cover, fn ($q) => $q->where('id', '!=', $cover->id))
-            ->latest('published_at')->limit(2)->get();
+        $photos = collect($config['photos'] ?? [])->filter(fn ($p) => ! empty($p['src']))
+            ->map(fn ($p) => ['src' => Media::url($p['src']), 'alt' => $p['alt'] ?? '', 'caption' => $p['caption'] ?? null])
+            ->values()->all();
 
-        return ['cover' => $cover?->toCard(), 'stack' => $stack->map->toCard()->all()];
+        return ['photos' => $photos];
     }
 
     protected function featured(): ?Post
@@ -99,8 +99,8 @@ class HomeController extends Controller
 
     protected function news(int $limit): ?array
     {
-        $featuredId = $this->featured()?->id;
-        $latest = Post::published()->with('category')->where('id', '!=', $featuredId)->latest('published_at')->limit($limit)->get();
+        // The lead story goes first; the hero no longer shows it.
+        $latest = Post::published()->with('category')->orderByDesc('is_featured')->latest('published_at')->limit($limit)->get();
         if ($latest->isEmpty()) {
             return null;
         }

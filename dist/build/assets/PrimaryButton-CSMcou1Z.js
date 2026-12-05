@@ -1,0 +1,1 @@
+import{t as e}from"./app-XVqOUO47.js";var t=e();function n({className:e=``,...n}){return(0,t.jsx)(`button`,{...n,className:`btn-primary ${e}`})}export{n as t};
