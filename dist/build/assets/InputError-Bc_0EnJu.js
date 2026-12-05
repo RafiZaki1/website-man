@@ -1,1 +1,0 @@
-import{t as e}from"./app-BkjbVNCM.js";var t=e();function n({message:e,className:n=``,...r}){return e?(0,t.jsx)(`p`,{...r,role:`alert`,className:`text-sm font-medium text-red-700 ${n}`,children:e}):null}export{n as t};

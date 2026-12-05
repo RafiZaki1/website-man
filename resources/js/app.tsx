@@ -14,6 +14,15 @@ if (IS_STATIC) {
         window.location.assign(visit.url.href);
         return false;
     });
+
+    // A static file was rendered for one address (404.html for a made-up one, a list page for /berita?…),
+    // but Inertia would write that address into the bar. Keep the address the visitor actually asked for.
+    const root = document.getElementById('app');
+    if (root?.dataset.page) {
+        const page = JSON.parse(root.dataset.page);
+        page.url = window.location.pathname + window.location.search + window.location.hash;
+        root.dataset.page = JSON.stringify(page);
+    }
 }
 
 createInertiaApp({

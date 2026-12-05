@@ -104,8 +104,16 @@ it('returns 404 for drafts and future posts', function () {
     $this->get('/berita/tidak-ada')->assertNotFound();
 });
 
-it('redirects the old achievements path and the header search', function () {
-    $this->get('/prestasi')->assertRedirect('/berita?kategori=prestasi');
+it('lists achievements with their level, year and article', function () {
+    $this->get('/prestasi')->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->component('Site/Achievements')
+        ->where('items', fn ($items) => count($items) > 0
+            && collect($items)->every(fn ($a) => $a['url'] === null || str_starts_with($a['url'], '/berita/'))
+            && collect($items)->pluck('year')->filter()->values()->all() === collect($items)->pluck('year')->filter()->sortDesc()->values()->all())
+        ->has('stories'));
+});
+
+it('redirects the header search and the removed staff page', function () {
     $this->get('/cari?q=osn')->assertRedirect('/berita?q=osn');
     $this->get('/guru')->assertRedirect('/profil')->assertStatus(301);
 });

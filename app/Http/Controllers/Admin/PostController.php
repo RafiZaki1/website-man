@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PostRequest;
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\Redirect;
 use App\Services\ImageService;
 use App\Support\Media;
+use App\Support\Slug;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -132,7 +134,12 @@ class PostController extends Controller
             // A published post without a date goes out now; a draft keeps whatever date was typed.
             'published_at' => $data['published_at'] ?? ($data['status'] === 'published' ? now() : null),
         ]);
-        $post->slug = $this->uniqueSlug(Str::slug($data['slug'] ?: $data['title']) ?: Str::random(8), $post);
+        $oldSlug = $post->exists ? $post->getOriginal('slug') : null;
+        $post->slug = Slug::unique($data['slug'] ?: $data['title'], fn ($s) => Post::where('slug', $s)->when($post->exists, fn ($q) => $q->whereKeyNot($post->id))->exists());
+        // Links already shared keep working when an editor changes the address.
+        if ($oldSlug && $oldSlug !== $post->slug) {
+            Redirect::record("/berita/{$oldSlug}", "/berita/{$post->slug}");
+        }
 
         if ($request->hasFile('image_file')) {
             $this->images->delete($post->image);
@@ -151,16 +158,6 @@ class PostController extends Controller
         }
     }
 
-    protected function uniqueSlug(string $slug, Post $post): string
-    {
-        $base = Str::limit($slug, 180, '');
-        $candidate = $base;
-        for ($i = 2; Post::where('slug', $candidate)->when($post->exists, fn ($q) => $q->whereKeyNot($post->id))->exists(); $i++) {
-            $candidate = "{$base}-{$i}";
-        }
-
-        return $candidate;
-    }
 
     /** Tayang, Terjadwal or Draf, as the public site would treat the post right now. */
     protected function state(Post $p): string

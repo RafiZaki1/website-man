@@ -1,159 +1,409 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "echo \"Situs statis: tidak ada yang perlu dipasang\"",
-  "buildCommand": "echo \"Situs statis: folder dist dibuat di komputer lokal dengan npm run export:static\"",
-  "outputDirectory": "dist",
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "redirects": [
-    {
-      "source": "/prestasi",
-      "destination": "/berita?kategori=prestasi",
-      "permanent": false
-    },
-    {
-      "source": "/guru",
-      "destination": "/profil",
-      "permanent": true
-    },
-    {
-      "source": "/cari",
-      "destination": "/berita",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/berita",
-      "has": [
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "installCommand": "echo \"Situs statis: tidak ada yang perlu dipasang\"",
+    "buildCommand": "echo \"Situs statis: folder dist dibuat di komputer lokal dengan npm run export:static\"",
+    "outputDirectory": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
         {
-          "type": "query",
-          "key": "q"
-        }
-      ],
-      "destination": "/_s/berita/k-all--t-all--p-1.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
-        {
-          "type": "query",
-          "key": "kategori",
-          "value": "(?<k>[a-z0-9-]+)"
+            "source": "/guru",
+            "destination": "/profil",
+            "statusCode": 301
         },
         {
-          "type": "query",
-          "key": "tahun",
-          "value": "(?<t>\\d{4})"
+            "source": "/berita/194-siswa-man-2-mojokerto-lolos-ptn-dan-perguruan-tinggi-luar-negeri-bukti-madrasah-maju-y",
+            "destination": "/berita/194-siswa-man-2-mojokerto-lolos-ptn-dan-perguruan-tinggi-luar-negeri-bukti",
+            "statusCode": 301
         },
         {
-          "type": "query",
-          "key": "page",
-          "value": "(?<p>\\d+)"
-        }
-      ],
-      "destination": "/_s/berita/k-:k--t-:t--p-:p.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
-        {
-          "type": "query",
-          "key": "kategori",
-          "value": "(?<k>[a-z0-9-]+)"
+            "source": "/berita/asrullah-iswanur-asward-raih-juara-3-kejuaraan-anggar-pelajar-kabupaten-mojokerto-2026",
+            "destination": "/berita/asrullah-iswanur-asward-raih-juara-3-kejuaraan-anggar-pelajar-kabupaten",
+            "statusCode": 301
         },
         {
-          "type": "query",
-          "key": "tahun",
-          "value": "(?<t>\\d{4})"
-        }
-      ],
-      "destination": "/_s/berita/k-:k--t-:t--p-1.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
-        {
-          "type": "query",
-          "key": "kategori",
-          "value": "(?<k>[a-z0-9-]+)"
+            "source": "/berita/bijak-menggunakan-ai-puluhan-siswa-man-2-mojokerto-dapat-edukasi-dari-polres-mojokerto",
+            "destination": "/berita/bijak-menggunakan-ai-puluhan-siswa-man-2-mojokerto-dapat-edukasi-dari-polres",
+            "statusCode": 301
         },
         {
-          "type": "query",
-          "key": "page",
-          "value": "(?<p>\\d+)"
-        }
-      ],
-      "destination": "/_s/berita/k-:k--t-all--p-:p.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
-        {
-          "type": "query",
-          "key": "tahun",
-          "value": "(?<t>\\d{4})"
+            "source": "/berita/bima-wisnu-triatmaja-raih-rank-1-kabupaten-melaju-ke-provinsi-dalam-kompetisi-matematika-2",
+            "destination": "/berita/bima-wisnu-triatmaja-raih-rank-1-kabupaten-melaju-ke-provinsi-dalam-kompetisi",
+            "statusCode": 301
         },
         {
-          "type": "query",
-          "key": "page",
-          "value": "(?<p>\\d+)"
-        }
-      ],
-      "destination": "/_s/berita/k-all--t-:t--p-:p.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
+            "source": "/berita/bukan-sekadar-bernyanyi-guru-dan-tendik-man-2-mojokerto-bangun-kebersamaan-lewat-karaoke",
+            "destination": "/berita/bukan-sekadar-bernyanyi-guru-dan-tendik-man-2-mojokerto-bangun-kebersamaan-lewat",
+            "statusCode": 301
+        },
         {
-          "type": "query",
-          "key": "kategori",
-          "value": "(?<k>[a-z0-9-]+)"
-        }
-      ],
-      "destination": "/_s/berita/k-:k--t-all--p-1.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
+            "source": "/berita/dari-madrasah-untuk-media-fast-media-man-2-mojokerto-perkuat-kompetensi-pengurus-melalui-s",
+            "destination": "/berita/dari-madrasah-untuk-media-fast-media-man-2-mojokerto-perkuat-kompetensi-pengurus",
+            "statusCode": 301
+        },
         {
-          "type": "query",
-          "key": "tahun",
-          "value": "(?<t>\\d{4})"
-        }
-      ],
-      "destination": "/_s/berita/k-all--t-:t--p-1.html"
-    },
-    {
-      "source": "/berita",
-      "has": [
+            "source": "/berita/dua-siswa-man-2-mojokerto-lolos-osn-tingkat-provinsi-jawa-timur-2026-siap-mengukir-prestas",
+            "destination": "/berita/dua-siswa-man-2-mojokerto-lolos-osn-tingkat-provinsi-jawa-timur-2026-siap",
+            "statusCode": 301
+        },
         {
-          "type": "query",
-          "key": "page",
-          "value": "(?<p>\\d+)"
-        }
-      ],
-      "destination": "/_s/berita/k-all--t-all--p-:p.html"
-    },
-    {
-      "source": "/berita",
-      "destination": "/_s/berita/k-all--t-all--p-1.html"
-    },
-    {
-      "source": "/berita/:slug",
-      "destination": "/_s/post/:slug.html"
-    }
-  ],
-  "headers": [
-    {
-      "source": "/build/(.*)",
-      "headers": [
+            "source": "/berita/dua-siswa-man-2-mojokerto-wakili-mojokerto-di-debat-bahasa-indonesia-tingkat-provinsi-bukt",
+            "destination": "/berita/dua-siswa-man-2-mojokerto-wakili-mojokerto-di-debat-bahasa-indonesia-tingkat",
+            "statusCode": 301
+        },
         {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+            "source": "/berita/estafet-kepemimpinan-dimulai-pengurus-osim-mpk-man-2-mojokerto-periode-2026-2027-resmi-dil",
+            "destination": "/berita/estafet-kepemimpinan-dimulai-pengurus-osim-mpk-man-2-mojokerto-periode-2026-2027",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/gebyar-hut-ke-81-ri-di-man-2-mojokerto-dibuka-meriah-kebersamaan-jadi-semangat-utama",
+            "destination": "/berita/gebyar-hut-ke-81-ri-di-man-2-mojokerto-dibuka-meriah-kebersamaan-jadi-semangat",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/gemilang-di-arena-anggar-alifah-naura-yasmin-raih-juara-1-kejuaraan-kabupaten-mojokerto-20",
+            "destination": "/berita/gemilang-di-arena-anggar-alifah-naura-yasmin-raih-juara-1-kejuaraan-kabupaten",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/hari-kedua-osn-k-2026-di-man-2-mojokerto-berjalan-tertib-peserta-tunjukkan-semangat-juang-",
+            "destination": "/berita/hari-kedua-osn-k-2026-di-man-2-mojokerto-berjalan-tertib-peserta-tunjukkan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/hari-pertama-osn-k-2026-di-man-2-mojokerto-berlangsung-lancar-semangat-para-saintis-muda-m",
+            "destination": "/berita/hari-pertama-osn-k-2026-di-man-2-mojokerto-berlangsung-lancar-semangat-para",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/hari-pertama-sekolah-man-2-mojokerto-ajak-wujudkan-gerakan-ayah-mengantar-anak-sekolah",
+            "destination": "/berita/hari-pertama-sekolah-man-2-mojokerto-ajak-wujudkan-gerakan-ayah-mengantar-anak",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi-dan-karya",
+            "destination": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi-dan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/ikuti-pembukaan-matamuda-jawa-timur-secara-daring-man-2-mojokerto-siap-wujudkan-madrasah-r",
+            "destination": "/berita/ikuti-pembukaan-matamuda-jawa-timur-secara-daring-man-2-mojokerto-siap-wujudkan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/jovano-artahillah-dan-tim-raih-juara-3-elite-pro-gerindra-cup-u-17-2026-harumkan-nama-man-",
+            "destination": "/berita/jovano-artahillah-dan-tim-raih-juara-3-elite-pro-gerindra-cup-u-17-2026-harumkan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/kenalkan-program-unggulan-man-2-mojokerto-ajak-wali-murid-kelas-x-bangun-sinergi-sejak-awa",
+            "destination": "/berita/kenalkan-program-unggulan-man-2-mojokerto-ajak-wali-murid-kelas-x-bangun-sinergi",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/kesya-eka-alincia-harumkan-man-2-mojokerto-raih-juara-3-yuk-kepemudaan-kota-mojokerto-2026",
+            "destination": "/berita/kesya-eka-alincia-harumkan-man-2-mojokerto-raih-juara-3-yuk-kepemudaan-kota",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/ketiga-kalinya-man-2-mojokerto-kembali-sambut-nihongo-partners-the-japan-foundation",
+            "destination": "/berita/ketiga-kalinya-man-2-mojokerto-kembali-sambut-nihongo-partners-the-japan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/lebaran-yatim-man-2-mojokerto-menguatkan-kepedulian-menebar-senyum-dan-harapan-di-bulan-mu",
+            "destination": "/berita/lebaran-yatim-man-2-mojokerto-menguatkan-kepedulian-menebar-senyum-dan-harapan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/lima-medali-emas-sekaligus-atlet-wushu-sanda-man-2-mojokerto-tunjukkan-mental-juara-di-pia",
+            "destination": "/berita/lima-medali-emas-sekaligus-atlet-wushu-sanda-man-2-mojokerto-tunjukkan-mental",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/lima-siswa-man-2-mojokerto-tuntaskan-amanah-sebagai-paskibra-kabupaten-mojokerto-2026",
+            "destination": "/berita/lima-siswa-man-2-mojokerto-tuntaskan-amanah-sebagai-paskibra-kabupaten-mojokerto",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/man-2-mojokerto-dukung-gerakan-indonesia-berkiblat-wujudkan-akurasi-arah-kiblat-dan-pengua",
+            "destination": "/berita/man-2-mojokerto-dukung-gerakan-indonesia-berkiblat-wujudkan-akurasi-arah-kiblat",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/man-2-mojokerto-ikuti-lebaran-yatim-dan-penyandang-disabilitas-kemenag-ri-perkuat-semangat",
+            "destination": "/berita/man-2-mojokerto-ikuti-lebaran-yatim-dan-penyandang-disabilitas-kemenag-ri",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/man-2-mojokerto-matangkan-masa-depan-siswa-kelas-xii-504-wali-murid-ikuti-sosialisasi-prog",
+            "destination": "/berita/man-2-mojokerto-matangkan-masa-depan-siswa-kelas-xii-504-wali-murid-ikuti",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/man-2-mojokerto-perkuat-ketertiban-madrasah-mulai-parkir-hingga-bijak-bermedia-sosial",
+            "destination": "/berita/man-2-mojokerto-perkuat-ketertiban-madrasah-mulai-parkir-hingga-bijak-bermedia",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/man-2-mojokerto-rilis-agenda-akademik-2026-2027-siapkan-perjalanan-belajar-siswa-lebih-ter",
+            "destination": "/berita/man-2-mojokerto-rilis-agenda-akademik-2026-2027-siapkan-perjalanan-belajar-siswa",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi-dan-dievaluasi",
+            "destination": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi-dan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/matangkan-persiapan-hadapi-tka-man-2-mojokerto-gelar-gladi-bersih-berbasis-komputer",
+            "destination": "/berita/matangkan-persiapan-hadapi-tka-man-2-mojokerto-gelar-gladi-bersih-berbasis",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/maulid-nabi-1448-h-momentum-meneladani-akhlak-rasulullah-dan-menguatkan-cinta-kepada-sang-",
+            "destination": "/berita/maulid-nabi-1448-h-momentum-meneladani-akhlak-rasulullah-dan-menguatkan-cinta",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak-di-madrasah",
+            "destination": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak-di",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/menapaki-jejak-kepemimpinan-dan-disiplin-siswa-man-2-mojokerto-belajar-langsung-di-akademi",
+            "destination": "/berita/menapaki-jejak-kepemimpinan-dan-disiplin-siswa-man-2-mojokerto-belajar-langsung",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/mengakhiri-pengabdian-dengan-penuh-makna-man-2-mojokerto-lepas-dua-guru-memasuki-masa-purn",
+            "destination": "/berita/mengakhiri-pengabdian-dengan-penuh-makna-man-2-mojokerto-lepas-dua-guru-memasuki",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/najwa-adinda-ilmira-wakili-man-2-mojokerto-sebagai-finalis-nasional-osn-2026-bidang-biolog",
+            "destination": "/berita/najwa-adinda-ilmira-wakili-man-2-mojokerto-sebagai-finalis-nasional-osn-2026",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim-dan-melaju-ke-ting",
+            "destination": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim-dan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/perkuat-pembelajaran-bahasa-jepang-native-speaker-japan-foundation-temui-kepala-kankemenag",
+            "destination": "/berita/perkuat-pembelajaran-bahasa-jepang-native-speaker-japan-foundation-temui-kepala",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/perkuat-profesionalisme-dan-budaya-kerja-kepala-kankemenag-mojokerto-beri-pembinaan-langsu",
+            "destination": "/berita/perkuat-profesionalisme-dan-budaya-kerja-kepala-kankemenag-mojokerto-beri",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/petik-prestasi-di-fls3n-jawa-timur-2026-muhammad-nada-khoirul-anwar-persembahkan-juara-2-s",
+            "destination": "/berita/petik-prestasi-di-fls3n-jawa-timur-2026-muhammad-nada-khoirul-anwar-persembahkan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/pmr-man-2-mojokerto-raih-penghargaan-best-teamwork-fast-di-healthphoria-vol-3-tahun-2026",
+            "destination": "/berita/pmr-man-2-mojokerto-raih-penghargaan-best-teamwork-fast-di-healthphoria-vol-3",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian-dan-kreativitas-berb",
+            "destination": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian-dan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/pramuka-man-2-mojokerto-kembali-berprestasi-sabet-empat-juara-di-hut-ke-65-gerakan-pramuka",
+            "destination": "/berita/pramuka-man-2-mojokerto-kembali-berprestasi-sabet-empat-juara-di-hut-ke-65",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/resmi-dibuka-kepala-kankemenag-kabupaten-mojokerto-matamuda-2026-man-2-mojokerto-awali-per",
+            "destination": "/berita/resmi-dibuka-kepala-kankemenag-kabupaten-mojokerto-matamuda-2026-man-2-mojokerto",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen-melalui-rapat-dinas-da",
+            "destination": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen-melalui",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-siapkan-rangkaian-agenda-pembentukan-ka",
+            "destination": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-siapkan-rangkaian-agenda",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/segera-daftarkan-diri-man-2-mojokerto-bekerja-sama-dengan-dispendukcapil-kab-mojokerto-buk",
+            "destination": "/berita/segera-daftarkan-diri-man-2-mojokerto-bekerja-sama-dengan-dispendukcapil-kab",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa-dan-kebersamaan",
+            "destination": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa-dan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/semarakkan-syiar-al-qur-an-man-2-mojokerto-gelar-lomba-hifdzil-quran-dan-berikan-beasiswa-",
+            "destination": "/berita/semarakkan-syiar-al-quran-man-2-mojokerto-gelar-lomba-hifdzil-quran-dan-berikan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/tak-berhenti-di-kelulusan-man-2-mojokerto-dampingi-dua-alumni-terima-bantuan-tebus-ijazah-",
+            "destination": "/berita/tak-berhenti-di-kelulusan-man-2-mojokerto-dampingi-dua-alumni-terima-bantuan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/tembus-ajang-internasional-niswatun-hasanah-man-2-mojokerto-raih-juara-2-sayembara-cerpen-",
+            "destination": "/berita/tembus-ajang-internasional-niswatun-hasanah-man-2-mojokerto-raih-juara-2",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan-dan-renovasi-ke",
+            "destination": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan-dan",
+            "statusCode": 301
+        },
+        {
+            "source": "/berita/zilfa-aunira-rahma-persembahkan-medali-perak-kejurprov-gulat-2026-bukti-semangat-juang-atl",
+            "destination": "/berita/zilfa-aunira-rahma-persembahkan-medali-perak-kejurprov-gulat-2026-bukti-semangat",
+            "statusCode": 301
         }
-      ]
-    }
-  ]
+    ],
+    "rewrites": [
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "q"
+                }
+            ],
+            "destination": "/_s/berita/k-all--t-all--p-1"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "kategori",
+                    "value": "(?<k>[a-z0-9-]+)"
+                },
+                {
+                    "type": "query",
+                    "key": "tahun",
+                    "value": "(?<t>\\d{4})"
+                },
+                {
+                    "type": "query",
+                    "key": "page",
+                    "value": "(?<p>\\d+)"
+                }
+            ],
+            "destination": "/_s/berita/k-:k--t-:t--p-:p"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "kategori",
+                    "value": "(?<k>[a-z0-9-]+)"
+                },
+                {
+                    "type": "query",
+                    "key": "tahun",
+                    "value": "(?<t>\\d{4})"
+                }
+            ],
+            "destination": "/_s/berita/k-:k--t-:t--p-1"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "kategori",
+                    "value": "(?<k>[a-z0-9-]+)"
+                },
+                {
+                    "type": "query",
+                    "key": "page",
+                    "value": "(?<p>\\d+)"
+                }
+            ],
+            "destination": "/_s/berita/k-:k--t-all--p-:p"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "tahun",
+                    "value": "(?<t>\\d{4})"
+                },
+                {
+                    "type": "query",
+                    "key": "page",
+                    "value": "(?<p>\\d+)"
+                }
+            ],
+            "destination": "/_s/berita/k-all--t-:t--p-:p"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "kategori",
+                    "value": "(?<k>[a-z0-9-]+)"
+                }
+            ],
+            "destination": "/_s/berita/k-:k--t-all--p-1"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "tahun",
+                    "value": "(?<t>\\d{4})"
+                }
+            ],
+            "destination": "/_s/berita/k-all--t-:t--p-1"
+        },
+        {
+            "source": "/berita",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "page",
+                    "value": "(?<p>\\d+)"
+                }
+            ],
+            "destination": "/_s/berita/k-all--t-all--p-:p"
+        },
+        {
+            "source": "/berita",
+            "destination": "/_s/berita/k-all--t-all--p-1"
+        },
+        {
+            "source": "/berita/:slug",
+            "destination": "/_s/post/:slug"
+        }
+    ],
+    "headers": [
+        {
+            "source": "/build/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        }
+    ]
 }

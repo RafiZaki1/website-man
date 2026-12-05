@@ -12,7 +12,7 @@ Route::get('/', HomeController::class)->name('home');
 
 Route::get('/berita', [PostController::class, 'index'])->name('posts.index');
 Route::get('/berita/{post:slug}', [PostController::class, 'show'])->name('posts.show');
-Route::redirect('/prestasi', '/berita?kategori=prestasi')->name('achievements');
+Route::get('/prestasi', [SiteController::class, 'achievements'])->name('achievements');
 // Site-wide search arrives in stage 5; until then the header search looks through news.
 Route::get('/cari', fn (Request $r) => redirect()->route('posts.index', array_filter(['q' => $r->string('q')->limit(100)->toString()])))->name('search');
 

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Support\PostSlugs;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -17,5 +18,8 @@ class DatabaseSeeder extends Seeder
             PageSeeder::class,
             HomeSectionSeeder::class,
         ]);
+
+        // The imported slugs were cut at 90 characters, often mid-word.
+        PostSlugs::regenerate();
     }
 }

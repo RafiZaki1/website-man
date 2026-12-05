@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\Menu;
+use App\Models\Redirect;
 use App\Support\Settings;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -40,6 +41,14 @@ return Application::configure(basePath: dirname(__DIR__))
         // Branded error pages for visitors. In debug mode a 500 keeps Laravel's stack trace.
         $exceptions->respond(function (Response $response, Throwable $e, Request $request) {
             $status = $response->getStatusCode();
+
+            // Addresses that moved (shortened slugs, merged pages) answer with a permanent redirect.
+            if ($status === 404 && $request->isMethod('GET') && ($to = Redirect::target($request->getPathInfo()))) {
+                $query = $request->getQueryString();
+
+                return redirect($to.($query ? "?{$query}" : ''), 301);
+            }
+
             $branded = in_array($status, [403, 404, 419, 429, 503], true) || ($status >= 500 && ! config('app.debug'));
             if (! $branded || $request->expectsJson() || $request->is('admin/*')) {
                 return $response;

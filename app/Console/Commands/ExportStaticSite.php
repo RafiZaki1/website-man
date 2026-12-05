@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Redirect;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
@@ -20,7 +21,9 @@ use Illuminate\Support\Facades\File;
  */
 class ExportStaticSite extends Command
 {
-    protected $signature = 'site:export {--out=dist : Output folder, relative to the project root}';
+    protected $signature = 'site:export
+        {--out=dist : Output folder, relative to the project root}
+        {--config=vercel.json : Where to write the Vercel routing file, relative to the project root}';
 
     protected $description = 'Export the public site as static HTML (for hosting without PHP/MySQL)';
 
@@ -58,6 +61,7 @@ class ExportStaticSite extends Command
         }
 
         $this->copyAssets();
+        $this->writeVercelConfig();
         $this->info("Selesai: {$count} halaman ditulis ke {$this->option('out')}/");
 
         return self::SUCCESS;
@@ -67,6 +71,7 @@ class ExportStaticSite extends Command
     {
         $pages = [
             '/' => 'index.html',
+            '/prestasi' => 'prestasi.html',
             '/profil' => 'profil.html',
             '/program' => 'program.html',
             '/galeri' => 'galeri.html',
@@ -106,7 +111,8 @@ class ExportStaticSite extends Command
      */
     private function newsListPages(): array
     {
-        $categories = Category::whereHas('posts', fn ($q) => $q->published())->pluck('slug')->all();
+        // Empty categories too: menus may link to them, and the list then shows its "no posts yet" state.
+        $categories = Category::pluck('slug')->all();
         $years = Post::published()->selectRaw('YEAR(published_at) as y')->distinct()->pluck('y')->map(fn ($y) => (int) $y)->all();
 
         $pages = [];
@@ -163,6 +169,54 @@ class ExportStaticSite extends Command
     {
         $cards = Post::published()->with('category')->latest('published_at')->get()->map->toCard()->values();
         File::put("{$this->out}/cari.json", $this->relative($cards->toJson(JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));
+    }
+
+    /**
+     * vercel.json is generated, so the moved addresses in the redirects table and the news-list
+     * file names always match what was exported. Destinations carry no .html: with cleanUrls
+     * Vercel only serves a page under its extensionless name.
+     */
+    private function writeVercelConfig(): void
+    {
+        $redirects = [['source' => '/guru', 'destination' => '/profil', 'statusCode' => 301]];
+        foreach (Redirect::orderBy('from_path')->get() as $r) {
+            // Vercel reads sources as path patterns; anything beyond plain path characters is skipped.
+            if (preg_match('~^/[A-Za-z0-9/_-]+$~', $r->from_path)) {
+                $redirects[] = ['source' => $r->from_path, 'destination' => $r->to_path, 'statusCode' => 301];
+            }
+        }
+
+        // Free-text search has no pre-built page; the first list page filters cari.json in the browser.
+        $rewrites = [['source' => '/berita', 'has' => [['type' => 'query', 'key' => 'q']], 'destination' => '/_s/berita/k-all--t-all--p-1']];
+        $params = ['kategori' => ['k', '[a-z0-9-]+'], 'tahun' => ['t', '\d{4}'], 'page' => ['p', '\d+']];
+        // Every combination of the three filters, the most specific first.
+        foreach ([['kategori', 'tahun', 'page'], ['kategori', 'tahun'], ['kategori', 'page'], ['tahun', 'page'], ['kategori'], ['tahun'], ['page'], []] as $set) {
+            $has = array_map(fn ($key) => ['type' => 'query', 'key' => $key, 'value' => "(?<{$params[$key][0]}>{$params[$key][1]})"], $set);
+            $part = fn ($key, $default) => in_array($key, $set, true) ? ":{$params[$key][0]}" : $default;
+            $rewrites[] = array_filter([
+                'source' => '/berita',
+                'has' => $has ?: null,
+                'destination' => '/_s/berita/k-'.$part('kategori', 'all').'--t-'.$part('tahun', 'all').'--p-'.$part('page', '1'),
+            ]);
+        }
+        $rewrites[] = ['source' => '/berita/:slug', 'destination' => '/_s/post/:slug'];
+
+        $config = [
+            '$schema' => 'https://openapi.vercel.sh/vercel.json',
+            'framework' => null,
+            'installCommand' => 'echo "Situs statis: tidak ada yang perlu dipasang"',
+            'buildCommand' => 'echo "Situs statis: folder dist dibuat di komputer lokal dengan npm run export:static"',
+            'outputDirectory' => 'dist',
+            'cleanUrls' => true,
+            'trailingSlash' => false,
+            'redirects' => $redirects,
+            'rewrites' => $rewrites,
+            'headers' => [
+                ['source' => '/build/(.*)', 'headers' => [['key' => 'Cache-Control', 'value' => 'public, max-age=31536000, immutable']]],
+            ],
+        ];
+
+        File::put(base_path($this->option('config')), json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n");
     }
 
     private function copyAssets(): void

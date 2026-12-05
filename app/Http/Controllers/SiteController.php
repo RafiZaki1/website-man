@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Achievement;
 use App\Models\Album;
 use App\Models\Alumnus;
 use App\Models\HomeSection;
@@ -37,6 +38,29 @@ class SiteController extends Controller
             'others' => Page::where('is_published', true)->where('id', '!=', $page->id)->orderBy('id')->get(['title', 'slug'])->all(),
             // The history page opens with the same founding timeline the home page shows.
             'timeline' => $slug === 'sejarah' ? (HomeSection::where('key', 'profile')->first()?->config['timeline'] ?? []) : [],
+        ]);
+    }
+
+    /** Student achievements, highest level first within each year; filtered by level and year in the browser. */
+    public function achievements(): Response
+    {
+        $rank = array_flip(['internasional', 'nasional', 'provinsi', 'kota', 'kabupaten']);
+        $items = Achievement::with('post:id,slug,image,image_width,image_height')->where('is_active', true)->get()
+            ->sortBy([['year', 'desc'], fn ($a, $b) => ($rank[$a->level] ?? 9) <=> ($rank[$b->level] ?? 9), ['sort', 'asc']])
+            ->map(fn (Achievement $a) => [
+                'id' => $a->id,
+                'title' => $a->title,
+                'holder' => $a->holder,
+                'level' => $a->level,
+                'year' => $a->year,
+                // An achievement without its own photo borrows the poster of the article about it.
+                'image' => Media::url($a->image ?: $a->post?->image),
+                'url' => $a->post ? route('posts.show', $a->post->slug, false) : null,
+            ])->values()->all();
+
+        return Inertia::render('Site/Achievements', [
+            'items' => $items,
+            'stories' => Post::published()->with('category')->inCategory('prestasi')->latest('published_at')->limit(3)->get()->map->toCard()->all(),
         ]);
     }
 
