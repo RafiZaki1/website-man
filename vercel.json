@@ -83,8 +83,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi-dan",
+            "destination": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi-dan-karya",
-            "destination": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi-dan",
+            "destination": "/berita/hut-ke-81-ri-man-2-mojokerto-kobarkan-semangat-kemerdekaan-melalui-prestasi",
             "statusCode": 301
         },
         {
@@ -153,8 +158,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi-dan",
+            "destination": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi-dan-dievaluasi",
-            "destination": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi-dan",
+            "destination": "/berita/man-2-mojokerto-tegaskan-keterbukaan-pengelolaan-dana-komite-siap-diawasi",
             "statusCode": 301
         },
         {
@@ -168,8 +178,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak-di",
+            "destination": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak-di-madrasah",
-            "destination": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak-di",
+            "destination": "/berita/maulid-nabi-di-man-2-mojokerto-menghidupkan-cinta-rasul-meneguhkan-akhlak",
             "statusCode": 301
         },
         {
@@ -188,8 +203,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim-dan",
+            "destination": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim-dan-melaju-ke-ting",
-            "destination": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim-dan",
+            "destination": "/berita/pandu-satria-pandya-harumkan-man-2-mojokerto-raih-peringkat-3-ldi-jatim",
             "statusCode": 301
         },
         {
@@ -213,8 +233,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian-dan",
+            "destination": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian-dan-kreativitas-berb",
-            "destination": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian-dan",
+            "destination": "/berita/pmr-man-2-mojokerto-ukir-prestasi-tingkat-jawa-timur-bukti-kepedulian",
             "statusCode": 301
         },
         {
@@ -228,8 +253,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen-melalui",
+            "destination": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen-melalui-rapat-dinas-da",
-            "destination": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen-melalui",
+            "destination": "/berita/sambut-tahun-ajaran-baru-2026-2027-man-2-mojokerto-perkuat-komitmen",
             "statusCode": 301
         },
         {
@@ -243,8 +273,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa-dan",
+            "destination": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa-dan-kebersamaan",
-            "destination": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa-dan",
+            "destination": "/berita/semarak-gebyar-hut-ke-81-ri-hari-ketiga-di-man-2-mojokerto-penuh-tawa",
             "statusCode": 301
         },
         {
@@ -263,8 +298,13 @@
             "statusCode": 301
         },
         {
+            "source": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan-dan",
+            "destination": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan",
+            "statusCode": 301
+        },
+        {
             "source": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan-dan-renovasi-ke",
-            "destination": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan-dan",
+            "destination": "/berita/tingkatkan-kenyamanan-belajar-man-2-mojokerto-kebagian-program-pembangunan",
             "statusCode": 301
         },
         {
@@ -402,6 +442,15 @@
                 {
                     "key": "Cache-Control",
                     "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        },
+        {
+            "source": "/(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow"
                 }
             ]
         }

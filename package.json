@@ -3,9 +3,10 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "tsc && vite build",
+        "build": "tsc && vite build && vite build --ssr",
         "dev": "vite",
-        "export:static": "vite build --mode static && php artisan site:export && vite build"
+        "export:static": "vite build --mode static && vite build --ssr --mode static && php artisan site:export && npm run build",
+        "check:links": "node scripts/check-links.mjs"
     },
     "devDependencies": {
         "@headlessui/react": "^2.0.0",

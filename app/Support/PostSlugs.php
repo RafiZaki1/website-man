@@ -28,7 +28,10 @@ class PostSlugs
     public static function regenerate(): array
     {
         $changed = [];
-        foreach (Post::where(DB::raw('CHAR_LENGTH(slug)'), '>', Slug::MAX)->orderBy('id')->get(['id', 'title', 'slug']) as $post) {
+        // Too long, or shortened earlier under older rules (it is the target of a redirect).
+        $shortened = Redirect::where('to_path', 'like', '/berita/%')->pluck('to_path')->map(fn ($p) => substr($p, 8));
+        $posts = Post::where(DB::raw('CHAR_LENGTH(slug)'), '>', Slug::MAX)->orWhereIn('slug', $shortened)->orderBy('id')->get(['id', 'title', 'slug']);
+        foreach ($posts as $post) {
             $new = Slug::unique($post->title, fn ($s) => Post::where('slug', $s)->whereKeyNot($post->id)->exists());
             if ($new === $post->slug) {
                 continue;

@@ -77,9 +77,8 @@ class PostController extends Controller
             'post' => [
                 ...$post->toCard(),
                 'body' => $post->body,
-                'source_url' => $post->source_url,
-                'absolute_url' => route('posts.show', $post->slug),
-                'image_absolute' => $post->image ? url(Media::url($post->image)) : null,
+                // "Terbit pertama di situs lama" only where SITE_SHOW_SOURCE_LINK asks for it.
+                'source_url' => config('site.show_source_link') ? $post->source_url : null,
             ],
             'related' => $related,
             'older' => $older?->only(['title', 'slug']),

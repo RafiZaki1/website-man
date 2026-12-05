@@ -27,6 +27,8 @@ export type PageProps<
         user: User | null;
     };
     site: SiteSettings;
+    /** Public address (no trailing slash), this page's canonical path (null: none) and whether indexing is allowed. */
+    seo: { url: string; path: string | null; indexable: boolean };
     menus: MenuTree | [];
     adminNav: AdminNavGroup[];
     flash: {

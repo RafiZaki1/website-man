@@ -7,7 +7,7 @@ type A = { name: string; graduation_year: number | null; current: string | null;
 
 export default function Alumni({ alumni, stories }: { alumni: A[]; stories: PostCard[] }) {
     return (
-        <PublicLayout title="Alumni">
+        <PublicLayout title="Alumni" description="Cerita lulusan MAN 2 Mojokerto setelah meninggalkan madrasah, serta kabar terbaru tentang alumni dari liputan Humas madrasah.">
             <PageHeader title="Jejak Alumni" kicker="Alumni" summary="Cerita lulusan MAN 2 Mojokerto setelah meninggalkan madrasah." crumbs={[{ label: 'Alumni' }]} />
             <div className="container-site space-y-16 py-12 sm:py-16">
                 {alumni.length > 0 ? (

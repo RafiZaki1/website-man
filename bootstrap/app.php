@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\RobotsHeader;
 use App\Models\Menu;
 use App\Models\Redirect;
 use App\Support\Settings;
@@ -22,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(RobotsHeader::class);
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
@@ -61,6 +63,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 'site' => Settings::public(),
                 'menus' => Menu::tree(),
                 'flash' => [],
+                // Error pages are never indexed and have no canonical address.
+                'seo' => ['url' => config('site.url'), 'path' => null, 'indexable' => false],
             ])->toResponse($request)->setStatusCode($status);
         });
     })->create();

@@ -4,15 +4,16 @@ import Poster from '@/Components/Site/Poster';
 import ReadingProgress from '@/Components/Site/ReadingProgress';
 import PublicLayout from '@/Layouts/PublicLayout';
 import { formatDate } from '@/lib/format';
-import type { PostCard } from '@/types';
-import { Head, Link } from '@inertiajs/react';
+import type { PageProps, PostCard } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
 import { useRef, useState } from 'react';
-import { absoluteUrl } from '@/lib/static';
+import { absolute, breadcrumbLd, describe } from '@/lib/seo';
+import { useSite } from '@/lib/site';
 
 type Neighbour = { title: string; slug: string } | null;
 
 interface Props {
-    post: PostCard & { body: string | null; source_url: string | null; absolute_url: string; image_absolute: string | null };
+    post: PostCard & { body: string | null; source_url: string | null };
     related: PostCard[];
     older: Neighbour;
     newer: Neighbour;
@@ -61,22 +62,41 @@ function PosterFigure({ post, className = '' }: { post: Props['post']; className
 
 export default function PostShow({ post, related, older, newer }: Props) {
     const body = useArticle(post.body);
-    const shareUrl = absoluteUrl(post.absolute_url);
+    const { seo } = usePage<PageProps>().props;
+    const { site, text } = useSite();
+    // The public address, so shared links point at the site and not at whichever host rendered the page.
+    const shareUrl = `${seo.url}${post.url}`;
     const readRef = useRef<HTMLDivElement>(null);
     // A category that is literally called "Berita" would only repeat the crumb before it.
     const showCategory = post.category && post.category.name.toLowerCase() !== 'berita';
 
     return (
-        <PublicLayout title={post.title} description={post.excerpt ?? undefined}>
-            <Head>
-                <link rel="canonical" href={shareUrl} head-key="canonical" />
-                <meta property="og:type" content="article" head-key="og:type" />
-                <meta property="og:title" content={post.title} head-key="og:title" />
-                {post.excerpt && <meta property="og:description" content={post.excerpt} head-key="og:description" />}
-                <meta property="og:url" content={shareUrl} head-key="og:url" />
-                {post.image_absolute && <meta property="og:image" content={absoluteUrl(post.image_absolute)} head-key="og:image" />}
-                <meta name="twitter:card" content="summary_large_image" head-key="twitter:card" />
-            </Head>
+        <PublicLayout
+            title={post.title}
+            description={post.excerpt || post.body}
+            image={post.image}
+            type="article"
+            published={post.published_at}
+            jsonLd={[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'NewsArticle',
+                    headline: post.title.slice(0, 110),
+                    description: describe(post.excerpt || post.body),
+                    datePublished: post.published_at,
+                    image: post.image ? [absolute(seo.url, post.image)] : undefined,
+                    mainEntityOfPage: shareUrl,
+                    author: { '@type': 'Organization', name: text('contact_person') || `Humas ${text('site_name')}` },
+                    publisher: { '@type': 'Organization', name: text('site_full_name') || text('site_name'), logo: { '@type': 'ImageObject', url: absolute(seo.url, site.logo as string | null) } },
+                },
+                breadcrumbLd(seo.url, [
+                    { name: 'Beranda', path: '/' },
+                    { name: 'Berita', path: '/berita' },
+                    ...(showCategory ? [{ name: post.category!.name, path: `/berita?kategori=${post.category!.slug}` }] : []),
+                    { name: post.title },
+                ]),
+            ]}
+        >
             <ReadingProgress target={readRef} />
 
             <article>

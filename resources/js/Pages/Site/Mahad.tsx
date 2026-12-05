@@ -15,7 +15,7 @@ interface Props {
 export default function Mahad({ page, section, posts }: Props) {
     const c = section?.config ?? {};
     return (
-        <PublicLayout title="Ma'had Fazat">
+        <PublicLayout title="Ma'had Fazat" description="Ma'had Fazat, asrama santri MAN 2 Mojokerto: profil, kegiatan, dan informasi pendaftaran asrama.">
             <PageHeader title={section?.title ?? "Ma'had Fazat"} kicker="Asrama" summary={section?.subtitle} crumbs={[{ label: "Ma'had" }]}>
                 {c.primary_label && c.primary_url && (
                     <SmartLink href={c.primary_url} newTab={isExternal(c.primary_url)} className="btn-primary mt-8 px-6">

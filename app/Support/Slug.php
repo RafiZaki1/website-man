@@ -5,11 +5,14 @@ namespace App\Support;
 use Illuminate\Support\Str;
 
 /**
- * Readable URL slugs: at most MAX characters, always cut between words, never mid-word.
+ * Readable URL slugs: at most MAX characters, cut between words (never mid-word) and not ending on a joining word.
  */
 final class Slug
 {
     public const MAX = 80;
+
+    /** Words a shortened slug should not end on ("...pembangunan-dan" reads as cut off). */
+    public const DANGLING = ['dan', 'di', 'ke', 'dari', 'yang', 'untuk', 'dengan', 'atau', 'pada', 'oleh', 'dalam', 'bagi', 'serta', 'sebagai', 'melalui', 'hingga'];
 
     public static function make(string $text, int $max = self::MAX): string
     {
@@ -22,8 +25,12 @@ final class Slug
         // Keep one extra character so a hyphen right at the limit still counts as a word boundary.
         $cut = substr($slug, 0, $max + 1);
         $space = strrpos($cut, '-');
+        $words = explode('-', $space ? substr($cut, 0, $space) : substr($slug, 0, $max));
+        while (count($words) > 3 && in_array(end($words), self::DANGLING, true)) {
+            array_pop($words);
+        }
 
-        return $space ? substr($cut, 0, $space) : substr($slug, 0, $max);
+        return implode('-', $words);
     }
 
     /**

@@ -6,7 +6,7 @@ type Mag = { title: string; edition: string | null; cover: string | null; url: s
 
 export default function Magazines({ magazines }: { magazines: Mag[] }) {
     return (
-        <PublicLayout title="Majalah FAST">
+        <PublicLayout title="Majalah FAST" description="Majalah FAST, terbitan siswa MAN 2 Mojokerto. Baca edisi-edisi yang sudah terbit secara daring.">
             <PageHeader title="Majalah FAST" kicker="Terbitan" summary="Majalah sekolah MAN 2 Mojokerto, dibaca langsung di peramban." crumbs={[{ label: 'Majalah' }]} />
             <div className="container-site py-12 sm:py-16">
                 {magazines.length === 0 ? (

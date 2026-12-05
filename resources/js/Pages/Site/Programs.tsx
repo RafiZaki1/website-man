@@ -22,7 +22,7 @@ function List({ items, start = 1 }: { items: Item[]; start?: number }) {
 
 export default function Programs({ unggulan, bidang }: { unggulan: Item[]; bidang: Item[] }) {
     return (
-        <PublicLayout title="Program Madrasah">
+        <PublicLayout title="Program Madrasah" description="Program unggulan dan bidang kerja MAN 2 Mojokerto: madrasah berbasis ma'had, keterampilan, riset, digital, dan adiwiyata.">
             <PageHeader title="Program Madrasah" kicker="Program" summary="Program unggulan dan bidang kerja yang menggerakkan kegiatan MAN 2 Mojokerto." crumbs={[{ label: 'Program' }]} />
             <div className="container-site space-y-16 py-12 sm:py-16">
                 <section id="unggulan" aria-labelledby="ung-t" className="scroll-mt-6">

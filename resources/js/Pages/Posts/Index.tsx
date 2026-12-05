@@ -42,10 +42,14 @@ export default function PostsIndex({ posts: serverPosts, filters: serverFilters,
     const { text } = useSite();
     // The static export pre-builds every category/year/page list, but free-text search cannot be pre-built:
     // there the browser filters a small index of all posts (cari.json) instead.
-    const [wanted] = useState(urlFilters);
+    // Read after the first render, so the HTML rendered ahead of time and the browser start out identical.
+    const [wanted, setWanted] = useState<Filters | null>(null);
+    useEffect(() => setWanted(urlFilters()), []);
     const [found, setFound] = useState<PostCard[] | null>(null);
+    const [loading, setLoading] = useState(false);
     useEffect(() => {
         if (!wanted) return;
+        setLoading(true);
         const needle = wanted.q.toLowerCase();
         fetch('/cari.json')
             .then((r) => r.json())
@@ -59,7 +63,7 @@ export default function PostsIndex({ posts: serverPosts, filters: serverFilters,
     const posts: Paginated<PostCard> = wanted ? { ...serverPosts, data: found ?? [], total: found?.length ?? 0, current_page: 1, last_page: 1, links: [] } : serverPosts;
 
     const [q, setQ] = useState(filters.q);
-    const [loading, setLoading] = useState(!!wanted);
+    useEffect(() => { if (wanted) setQ(wanted.q); }, [wanted]);
     useEffect(() => { if (found) setLoading(false); }, [found]);
     const go = (f: Filters) => router.get('/berita', query(f), { preserveScroll: true, onStart: () => setLoading(true), onFinish: () => setLoading(false) });
     const submit = (e: FormEvent) => { e.preventDefault(); go({ ...filters, q }); };
@@ -72,7 +76,10 @@ export default function PostsIndex({ posts: serverPosts, filters: serverFilters,
     const wa = text('whatsapp');
 
     return (
-        <PublicLayout title={current ? `Kabar ${current.name}` : 'Kabar Madrasah'} description="Arsip berita dan prestasi MAN 2 Mojokerto.">
+        <PublicLayout
+            title={current ? `Kabar ${current.name}${filters.tahun ? ` ${filters.tahun}` : ''}` : `Kabar Madrasah${filters.tahun ? ` ${filters.tahun}` : ''}`}
+            description={`Arsip ${current ? `berita ${current.name.toLowerCase()}` : 'berita'} MAN 2 Mojokerto${filters.tahun ? ` tahun ${filters.tahun}` : ''}: liputan Humas tentang kegiatan, prestasi siswa, dan layanan madrasah.`}
+        >
             <PageHeader
                 title={current ? `Kabar ${current.name}` : 'Kabar Madrasah'}
                 kicker={`${posts.total} tulisan`}

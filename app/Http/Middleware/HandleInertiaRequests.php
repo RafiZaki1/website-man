@@ -37,6 +37,13 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'site' => fn () => Settings::public(),
+            // Absolute addresses for canonical links and link previews, and whether search engines may index.
+            'seo' => fn () => [
+                'url' => config('site.url'),
+                // A filtered news list is its own page; any other query string (tracking, search) is not.
+                'path' => $request->getPathInfo().(($request->is('berita') && ($q = http_build_query(array_filter($request->only(['kategori', 'tahun', 'page']))))) ? "?{$q}" : ''),
+                'indexable' => (bool) config('site.indexable'),
+            ],
             'menus' => fn () => $request->routeIs('admin.*') || $request->routeIs('profile.*') ? [] : Menu::tree(),
             'adminNav' => fn () => $user && ($request->routeIs('admin.*') || $request->routeIs('profile.*')) ? AdminNav::for($user) : [],
             'flash' => [

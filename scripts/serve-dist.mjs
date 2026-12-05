@@ -22,7 +22,10 @@ const types = {
 /** path-to-regexp subset used in vercel.json: `:name` segments and `(.*)` groups. */
 function pattern(source) {
     const keys = [];
-    const re = source.replace(/[.+?^${}|[\]\\]/g, '\\$&').replace(/:(\w+)/g, (_, k) => (keys.push(k), '([^/]+)'));
+    const re = source
+        .split('(.*)')
+        .map((part) => part.replace(/[.+?^${}|[\]\\*()]/g, '\\$&').replace(/:(\w+)/g, (_, k) => (keys.push(k), '([^/]+)')))
+        .join('(.*)');
     return { re: new RegExp(`^${re}$`), keys };
 }
 function match(source, p) {

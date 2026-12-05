@@ -32,7 +32,7 @@ export default function Gallery({ albums }: { albums: Album[] }) {
     const cur = open ? albums[open.a].photos[open.p] : null;
 
     return (
-        <PublicLayout title="Galeri Kegiatan">
+        <PublicLayout title="Galeri Kegiatan" description="Dokumentasi foto kegiatan MAN 2 Mojokerto: upacara, lomba, kegiatan ekstrakurikuler, dan acara madrasah lainnya, dikelompokkan per album.">
             <PageHeader title="Galeri Kegiatan" kicker="Galeri" summary="Dokumentasi kegiatan siswa dan madrasah dari liputan Humas." crumbs={[{ label: 'Galeri' }]} />
             <div className="container-site space-y-16 py-12 sm:py-16">
                 {albums.length === 0 && <p className="rounded-2xl border border-dashed border-ln bg-w p-8 text-m">Belum ada album yang dipublikasikan.</p>}

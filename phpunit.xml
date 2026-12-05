@@ -23,6 +23,9 @@
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
         <env name="CACHE_STORE" value="array"/>
+        <env name="INERTIA_SSR_ENABLED" value="false"/>
+        <env name="SITE_URL" value="https://contoh.sch.id"/>
+        <env name="SITE_INDEXABLE" value="false"/>
         <env name="DB_CONNECTION" value="mysql"/>
         <env name="DB_DATABASE" value="man2_mojokerto_test"/>
         <env name="DB_URL" value=""/>

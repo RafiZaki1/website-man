@@ -18,7 +18,7 @@ export default function Profile({ sambutan, profil, sejarah, head }: Props) {
     const photo = typeof site.head_photo === 'string' ? site.head_photo : null;
 
     return (
-        <PublicLayout title="Profil Madrasah">
+        <PublicLayout title="Profil Madrasah" description="Profil MAN 2 Mojokerto: sambutan kepala madrasah, visi dan misi, serta sejarah madrasah di bawah Kementerian Agama Kabupaten Mojokerto.">
             <PageHeader title="Profil MAN 2 Mojokerto" kicker="Profil" summary="Sambutan kepala madrasah, visi dan misi, serta perjalanan madrasah sejak 1948." crumbs={[{ label: 'Profil' }]} />
             <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-12 py-12 lg:grid-cols-12">
                 <nav aria-label="Isi halaman" className="lg:col-span-3">
