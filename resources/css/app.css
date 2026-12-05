@@ -1,9 +1,240 @@
-@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans/index.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Fallback palette; the real values are injected from settings in app.blade.php. */
+:root {
+    --p: #0b5d4b;
+    --a: #e3b94f;
+    --d: #062f26;
+    --t: #e0f2ea;
+    --tl: #c8e6d9;
+    --ln: #d8e1de;
+    --m: #49615b;
+    --g: #f9fcfb;
+    --w: #ffffff;
+}
+
+@layer base {
+    html {
+        @apply bg-w text-d antialiased;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    h1, h2, h3, h4 {
+        @apply font-serif font-bold tracking-[-0.01em] text-d;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--a);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: var(--a);
+    }
+}
+
+@layer components {
+    .container-site {
+        @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+    }
+
+    .btn {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 py-2 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply btn bg-p text-white hover:bg-d;
+    }
+
+    .btn-accent {
+        @apply btn bg-a text-d hover:brightness-95;
+    }
+
+    .btn-outline {
+        @apply btn border border-ln bg-w text-d hover:bg-t;
+    }
+
+    .field {
+        @apply block w-full rounded-xl border-ln bg-w text-d placeholder:text-m focus:border-p focus:ring-p;
+    }
+
+    .label {
+        @apply block text-sm font-semibold text-d;
+    }
+
+    .card {
+        @apply rounded-2xl border border-ln bg-w;
+    }
+
+    /* Soft tinted surfaces for cards, all drawn from the brand colours. */
+    .tint-1 { background: color-mix(in srgb, var(--p) 8%, white); }
+    .tint-2 { background: color-mix(in srgb, var(--p) 4%, #eefaf3); }
+    .tint-3 { background: color-mix(in srgb, var(--a) 16%, white); }
+    .tint-4 { background: color-mix(in srgb, var(--p) 13%, white); }
+
+    .chip {
+        @apply inline-flex items-center rounded-full bg-w/90 px-2.5 py-0.5 text-[0.6875rem] font-bold text-p;
+    }
+
+    .btn-ghost-light {
+        @apply btn border border-white/40 text-white hover:bg-white/10;
+    }
+
+    /* Small uppercase section label above a heading. */
+    .kicker {
+        @apply font-sans text-xs font-bold uppercase tracking-[0.14em] text-p;
+    }
+    .on-dark .kicker,
+    .kicker-light {
+        @apply text-a;
+    }
+
+    .display {
+        @apply font-serif font-extrabold leading-[1.08] tracking-[-0.02em] text-d;
+        font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem);
+    }
+
+    .h-section {
+        @apply font-serif text-2xl font-bold leading-tight tracking-[-0.015em] sm:text-[1.75rem];
+    }
+
+    /* "See all" pill, as on school portals: small, solid, unmistakably a link to the full list. */
+    .link-more {
+        @apply inline-flex min-h-10 items-center gap-1.5 rounded-full bg-p px-4 text-xs font-bold text-white transition-colors hover:bg-d;
+    }
+    .on-dark .link-more {
+        @apply bg-white text-p hover:bg-t;
+    }
+
+    /* Story card hover: the title turns green and underlines. */
+    .story:hover .story-title,
+    .story:focus-within .story-title {
+        @apply text-p underline decoration-2 underline-offset-4;
+    }
+    .story img {
+        @apply transition-transform duration-300;
+    }
+    .story:hover img {
+        transform: scale(1.02);
+    }
+
+    /* Horizontal rail that snaps on touch screens and becomes a grid on desktop. */
+    .rail {
+        @apply -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:scroll-px-0 sm:px-0;
+        scrollbar-width: thin;
+    }
+    .rail > * {
+        @apply w-[72%] shrink-0 snap-start sm:w-auto;
+    }
+
+    /* Article body (HTML from the editor, already purified on save). */
+    .prose-article {
+        @apply max-w-[68ch] break-words text-[1.0625rem] leading-[1.8] text-d;
+    }
+    .prose-article > * + * {
+        @apply mt-5;
+    }
+    .prose-article h2 {
+        @apply mt-10 font-serif text-2xl font-semibold;
+    }
+    .prose-article h3 {
+        @apply mt-8 font-serif text-xl font-semibold;
+    }
+    .prose-article a {
+        @apply font-medium text-p underline decoration-a underline-offset-4;
+    }
+    .prose-article ul {
+        @apply list-disc space-y-2 pl-6;
+    }
+    .prose-article ol {
+        @apply list-decimal space-y-2 pl-6 marker:font-semibold marker:text-p;
+    }
+    .prose-article blockquote {
+        @apply rounded-r-xl border-l-4 border-p bg-t px-5 py-4 text-lg text-d;
+    }
+    /* Long reads (news, history, profile pages): a slightly larger size and looser rhythm for comfort. */
+    .prose-reading {
+        @apply text-[1.0625rem] leading-[1.85] text-d/90 sm:text-[1.125rem];
+    }
+    .prose-reading > * + * {
+        @apply mt-6;
+    }
+    .prose-reading h2 {
+        @apply mt-12 scroll-mt-24 font-sans text-[1.5rem] font-extrabold leading-tight text-d sm:text-[1.75rem];
+    }
+    .prose-reading h3 {
+        @apply mt-10 scroll-mt-24 font-sans text-xl font-bold leading-snug text-d;
+    }
+    .prose-reading strong {
+        @apply font-bold text-d;
+    }
+    .prose-reading p.lead {
+        @apply text-[1.1875rem] font-medium leading-[1.7] text-d sm:text-[1.3125rem];
+    }
+    .prose-reading p.slogan {
+        @apply text-xs font-bold uppercase tracking-[0.14em] text-p;
+    }
+    .prose-reading p.slogan + * {
+        @apply mt-3;
+    }
+    .prose-reading p.tags {
+        @apply mt-10 flex flex-wrap gap-2 border-t border-ln pt-6 text-sm leading-none;
+    }
+    .prose-reading p.tags span {
+        @apply rounded-full bg-t px-3 py-1.5 font-semibold text-p;
+    }
+    .prose-reading img {
+        @apply h-auto max-w-full rounded-2xl;
+    }
+    .prose-reading figcaption {
+        @apply mt-2 text-sm text-m;
+    }
+    .prose-reading hr {
+        @apply my-10 border-ln;
+    }
+
+    /* A numbered list inside the head's letter (the "5 M" programme) is set as a grid of cards. */
+    .letter ol {
+        @apply grid list-none gap-3 space-y-0 pl-0 [counter-reset:m] sm:grid-cols-2;
+    }
+    .letter ol > li {
+        @apply flex min-h-16 items-center gap-3 rounded-2xl border border-ln bg-w p-3 pr-4 text-base font-semibold leading-snug [counter-increment:m];
+    }
+    .letter ol > li::before {
+        content: 'M' counter(m);
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-p text-sm font-extrabold text-white;
+    }
+    /* Wide tables scroll inside the column instead of widening the page on phones. */
+    .prose-article table {
+        @apply block w-full max-w-full overflow-x-auto border-collapse text-left text-base;
+    }
+    .prose-article th,
+    .prose-article td {
+        @apply border-b border-ln py-2.5 pr-4 align-top;
+    }
+    .prose-article th {
+        @apply w-40 font-semibold text-m;
+    }
+}
+
+@layer base {
+    a, button, summary, select, label[for], [role='tab'], input[type='checkbox'], input[type='radio'] {
+        cursor: pointer;
+    }
+    button:disabled {
+        cursor: not-allowed;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
