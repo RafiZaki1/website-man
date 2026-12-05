@@ -18,9 +18,9 @@ class HomeSectionSeeder extends Seeder
                 'kicker' => 'Madrasah Aliyah Negeri 2 Mojokerto, terakreditasi A',
                 'primary_label' => 'Daftar PPDB', 'primary_url' => 'https://pmbm2026m2mjkt.com/',
                 'secondary_label' => 'Baca kabar madrasah', 'secondary_url' => '/berita',
-                // Cut from the photo parts of two Humas posters (Survei KBC, Oktober 2026; Gebyar HUT ke-81 RI, Agustus 2026).
+                // The front of the main building, then a photo cut from a Humas poster (Gebyar HUT ke-81 RI, Agustus 2026).
                 'photos' => [
-                    ['src' => 'settings/hero-ruang-komputer.webp', 'alt' => 'Siswa dan guru MAN 2 Mojokerto di ruang komputer madrasah', 'caption' => 'Ruang komputer madrasah'],
+                    ['src' => 'settings/hero-gedung-madrasah.webp', 'alt' => 'Gedung utama MAN 2 Mojokerto dengan papan nama madrasah dan tiang bendera Merah Putih', 'caption' => 'Gedung MAN 2 Mojokerto'],
                     ['src' => 'settings/hero-halaman-madrasah.webp', 'alt' => 'Siswa bermain bola di halaman MAN 2 Mojokerto saat Gebyar HUT ke-81 RI', 'caption' => 'Halaman madrasah'],
                 ],
             ]],
