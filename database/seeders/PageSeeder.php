@@ -61,7 +61,7 @@ class PageSeeder extends Seeder
                 .'<ol><li>Madrasah berbasis Pesantren</li><li>Madrasah berbasis riset</li><li>Madrasah berbasis vokasi atau keterampilan</li><li>Madrasah berwawasan Global</li><li>Madrasah berbasis Adiwiyata</li></ol>'
                 .'<p>Dari program 5 M ini, harapannya adalah MAN 2 Mojokerto mampu meningkatkan kompetensi, menuju siswa/i lulusan MAN 2 Mojokerto yang memiliki karakter kuat, mempunyai kompetensi intelektual yang canggih, mempunyai peradaban dan tidak hanya sukses di dunia tetapi juga dapat meraih keberhasilan di akhirat.</p>'
                 .'<p>Akhirnya, mari kita semua berdoa, memohon pertolongan Allah SWT. Dengan harapan MAN 2 Mojokerto mampu melahirkan generasi yang berakhlaqul karimah, berintelektual yang tinggi dan kecerdasan yang luar biasa.</p>'
-                .'<p>Semoga Allah SWT memberikan petunjuk kepada kita semua keluarga besar MAN 2 Mojokerto.</p><p>Saya akhiri, Ihdinash shirathal mustaqim.</p><p>Wassalamu'alaikum Wr. Wb.</p>',
+                .'<p>Semoga Allah SWT memberikan petunjuk kepada kita semua keluarga besar MAN 2 Mojokerto.</p><p>Saya akhiri, Ihdinash shirathal mustaqim.</p><p>Wassalamu\'alaikum Wr. Wb.</p>',
             ],
             'sejarah' => [
                 'Sejarah MAN 2 Mojokerto',
