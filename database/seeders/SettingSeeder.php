@@ -67,6 +67,8 @@ class SettingSeeder extends Seeder
                 ['og_image', null, 'image', 'Gambar OpenGraph default', '1200x630.'],
             ],
             'beranda' => [
+                ['hero_image', null, 'image', 'Foto banner beranda', 'Foto gedung atau kegiatan madrasah, mendatar (misal 1600x700). Kosong = banner hijau polos.'],
+                ['head_photo', null, 'image', 'Foto kepala madrasah', 'Foto potret untuk kartu sambutan di beranda. Kosong = logo madrasah.'],
                 ['home_intro_title', 'Selamat Datang di MAN 2 Mojokerto', 'text', 'Judul sementara beranda', 'Dipakai sampai section beranda dinamis aktif (Tahap 3).'],
                 ['home_intro_text', 'Terwujudnya madrasah yang Islami, terampil, riset, cerdas dan berwawasan global.', 'textarea', 'Teks sementara beranda'],
             ],

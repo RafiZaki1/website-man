@@ -30,7 +30,8 @@ export default {
                 w: c('w'),
             },
             fontFamily: {
-                serif: ['"Fraunces Variable"', 'Georgia', 'serif'],
+                // Headings use the same clean sans as the body (portal look); "serif" is kept as the heading alias.
+                serif: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
                 sans: ['"Plus Jakarta Sans Variable"', 'system-ui', 'sans-serif'],
             },
             maxWidth: {

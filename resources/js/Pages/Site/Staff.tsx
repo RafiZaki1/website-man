@@ -24,7 +24,7 @@ export default function Staff({ staff, subjects, filter }: { staff: S[]; subject
                     const list = staff.filter((s) => s.type === type);
                     return list.length ? (
                         <section key={type} aria-labelledby={`g-${type}`} className="mb-14">
-                            <h2 id={`g-${type}`} className="border-b-2 border-d pb-3 font-serif text-2xl font-semibold">{label}</h2>
+                            <h2 id={`g-${type}`} className="border-b-2 border-tl pb-3 font-serif text-2xl font-semibold">{label}</h2>
                             <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                                 {list.map((p) => (
                                     <li key={p.name} className="flex items-center gap-4">

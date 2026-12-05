@@ -23,13 +23,13 @@ export default function Header() {
     }, [drawer]);
 
     return (
-        <header className="bg-g">
-            <div className="container-site flex min-h-20 items-center justify-between gap-6 py-4">
+        <header className="sticky top-0 z-40 border-b border-ln bg-w/95 shadow-[0_1px_12px_rgba(6,47,38,0.06)] backdrop-blur lg:static lg:shadow-none">
+            <div className="container-site flex min-h-16 items-center justify-between gap-6 py-2.5 lg:min-h-20 lg:py-4">
                 <SiteLogo />
                 <SearchForm className="ml-auto hidden w-full max-w-xs lg:flex" />
                 <div className="flex shrink-0 items-center gap-2">
                     {ctaLabel && ctaUrl && (
-                        <SmartLink href={ctaUrl} newTab={/^https?:/i.test(ctaUrl)} className="btn-accent hidden sm:inline-flex">
+                        <SmartLink href={ctaUrl} newTab={/^https?:/i.test(ctaUrl)} className="btn-primary hidden sm:inline-flex">
                             {ctaLabel}
                         </SmartLink>
                     )}
@@ -49,11 +49,11 @@ export default function Header() {
             <DesktopNav items={items} label={text('nav_label')} />
 
             {drawer && (
-                <div id="mobile-drawer" className="border-t border-ln bg-g lg:hidden">
+                <div id="mobile-drawer" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ln bg-w lg:hidden">
                     <div className="container-site space-y-3 py-4">
                         <SearchForm />
                         {ctaLabel && ctaUrl && (
-                            <SmartLink href={ctaUrl} newTab={/^https?:/i.test(ctaUrl)} className="btn-accent w-full sm:hidden">
+                            <SmartLink href={ctaUrl} newTab={/^https?:/i.test(ctaUrl)} className="btn-primary w-full sm:hidden">
                                 {ctaLabel}
                             </SmartLink>
                         )}

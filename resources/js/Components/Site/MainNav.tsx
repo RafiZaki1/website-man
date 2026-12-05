@@ -48,8 +48,9 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
             const isOpen = open[depth] === item.id;
             const top = depth === 0;
             const base = top
-                ? 'flex min-h-12 items-center gap-1 border-b-2 px-3 text-sm font-semibold text-d hover:border-a'
-                : 'flex min-h-11 w-full items-center justify-between gap-3 px-4 py-2 text-left text-sm text-d hover:bg-t';
+                ? 'flex min-h-10 items-center gap-1 rounded-lg px-3 text-sm font-semibold transition-colors'
+                : 'flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm text-d hover:bg-t hover:text-p';
+            const pill = (on: boolean) => (on ? 'bg-t text-p' : 'text-d hover:bg-g hover:text-p');
 
             return (
                 <li
@@ -59,7 +60,7 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
                     {hasChildren ? (
                         <button
                             type="button"
-                            className={`${base} ${top ? (isOpen || (!topClaims && inBranch(item)) ? 'border-a' : 'border-transparent') : ''}`}
+                            className={`${base} ${top ? pill(isOpen || (!topClaims && inBranch(item))) : ''}`}
                             aria-expanded={isOpen}
                             onClick={() => toggle(depth, item.id)}
                         >
@@ -67,7 +68,7 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
                             <Icon name={top ? 'chevronDown' : 'chevronRight'} size={16} />
                         </button>
                     ) : item.href ? (
-                        <SmartLink href={item.href} newTab={item.new_tab} className={`${base} ${top ? (current(item.href) ? 'border-a' : 'border-transparent') : ''}`} aria-current={current(item.href) ? 'page' : undefined} onClick={() => setOpen([])}>
+                        <SmartLink href={item.href} newTab={item.new_tab} className={`${base} ${top ? pill(current(item.href)) : ''}`} aria-current={current(item.href) ? 'page' : undefined} onClick={() => setOpen([])}>
                             {item.label}
                             {item.new_tab && <Icon name="external" size={14} className="text-m" />}
                         </SmartLink>
@@ -75,13 +76,13 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
 
                     {hasChildren && isOpen && (
                         <ul
-                            className={`absolute z-40 min-w-64 rounded-md border border-ln bg-w py-1 shadow-lg ${
-                                top ? 'left-0 top-full' : 'left-full top-0 -mt-1'
+                            className={`absolute z-40 min-w-64 rounded-xl border border-ln bg-w p-1.5 shadow-xl ${
+                                top ? 'left-0 top-full mt-1' : 'left-full top-0 -mt-1.5 ml-1'
                             }`}
                         >
                             {item.href && (
                                 <li>
-                                    <SmartLink href={item.href} newTab={item.new_tab} className="flex min-h-11 items-center px-4 py-2 text-sm font-semibold text-p hover:bg-t">
+                                    <SmartLink href={item.href} newTab={item.new_tab} className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-p hover:bg-t">
                                         {item.label}
                                     </SmartLink>
                                 </li>
@@ -94,11 +95,9 @@ export function DesktopNav({ items, label }: { items: MenuItem[]; label: string 
         });
 
     return (
-        <nav ref={ref} aria-label={label} className="hidden bg-g lg:block">
+        <nav ref={ref} aria-label={label} className="hidden border-t border-ln bg-w lg:block">
             <div className="container-site">
-                <div className="border-y border-d/15">
-                    <ul className="-mx-3 flex flex-wrap">{renderItems(items, 0)}</ul>
-                </div>
+                <ul className="-mx-3 flex flex-wrap gap-0.5 py-2">{renderItems(items, 0)}</ul>
             </div>
         </nav>
     );

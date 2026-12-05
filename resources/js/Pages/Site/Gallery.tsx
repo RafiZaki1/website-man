@@ -35,10 +35,10 @@ export default function Gallery({ albums }: { albums: Album[] }) {
         <PublicLayout title="Galeri Kegiatan">
             <PageHeader title="Galeri Kegiatan" kicker="Galeri" summary="Dokumentasi kegiatan siswa dan madrasah dari liputan Humas." crumbs={[{ label: 'Galeri' }]} />
             <div className="container-site space-y-16 py-12 sm:py-16">
-                {albums.length === 0 && <p className="rounded-sm border border-dashed border-d/25 bg-w p-8 text-m">Belum ada album yang dipublikasikan.</p>}
+                {albums.length === 0 && <p className="rounded-2xl border border-dashed border-ln bg-w p-8 text-m">Belum ada album yang dipublikasikan.</p>}
                 {albums.map((a, ai) => (
                     <section key={a.slug} id={a.slug} aria-labelledby={`${a.slug}-t`} className="scroll-mt-6">
-                        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-d pb-3">
+                        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-tl pb-3">
                             <h2 id={`${a.slug}-t`} className="font-serif text-2xl font-semibold sm:text-3xl">{a.title}</h2>
                             <p className="text-sm text-m">{a.photos.length} foto{a.date && <> / {formatDate(a.date)}</>}</p>
                         </div>
@@ -46,7 +46,7 @@ export default function Gallery({ albums }: { albums: Album[] }) {
                         <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                             {a.photos.map((p, pi) => (
                                 <li key={pi}>
-                                    <button type="button" onClick={() => show(ai, pi)} className="group block w-full overflow-hidden rounded-sm bg-tl" aria-label={`Perbesar foto ${pi + 1}: ${p.caption ?? a.title}`}>
+                                    <button type="button" onClick={() => show(ai, pi)} className="group block w-full overflow-hidden rounded-2xl bg-tl" aria-label={`Perbesar foto ${pi + 1}: ${p.caption ?? a.title}`}>
                                         {p.src && <img src={p.src} alt="" width={p.width ?? 720} height={p.height ?? 900} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]" />}
                                     </button>
                                 </li>

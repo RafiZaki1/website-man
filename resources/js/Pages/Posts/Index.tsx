@@ -94,7 +94,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
 
                     <div className={`transition-opacity ${loading ? 'opacity-50' : ''}`}>
                         {posts.data.length === 0 ? (
-                            <div className="mt-10 rounded-sm border border-dashed border-d/25 bg-w p-8">
+                            <div className="mt-10 rounded-2xl border border-dashed border-ln bg-w p-8">
                                 <h2 className="font-serif text-2xl font-semibold">Belum ada berita yang cocok</h2>
                                 <p className="mt-2 text-m">Coba kata kunci lain, atau lihat semua berita tanpa filter.</p>
                                 <Link href="/berita" className="btn-primary mt-5">Lihat semua berita</Link>
@@ -103,7 +103,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
                             <>
                                 {showLead && (
                                     <article className="story relative mt-8 grid gap-6 border-b border-ln pb-10 sm:grid-cols-[minmax(0,15rem)_1fr]">
-                                        <Poster src={first.image} width={first.image_width} height={first.image_height} priority className="rounded-sm" />
+                                        <Poster src={first.image} width={first.image_width} height={first.image_height} priority className="rounded-2xl" />
                                         <div className="flex flex-col">
                                             <p className="kicker text-xs">Terbaru</p>
                                             <h2 className="story-title mt-3 font-serif text-2xl font-semibold leading-tight sm:text-[2rem]">
@@ -174,7 +174,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
                         </section>
                     )}
                     {wa && (
-                        <section className="rounded-sm bg-p p-6 text-white">
+                        <section className="rounded-2xl bg-p p-6 text-white">
                             <h2 className="font-serif text-xl font-semibold text-white">Punya kabar untuk diliput?</h2>
                             <p className="mt-2 text-sm leading-relaxed text-t">Kirim informasi kegiatan atau prestasi ke Humas MAN 2 Mojokerto.</p>
                             <a href={waHref(wa)} target="_blank" rel="noopener noreferrer" className="btn-accent mt-5 w-full">

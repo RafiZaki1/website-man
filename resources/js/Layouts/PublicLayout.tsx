@@ -1,3 +1,4 @@
+import BottomNav from '@/Components/Site/BottomNav';
 import Footer from '@/Components/Site/Footer';
 import Header from '@/Components/Site/Header';
 import Topbar from '@/Components/Site/Topbar';
@@ -33,7 +34,11 @@ export default function PublicLayout({ title, description, children }: Props) {
             <main id="konten" tabIndex={-1} className="min-h-[50vh] focus:outline-none">
                 {children}
             </main>
-            <Footer />
+            {/* Room for the fixed bottom navigation on phones and tablets. */}
+            <div className="bg-d pb-[calc(76px+env(safe-area-inset-bottom))] lg:pb-0">
+                <Footer />
+            </div>
+            <BottomNav />
         </>
     );
 }

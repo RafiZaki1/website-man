@@ -17,6 +17,8 @@ const paths = {
     x: <path d="M4 4l16 16M20 4 4 20" />,
     tiktok: <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.3 4 5 4.3" />,
     home: <><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /></>,
+    school: <><path d="M4 21V9l8-6 8 6v12" /><path d="M9 21v-6h6v6M9 10h.01M15 10h.01" /></>,
+    cap: <><path d="M22 9 12 4 2 9l10 5 10-5Z" /><path d="M6 11v5c3 2 9 2 12 0v-5" /></>,
     settings: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></>,
     user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
     logout: <><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4" /><path d="M10 16l-4-4 4-4M6 12h10" /></>,
@@ -59,8 +61,8 @@ interface Props extends SVGProps<SVGSVGElement> {
     size?: number;
 }
 
-/** Stroke icon with square caps (a printed, editorial line rather than the rounded app-icon look). Decorative by default; pass aria-label to expose it. */
-export default function Icon({ name, size = 20, strokeWidth = 1.6, ...rest }: Props) {
+/** Stroke icon with rounded caps. Decorative by default; pass aria-label to expose it. */
+export default function Icon({ name, size = 20, strokeWidth = 1.8, ...rest }: Props) {
     const labelled = 'aria-label' in rest;
     return (
         <svg
@@ -70,8 +72,8 @@ export default function Icon({ name, size = 20, strokeWidth = 1.6, ...rest }: Pr
             fill="none"
             stroke="currentColor"
             strokeWidth={strokeWidth}
-            strokeLinecap="square"
-            strokeLinejoin="miter"
+            strokeLinecap="round"
+            strokeLinejoin="round"
             aria-hidden={labelled ? undefined : true}
             role={labelled ? 'img' : undefined}
             focusable="false"

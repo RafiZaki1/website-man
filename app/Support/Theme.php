@@ -23,15 +23,14 @@ class Theme
         return [
             'p' => $p,
             'a' => $a,
-            // Warm "paper" neutrals: each is a warm base with a trace of the primary,
-            // so every surface still belongs to the brand colour.
+            // Clean white surfaces with a mint tint drawn from the primary, so every surface still belongs to the brand colour.
             'd' => static::mix($p, '#000000', 0.50),
-            't' => static::mix($p, '#efe7d4', 0.975),
-            'tl' => static::mix($p, '#e5dbc3', 0.96),
-            'ln' => static::mix($p, '#ded3bb', 0.97),
-            'm' => static::mix($p, '#5b4b33', 0.60),
-            'g' => static::mix($p, '#f8f4e9', 0.985),
-            'w' => static::mix($p, '#fffdf7', 0.995),
+            't' => static::mix($p, '#eefbf4', 0.94),
+            'tl' => static::mix($p, '#ddf5e9', 0.90),
+            'ln' => static::mix($p, '#e3e8e6', 0.95),
+            'm' => static::mix($p, '#56625e', 0.82),
+            'g' => static::mix($p, '#fafdfb', 0.99),
+            'w' => '#ffffff',
         ];
     }
 

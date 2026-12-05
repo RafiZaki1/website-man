@@ -65,7 +65,7 @@ export default function PostShow({ post, related }: Props) {
                 <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-10 border-t border-ln pt-10 lg:grid-cols-12">
                     <div className="lg:col-span-4">
                         <div className="lg:sticky lg:top-6">
-                            <Poster src={post.image} width={post.image_width} height={post.image_height} priority alt={`Poster: ${post.title}`} className="mx-auto max-w-sm rounded-sm lg:max-w-none" />
+                            <Poster src={post.image} width={post.image_width} height={post.image_height} priority alt={`Poster: ${post.title}`} className="mx-auto max-w-sm rounded-2xl lg:max-w-none" />
                             <div className="mt-6 flex flex-wrap gap-2">
                                 <a href={`https://wa.me/?text=${share}`} target="_blank" rel="noopener noreferrer" className="btn-outline">
                                     <Icon name="whatsapp" size={18} /> Bagikan

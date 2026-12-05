@@ -35,14 +35,14 @@ export default function Profile({ sambutan, profil, sejarah, head }: Props) {
                             <h2 id={`${p.id}-t`} className="h-section">{p.title}</h2>
                             {p.id === 'sambutan' && head.quote && (
                                 <figure className="mt-8 max-w-[68ch] border-l-2 border-a pl-6">
-                                    <blockquote className="font-serif text-xl italic leading-relaxed sm:text-2xl">{head.quote}</blockquote>
+                                    <blockquote className="text-lg font-medium leading-relaxed sm:text-xl">{head.quote}</blockquote>
                                     <figcaption className="mt-3 text-sm"><span className="font-semibold">{head.name}</span>, <span className="text-m">{head.role}</span></figcaption>
                                 </figure>
                             )}
                             {p.id === 'sejarah' && head.timeline && (
                                 <ol className="mt-8 grid max-w-3xl gap-6 sm:grid-cols-3">
                                     {head.timeline.map((t) => (
-                                        <li key={t.year} className="border-t-2 border-d pt-3">
+                                        <li key={t.year} className="border-t-2 border-tl pt-3">
                                             <p className="font-serif text-2xl font-semibold text-p">{t.year}</p>
                                             <p className="mt-1 text-sm text-m">{t.text}</p>
                                         </li>

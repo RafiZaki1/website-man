@@ -13,8 +13,8 @@ export default function Alumni({ alumni, stories }: { alumni: A[]; stories: Post
                 {alumni.length > 0 ? (
                     <ul className="grid gap-8 lg:grid-cols-3">
                         {alumni.map((a) => (
-                            <li key={a.name} className="border-t-2 border-d pt-5">
-                                {a.quote && <p className="font-serif text-lg italic leading-relaxed">{a.quote}</p>}
+                            <li key={a.name} className="border-t-2 border-tl pt-5">
+                                {a.quote && <p className="text-base leading-relaxed text-d">{a.quote}</p>}
                                 <p className="mt-4 font-semibold">{a.name}</p>
                                 <p className="text-sm text-m">{[a.graduation_year && `Lulus ${a.graduation_year}`, a.current].filter(Boolean).join(', ')}</p>
                             </li>

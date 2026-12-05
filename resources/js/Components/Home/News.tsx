@@ -1,8 +1,6 @@
 import Icon from '@/Components/Icon';
-import Poster from '@/Components/Site/Poster';
 import SectionHead from '@/Components/Site/SectionHead';
-import { StoryRow, StoryTile } from '@/Components/Site/StoryCard';
-import { formatDate } from '@/lib/format';
+import { StoryCompact, StoryFeature } from '@/Components/Site/StoryCard';
 import type { HomeSectionData, PostCard } from '@/types';
 import { Link } from '@inertiajs/react';
 import { useRef, useState, type KeyboardEvent } from 'react';
@@ -28,15 +26,15 @@ export default function News({ s }: { s: HomeSectionData<Data, Cfg> }) {
 
     const [lead, ...rest] = s.data.items;
     const side = rest.slice(0, 3);
-    const rail = rest.slice(3, 7);
+    const more = rest.slice(3, 7);
     const tab = s.data.tabs.find((t) => t.slug === active);
 
     return (
-        <section aria-labelledby="news-title" className="py-14 sm:py-20">
+        <section aria-labelledby="news-title" className="py-10 sm:py-14">
             <div className="container-site">
-                <SectionHead id="news-title" title={s.title} subtitle={s.subtitle} action={{ label: c.more_label, url: c.more_url }} />
+                <SectionHead id="news-title" kicker="Berita & cerita" title={s.title} subtitle={s.subtitle} action={{ label: c.more_label, url: c.more_url }} />
 
-                <div role="tablist" aria-label="Kategori berita" className="mt-8 flex gap-6 overflow-x-auto border-b border-ln">
+                <div role="tablist" aria-label="Kategori berita" className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
                     {tabs.map((t, i) => (
                         <button
                             key={t.slug || 'latest'}
@@ -48,20 +46,20 @@ export default function News({ s }: { s: HomeSectionData<Data, Cfg> }) {
                             tabIndex={active === t.slug ? 0 : -1}
                             onClick={() => setActive(t.slug)}
                             onKeyDown={(e) => onKey(e, i)}
-                            className={`-mb-px min-h-11 shrink-0 border-b-2 text-sm font-semibold transition-colors ${active === t.slug ? 'border-a text-d' : 'border-transparent text-m hover:text-d'}`}
+                            className={`min-h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition-colors ${active === t.slug ? 'border-p bg-p text-white' : 'border-ln bg-w text-d hover:border-p hover:text-p'}`}
                         >
                             {t.name}
                         </button>
                     ))}
                 </div>
 
-                <div id="news-panel" role="tabpanel" aria-labelledby={`tab-${active || 'latest'}`} className="pt-8">
+                <div id="news-panel" role="tabpanel" aria-labelledby={`tab-${active || 'latest'}`} className="pt-5">
                     {tab ? (
                         <>
-                            <div className="rail sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
-                                {tab.posts.map((p) => <StoryTile key={p.id} post={p} />)}
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                {tab.posts.map((p, i) => <StoryCompact key={p.id} post={p} index={i} />)}
                             </div>
-                            <p className="mt-6">
+                            <p className="mt-5">
                                 <Link href={`/berita?kategori=${tab.slug}`} className="link-more">
                                     Semua kabar {tab.name.toLowerCase()}
                                     <Icon name="arrowRight" size={16} />
@@ -70,34 +68,15 @@ export default function News({ s }: { s: HomeSectionData<Data, Cfg> }) {
                         </>
                     ) : (
                         <>
-                            <div className="grid gap-10 lg:grid-cols-12">
-                                {lead && (
-                                    <article className="story relative grid gap-6 sm:grid-cols-2 lg:col-span-7">
-                                        <Poster src={lead.image} width={lead.image_width} height={lead.image_height} className="rounded-sm" />
-                                        <div className="flex flex-col">
-                                            <p className="text-xs font-semibold text-m">
-                                                <span className="text-p">{lead.category?.name}</span>{' '}
-                                                <time dateTime={lead.published_at ?? undefined}>{formatDate(lead.published_at)}</time>
-                                            </p>
-                                            <h3 className="story-title mt-3 font-serif text-2xl font-semibold leading-tight sm:text-3xl">
-                                                <Link href={lead.url} className="after:absolute after:inset-0">{lead.title}</Link>
-                                            </h3>
-                                            {lead.excerpt && <p className="mt-4 line-clamp-5 leading-relaxed text-m">{lead.excerpt}</p>}
-                                            <p className="mt-4 text-xs text-m">{lead.reading_minutes} menit baca</p>
-                                        </div>
-                                    </article>
-                                )}
-                                <div className="divide-y divide-ln lg:col-span-5 lg:border-l lg:border-ln lg:pl-10">
-                                    {side.map((p) => (
-                                        <div key={p.id} className="py-5 first:pt-0 last:pb-0">
-                                            <StoryRow post={p} />
-                                        </div>
-                                    ))}
+                            <div className="grid gap-4 lg:grid-cols-12">
+                                {lead && <div className="lg:col-span-7"><StoryFeature post={lead} /></div>}
+                                <div className="grid content-start gap-4 lg:col-span-5">
+                                    {side.map((p, i) => <StoryCompact key={p.id} post={p} index={i} />)}
                                 </div>
                             </div>
-                            {rail.length > 0 && (
-                                <div className="rail mt-12 border-t border-ln pt-10 sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-                                    {rail.map((p) => <StoryTile key={p.id} post={p} />)}
+                            {more.length > 0 && (
+                                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                                    {more.map((p, i) => <StoryCompact key={p.id} post={p} index={i + 3} />)}
                                 </div>
                             )}
                         </>

@@ -15,15 +15,15 @@ interface Props {
 /** Left-aligned section heading; the optional action sits on the baseline at the right. */
 export default function SectionHead({ id, kicker, title, subtitle, action, aside, className = '' }: Props) {
     return (
-        <div className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-4 ${className}`}>
+        <div className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-3 ${className}`}>
             <div className="max-w-2xl">
-                {kicker && <p className="kicker mb-3">{kicker}</p>}
+                {kicker && <p className="kicker mb-1.5">{kicker}</p>}
                 {title && (
                     <h2 id={id} className="h-section">
                         {title}
                     </h2>
                 )}
-                {subtitle && <p className="mt-3 text-base leading-relaxed text-m sm:text-lg">{subtitle}</p>}
+                {subtitle && <p className="mt-1.5 text-sm leading-relaxed text-m sm:text-base">{subtitle}</p>}
             </div>
             {aside}
             {action?.label && action.url && (

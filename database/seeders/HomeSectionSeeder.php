@@ -20,14 +20,6 @@ class HomeSectionSeeder extends Seeder
                 'secondary_label' => 'Baca kabar madrasah', 'secondary_url' => '/berita',
                 'cover_label' => 'Kabar utama',
             ]],
-            ['stats', null, null, []],
-            ['news', 'Kabar Madrasah', 'Liputan Humas tentang kegiatan, prestasi, dan layanan di MAN 2 Mojokerto.', [
-                'limit' => 8, 'latest_label' => 'Terbaru', 'all_label' => 'Semua', 'more_label' => 'Buka arsip berita', 'more_url' => '/berita',
-            ]],
-            ['services', 'Layanan utama', 'Yang paling sering dicari siswa, orang tua, dan masyarakat.', []],
-            ['achievements', 'Prestasi siswa', 'Capaian terbaru siswa di bidang akademik, seni, dan olahraga.', [
-                'limit' => 4, 'more_label' => 'Semua kabar prestasi', 'more_url' => '/berita?kategori=prestasi',
-            ]],
             ['profile', 'Sambutan Kepala Madrasah', null, [
                 'quote' => 'Harapannya, MAN 2 Mojokerto mampu melahirkan lulusan yang memiliki karakter kuat, kompetensi intelektual yang tinggi, dan tidak hanya sukses di dunia tetapi juga meraih keberhasilan di akhirat.',
                 'name' => 'Drs. Rahmad Basuki, M.Pd.', 'role' => 'Kepala MAN 2 Mojokerto',
@@ -42,6 +34,14 @@ class HomeSectionSeeder extends Seeder
                     ['year' => '2017', 'text' => 'Berganti nama menjadi MAN 2 Mojokerto.'],
                 ],
             ]],
+            ['services', 'Layanan utama', 'Yang paling sering dicari siswa, orang tua, dan masyarakat.', []],
+            ['news', 'Kabar Madrasah', 'Liputan Humas tentang kegiatan, prestasi, dan layanan di MAN 2 Mojokerto.', [
+                'limit' => 8, 'latest_label' => 'Terbaru', 'all_label' => 'Semua', 'more_label' => 'Buka arsip berita', 'more_url' => '/berita',
+            ]],
+            ['achievements', 'Prestasi siswa', 'Capaian terbaru siswa di bidang akademik, seni, dan olahraga.', [
+                'limit' => 4, 'more_label' => 'Semua kabar prestasi', 'more_url' => '/berita?kategori=prestasi',
+            ]],
+            ['stats', null, null, []],
             ['programs', 'Program Madrasah', 'Lima program unggulan dan empat bidang yang menggerakkan kegiatan madrasah.', [
                 'unggulan_title' => 'Program unggulan', 'bidang_title' => 'Bidang',
             ]],

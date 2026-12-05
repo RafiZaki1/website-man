@@ -10,14 +10,14 @@ export default function Magazines({ magazines }: { magazines: Mag[] }) {
             <PageHeader title="Majalah FAST" kicker="Terbitan" summary="Majalah sekolah MAN 2 Mojokerto, dibaca langsung di peramban." crumbs={[{ label: 'Majalah' }]} />
             <div className="container-site py-12 sm:py-16">
                 {magazines.length === 0 ? (
-                    <p className="rounded-sm border border-dashed border-d/25 bg-w p-8 text-m">Belum ada edisi yang diterbitkan.</p>
+                    <p className="rounded-2xl border border-dashed border-ln bg-w p-8 text-m">Belum ada edisi yang diterbitkan.</p>
                 ) : (
                     <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 lg:grid-cols-4">
                         {magazines.map((m) => {
                             const href = m.url || m.pdf;
                             return (
                                 <li key={m.title} className="story relative">
-                                    <div className="aspect-[3/4] overflow-hidden rounded-sm bg-tl shadow-[6px_6px_0_var(--tl)]">
+                                    <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-tl shadow-[6px_6px_0_var(--tl)]">
                                         {m.cover && <img src={m.cover} alt="" width={420} height={560} loading="lazy" className="h-full w-full object-cover" />}
                                     </div>
                                     <h2 className="story-title mt-4 font-serif text-xl font-semibold">

@@ -18,7 +18,7 @@ export default function SearchForm({ className = '' }: { className?: string }) {
                 placeholder={text('search_placeholder')}
                 className="field min-h-11 pr-12"
             />
-            <button type="submit" className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-md text-m hover:bg-t hover:text-p" aria-label={text('search_label')}>
+            <button type="submit" className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-m hover:bg-t hover:text-p" aria-label={text('search_label')}>
                 <Icon name="search" size={18} />
             </button>
         </form>

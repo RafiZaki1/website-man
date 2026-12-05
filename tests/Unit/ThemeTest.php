@@ -9,13 +9,20 @@ it('derives the palette from primary and accent', function () {
         'p' => '#0b5d4b',
         'a' => '#e3b94f',
         'd' => '#062f26', // 50% black
-        't' => '#e9e4d1', // 97.5% warm sand
-        'tl' => '#dcd6be', // 96% warm tan
-        'ln' => '#d8cfb8', // 97% warm rule
-        'm' => '#3b523d', // 60% warm brown
-        'g' => '#f4f2e7', // 98.5% paper
-        'w' => '#fefcf6', // 99.5% light paper
+        't' => '#e0f2ea', // mint tint
+        'tl' => '#c8e6d9', // stronger mint
+        'ln' => '#d8e1de', // cool rule
+        'm' => '#49615b', // muted text
+        'g' => '#f8fbf9', // near-white page
+        'w' => '#ffffff',
     ]);
+});
+
+it('keeps muted text readable on every light surface', function () {
+    $pal = Theme::palette();
+    foreach (['t', 'tl', 'g', 'w'] as $bg) {
+        expect(Theme::contrast($pal['m'], $pal[$bg]))->toBeGreaterThanOrEqual(4.5);
+    }
 });
 
 it('falls back to defaults for invalid colours', function () {
@@ -29,5 +36,5 @@ it('computes WCAG contrast ratios', function () {
 });
 
 it('renders css variables', function () {
-    expect(Theme::css(Theme::palette()))->toContain('--p:#0b5d4b')->toContain('--g:#f4f2e7');
+    expect(Theme::css(Theme::palette()))->toContain('--p:#0b5d4b')->toContain('--g:#f8fbf9');
 });
