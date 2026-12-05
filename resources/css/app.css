@@ -157,6 +157,47 @@
     .prose-article blockquote {
         @apply rounded-r-xl border-l-4 border-p bg-t px-5 py-4 text-lg text-d;
     }
+    /* Long reads (news, history, profile pages): a slightly larger size and looser rhythm for comfort. */
+    .prose-reading {
+        @apply text-[1.0625rem] leading-[1.85] text-d/90 sm:text-[1.125rem];
+    }
+    .prose-reading > * + * {
+        @apply mt-6;
+    }
+    .prose-reading h2 {
+        @apply mt-12 scroll-mt-24 font-sans text-[1.5rem] font-extrabold leading-tight text-d sm:text-[1.75rem];
+    }
+    .prose-reading h3 {
+        @apply mt-10 scroll-mt-24 font-sans text-xl font-bold leading-snug text-d;
+    }
+    .prose-reading strong {
+        @apply font-bold text-d;
+    }
+    .prose-reading p.lead {
+        @apply text-[1.1875rem] font-medium leading-[1.7] text-d sm:text-[1.3125rem];
+    }
+    .prose-reading p.slogan {
+        @apply text-xs font-bold uppercase tracking-[0.14em] text-p;
+    }
+    .prose-reading p.slogan + * {
+        @apply mt-3;
+    }
+    .prose-reading p.tags {
+        @apply mt-10 flex flex-wrap gap-2 border-t border-ln pt-6 text-sm leading-none;
+    }
+    .prose-reading p.tags span {
+        @apply rounded-full bg-t px-3 py-1.5 font-semibold text-p;
+    }
+    .prose-reading img {
+        @apply h-auto max-w-full rounded-2xl;
+    }
+    .prose-reading figcaption {
+        @apply mt-2 text-sm text-m;
+    }
+    .prose-reading hr {
+        @apply my-10 border-ln;
+    }
+
     /* A numbered list inside the head's letter (the "5 M" programme) is set as a grid of cards. */
     .letter ol {
         @apply grid list-none gap-3 space-y-0 pl-0 [counter-reset:m] sm:grid-cols-2;

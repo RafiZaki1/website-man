@@ -67,7 +67,11 @@ class PostController extends Controller
         $related = Post::published()->with('category')
             ->where('id', '!=', $post->id)
             ->when($post->category_id, fn ($q) => $q->where('category_id', $post->category_id))
-            ->latest('published_at')->limit(3)->get()->map->toCard()->all();
+            ->latest('published_at')->limit(4)->get()->map->toCard()->all();
+
+        // Neighbours in publication order, for the "older / newer" links at the end of the article.
+        $older = Post::published()->where('published_at', '<', $post->published_at)->latest('published_at')->first(['title', 'slug']);
+        $newer = Post::published()->where('published_at', '>', $post->published_at)->oldest('published_at')->first(['title', 'slug']);
 
         return Inertia::render('Posts/Show', [
             'post' => [
@@ -78,6 +82,8 @@ class PostController extends Controller
                 'image_absolute' => $post->image ? url(Media::url($post->image)) : null,
             ],
             'related' => $related,
+            'older' => $older?->only(['title', 'slug']),
+            'newer' => $newer?->only(['title', 'slug']),
         ]);
     }
 }

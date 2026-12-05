@@ -1,3 +1,4 @@
+import Khatam from '@/Components/Site/Khatam';
 import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
@@ -9,11 +10,12 @@ interface Props {
     children?: ReactNode;
 }
 
-/** Inner-page masthead: breadcrumb, kicker, serif title and a short standfirst. */
+/** Inner-page masthead on a pale green band: breadcrumb, kicker, title and a short standfirst. */
 export default function PageHeader({ title, summary, kicker, crumbs = [], children }: Props) {
     return (
-        <header className="border-b border-ln">
-            <div className="container-site py-10 sm:py-14">
+        <header className="relative isolate overflow-hidden border-b border-ln bg-g">
+            <Khatam className="absolute -right-16 -top-20 -z-10 hidden h-80 w-80 text-p/[0.07] md:block" strokeWidth={0.8} />
+            <div className="container-site py-8 sm:py-12">
                 <nav aria-label="Breadcrumb">
                     <ol className="flex flex-wrap items-center gap-2 text-sm text-m">
                         <li><Link href="/" className="hover:text-p hover:underline">Beranda</Link></li>
@@ -25,9 +27,9 @@ export default function PageHeader({ title, summary, kicker, crumbs = [], childr
                         ))}
                     </ol>
                 </nav>
-                {kicker && <p className="kicker mt-8">{kicker}</p>}
-                <h1 className={`${kicker ? 'mt-3' : 'mt-8'} max-w-4xl text-balance font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.015em] sm:text-6xl`}>{title}</h1>
-                {summary && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-m">{summary}</p>}
+                {kicker && <p className="kicker mt-7">{kicker}</p>}
+                <h1 className={`${kicker ? 'mt-3' : 'mt-7'} max-w-4xl text-balance text-[2rem] font-extrabold leading-[1.1] tracking-[-0.015em] text-d sm:text-5xl`}>{title}</h1>
+                {summary && <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-m sm:text-lg">{summary}</p>}
                 {children}
             </div>
         </header>

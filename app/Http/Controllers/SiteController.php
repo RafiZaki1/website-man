@@ -34,6 +34,9 @@ class SiteController extends Controller
 
         return Inertia::render('Site/Page', [
             'page' => [...$page->only(['title', 'slug', 'summary', 'body', 'meta_description']), 'image' => Media::url($page->image)],
+            'others' => Page::where('is_published', true)->where('id', '!=', $page->id)->orderBy('id')->get(['title', 'slug'])->all(),
+            // The history page opens with the same founding timeline the home page shows.
+            'timeline' => $slug === 'sejarah' ? (HomeSection::where('key', 'profile')->first()?->config['timeline'] ?? []) : [],
         ]);
     }
 

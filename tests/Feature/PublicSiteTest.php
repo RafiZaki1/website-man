@@ -74,6 +74,26 @@ it('shows a published post and counts one view per session', function () {
     expect($post->fresh()->views)->toBe($post->views + 1);
 });
 
+it('links an article to the published posts just before and after it', function () {
+    $cat = Category::first();
+    Post::create(['category_id' => $cat->id, 'title' => 'Lama', 'slug' => 'uji-lama', 'status' => 'published', 'published_at' => now()->subYears(30)]);
+    Post::create(['category_id' => $cat->id, 'title' => 'Tengah', 'slug' => 'uji-tengah', 'status' => 'published', 'published_at' => now()->subYears(30)->addDay()]);
+    Post::create(['category_id' => $cat->id, 'title' => 'Draf', 'slug' => 'uji-draf', 'status' => 'draft', 'published_at' => now()->subYears(30)->addDays(2)]);
+
+    $this->get('/berita/uji-tengah')->assertInertia(fn (Assert $page) => $page
+        ->where('older.slug', 'uji-lama')
+        ->where('newer.slug', fn ($slug) => $slug !== null && $slug !== 'uji-draf'));
+    $this->get('/berita/uji-lama')->assertInertia(fn (Assert $page) => $page->where('older', null)->where('newer.slug', 'uji-tengah'));
+});
+
+it('gives the history page its timeline and lists the other pages beside it', function () {
+    $this->get('/halaman/sejarah')->assertInertia(fn (Assert $page) => $page
+        ->component('Site/Page')
+        ->has('timeline', 6)
+        ->where('others', fn ($others) => count($others) > 0 && collect($others)->pluck('slug')->doesntContain('sejarah')));
+    $this->get('/halaman/zona-integritas')->assertInertia(fn (Assert $page) => $page->has('timeline', 0));
+});
+
 it('returns 404 for drafts and future posts', function () {
     $cat = Category::first();
     Post::create(['category_id' => $cat->id, 'title' => 'Draf', 'slug' => 'draf-uji', 'status' => 'draft', 'published_at' => now()->subDay()]);
