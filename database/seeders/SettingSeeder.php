@@ -18,7 +18,8 @@ class SettingSeeder extends Seeder
             'identitas' => [
                 ['site_name', 'MAN 2 Mojokerto', 'text', 'Nama situs (singkat)'],
                 ['site_full_name', 'Madrasah Aliyah Negeri 2 Mojokerto', 'text', 'Nama lengkap madrasah'],
-                ['site_tagline', 'Terwujudnya Lingkungan Belajar Berprestasi dan Islami', 'text', 'Tagline'],
+                ['site_parent', 'Kemenag Kab. Mojokerto', 'text', 'Instansi induk', 'Tampil di atas nama madrasah pada logo situs, seperti pada kop resmi.'],
+                ['site_tagline', 'Islami, Terampil, Riset, Cerdas, Digital dan Berwawasan Global', 'text', 'Tagline'],
                 ['logo', $this->bundledLogo(), 'image', 'Logo', 'PNG, WebP atau SVG. Kosong = nama situs ditampilkan sebagai teks.'],
                 ['favicon', null, 'image', 'Favicon', 'PNG/ICO/SVG persegi, minimal 64x64.'],
                 ['npsn', '60728127', 'text', 'NPSN'],
