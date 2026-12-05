@@ -91,26 +91,33 @@ class DashboardController extends Controller
         })->all();
     }
 
-    /** Gaps an editor can act on today; red items block something visitors see. */
+    /** Gaps an editor can act on today; red items block something visitors see. Links open the editor when the user may use it. */
     protected function todos(): array
     {
+        $can = fn (string $perm) => (bool) auth()->user()?->can($perm);
         $todos = [];
-        $placeholders = Page::where('is_published', true)->where('body', 'like', '%[placeholder%')->get(['title', 'slug']);
+        $placeholders = Page::where('is_published', true)->where('body', 'like', '%[placeholder%')->get(['id', 'title', 'slug']);
         foreach ($placeholders as $p) {
-            $todos[] = ['text' => "Halaman \"{$p->title}\" masih berisi placeholder", 'href' => route('pages.show', $p->slug, false), 'red' => false];
+            $todos[] = ['text' => "Halaman \"{$p->title}\" masih berisi placeholder", 'red' => false,
+                'href' => $can('pages.manage') ? route('admin.resource.edit', ['halaman', $p->id], false) : route('pages.show', $p->slug, false)];
         }
         if (($drafts = Post::where('status', 'draft')->count()) > 0) {
-            $todos[] = ['text' => "{$drafts} berita masih draf", 'href' => '/berita', 'red' => false];
+            $todos[] = ['text' => "{$drafts} berita masih draf", 'red' => false,
+                'href' => $can('posts.manage') ? route('admin.posts.index', ['status' => 'draf'], false) : '/berita'];
         }
         if (Staff::where('is_active', true)->count() < 2) {
-            $todos[] = ['text' => 'Direktori guru dan tenaga kependidikan belum diisi', 'href' => '/guru', 'red' => false];
+            $todos[] = ['text' => 'Direktori guru dan tenaga kependidikan belum diisi', 'red' => false,
+                'href' => $can('content.manage') ? route('admin.resource.index', 'guru', false) : '/guru'];
         }
         if (! Event::where('is_active', true)->where('starts_at', '>=', now())->exists()) {
-            $todos[] = ['text' => 'Belum ada agenda mendatang di kalender', 'href' => '/', 'red' => true];
+            $todos[] = ['text' => 'Belum ada agenda mendatang di kalender', 'red' => true,
+                'href' => $can('content.manage') ? route('admin.resource.create', 'agenda', false) : '/'];
         }
-        foreach (['whatsapp' => 'Nomor WhatsApp humas', 'maps_url' => 'Tautan Google Maps'] as $key => $label) {
-            if (! Settings::get($key)) {
-                $todos[] = ['text' => "{$label} belum diisi di Pengaturan", 'href' => route('admin.settings.index', [], false), 'red' => false];
+        if ($can('settings.manage')) {
+            foreach (['whatsapp' => 'Nomor WhatsApp humas', 'maps_url' => 'Tautan Google Maps'] as $key => $label) {
+                if (! Settings::get($key)) {
+                    $todos[] = ['text' => "{$label} belum diisi di Pengaturan", 'href' => route('admin.settings.index', [], false), 'red' => false];
+                }
             }
         }
 
@@ -120,6 +127,7 @@ class DashboardController extends Controller
     /** Most recent content changes across modules. */
     protected function activities(): Collection
     {
+        $can = fn (string $perm) => (bool) auth()->user()?->can($perm);
         $pick = fn ($model, string $module, string $icon, string $tone, callable $href) => $model::latest('updated_at')->limit(6)->get()
             ->map(fn ($m) => [
                 'title' => $m->title,
@@ -130,10 +138,10 @@ class DashboardController extends Controller
             ]);
 
         return collect()
-            ->merge($pick(Post::class, 'Berita', 'news', 'green', fn ($m) => route('posts.show', $m->slug, false)))
-            ->merge($pick(Page::class, 'Halaman', 'file', 'sky', fn ($m) => route('pages.show', $m->slug, false)))
-            ->merge($pick(Achievement::class, 'Prestasi', 'trophy', 'red', fn () => '/berita?kategori=prestasi'))
-            ->merge($pick(Album::class, 'Galeri', 'image', 'gold', fn () => '/galeri'))
+            ->merge($pick(Post::class, 'Berita', 'news', 'green', fn ($m) => $can('posts.manage') ? route('admin.posts.edit', $m->id, false) : route('posts.show', $m->slug, false)))
+            ->merge($pick(Page::class, 'Halaman', 'file', 'sky', fn ($m) => $can('pages.manage') ? route('admin.resource.edit', ['halaman', $m->id], false) : route('pages.show', $m->slug, false)))
+            ->merge($pick(Achievement::class, 'Prestasi', 'trophy', 'red', fn ($m) => $can('content.manage') ? route('admin.resource.edit', ['prestasi', $m->id], false) : '/berita?kategori=prestasi'))
+            ->merge($pick(Album::class, 'Galeri', 'image', 'gold', fn ($m) => $can('gallery.manage') ? route('admin.albums.edit', $m->id, false) : '/galeri'))
             ->sortByDesc('at')->take(6)->values();
     }
 }

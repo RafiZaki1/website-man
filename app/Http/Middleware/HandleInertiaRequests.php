@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\Menu;
+use App\Admin\AdminNav;
 use App\Support\Settings;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -36,7 +37,8 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'site' => fn () => Settings::public(),
-            'menus' => fn () => $request->routeIs('admin.*') ? [] : Menu::tree(),
+            'menus' => fn () => $request->routeIs('admin.*') || $request->routeIs('profile.*') ? [] : Menu::tree(),
+            'adminNav' => fn () => $user && ($request->routeIs('admin.*') || $request->routeIs('profile.*')) ? AdminNav::for($user) : [],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),

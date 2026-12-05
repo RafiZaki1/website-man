@@ -28,6 +28,7 @@ export type PageProps<
     };
     site: SiteSettings;
     menus: MenuTree | [];
+    adminNav: AdminNavGroup[];
     flash: {
         success?: string | null;
         error?: string | null;
@@ -48,8 +49,25 @@ export interface PostCard {
     reading_minutes: number;
 }
 
+export interface AdminNavItem {
+    label: string;
+    icon: string;
+    href: string;
+    /** Path prefix that marks the item active. */
+    match?: string;
+    exact?: boolean;
+    external?: boolean;
+}
+
+export interface AdminNavGroup {
+    group: string;
+    items: AdminNavItem[];
+}
+
 export interface Paginated<T> {
     data: T[];
+    from?: number | null;
+    to?: number | null;
     current_page: number;
     last_page: number;
     total: number;

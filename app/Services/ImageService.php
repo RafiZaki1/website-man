@@ -34,6 +34,14 @@ class ImageService
         return $path;
     }
 
+    /** @return array{0: ?int, 1: ?int} width and height of a stored image, read through the disk */
+    public function size(string $path): array
+    {
+        $info = @getimagesize(Storage::disk('public')->path($path));
+
+        return $info ? [$info[0], $info[1]] : [null, null];
+    }
+
     public function delete(?string $path): void
     {
         if ($path && ! Str::startsWith($path, ['http://', 'https://', '/'])) {

@@ -32,6 +32,30 @@ Route::middleware(['auth', 'role:admin|humas|guru'])
     ->group(function () {
         Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
+        Route::middleware('permission:posts.manage')->group(function () {
+            Route::resource('berita', Admin\PostController::class)->except('show')->parameters(['berita' => 'post'])->names('posts');
+        });
+
+        Route::middleware('permission:gallery.manage')->group(function () {
+            Route::resource('galeri', Admin\AlbumController::class)->except('show')->parameters(['galeri' => 'album'])->names('albums');
+            Route::post('galeri/{album}/foto', [Admin\AlbumController::class, 'upload'])->name('albums.upload');
+            Route::put('galeri/{album}/foto', [Admin\AlbumController::class, 'photos'])->name('albums.photos');
+            Route::put('galeri/{album}/foto/{photo}/sampul', [Admin\AlbumController::class, 'cover'])->name('albums.cover');
+            Route::delete('galeri/{album}/foto/{photo}', [Admin\AlbumController::class, 'destroyPhoto'])->name('albums.photos.destroy');
+        });
+
+        Route::post('unggah-gambar', Admin\EditorImageController::class)->middleware('throttle:30,1')->name('editor.image');
+
+        // Generic modules from App\Admin\Resources; each checks its own permission.
+        Route::prefix('kelola/{resource}')->where(['resource' => '[a-z-]+', 'id' => '[0-9]+'])->name('resource.')->group(function () {
+            Route::get('/', [Admin\ResourceController::class, 'index'])->name('index');
+            Route::get('baru', [Admin\ResourceController::class, 'create'])->name('create');
+            Route::post('/', [Admin\ResourceController::class, 'store'])->name('store');
+            Route::get('{id}/ubah', [Admin\ResourceController::class, 'edit'])->name('edit');
+            Route::put('{id}', [Admin\ResourceController::class, 'update'])->name('update');
+            Route::delete('{id}', [Admin\ResourceController::class, 'destroy'])->name('destroy');
+        });
+
         Route::middleware('permission:settings.manage')->group(function () {
             Route::get('pengaturan', [Admin\SettingController::class, 'index'])->name('settings.index');
             Route::post('pengaturan', [Admin\SettingController::class, 'update'])->name('settings.update');

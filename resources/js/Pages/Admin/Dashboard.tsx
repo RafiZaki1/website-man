@@ -83,12 +83,19 @@ function Card({ title, sub, action, children, className = '' }: { title: string;
     );
 }
 
+/** Panel links stay in the panel; anything on the public site opens in a new tab. */
+function SmartLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+    return href.startsWith('/admin')
+        ? <Link href={href} className={className}>{children}</Link>
+        : <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>;
+}
+
 function CornerLink({ href, label }: { href: string; label: string }) {
     return (
-        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-m hover:bg-p/10 hover:text-p">
-            <Icon name="external" size={16} />
-        </a>
+        <SmartLink href={href} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-m hover:bg-p/10 hover:text-p">
+            <Icon name={href.startsWith('/admin') ? 'arrowRight' : 'external'} size={16} />
+            <span className="sr-only">{label}</span>
+        </SmartLink>
     );
 }
 
@@ -227,12 +234,15 @@ export default function Dashboard({ kpis, monthly, todos, statuses, levels, cate
     const yearViews = monthly.reduce((a, m) => a + m.views, 0);
     const best = [...monthly].sort((a, b) => b.count - a.count)[0];
     const canSettings = auth.user?.permissions?.includes('settings.manage');
-    const quick: { href: string; icon: IconName; label: string; inPanel: boolean }[] = [
-        ...(canSettings ? [{ href: route('admin.settings.index'), icon: 'sliders' as IconName, label: 'Pengaturan madrasah', inPanel: true }] : []),
-        { href: route('profile.edit'), icon: 'key', label: 'Akun & kata sandi', inPanel: true },
-        { href: '/berita', icon: 'news', label: 'Arsip berita', inPanel: false },
-        { href: '/galeri', icon: 'image', label: 'Galeri', inPanel: false },
-    ];
+    const can = (p: string) => !!auth.user?.permissions?.includes(p);
+    const quick = ([
+        can('posts.manage') && { href: route('admin.posts.create'), icon: 'pencil', label: 'Tulis berita' },
+        can('content.manage') && { href: route('admin.resource.create', 'agenda'), icon: 'calendar', label: 'Tambah agenda' },
+        can('gallery.manage') && { href: route('admin.albums.create'), icon: 'image', label: 'Buat album foto' },
+        can('announcements.manage') && { href: route('admin.resource.create', 'pengumuman'), icon: 'alert', label: 'Buat pengumuman' },
+        canSettings && { href: route('admin.settings.index'), icon: 'sliders', label: 'Pengaturan madrasah' },
+        { href: route('profile.edit'), icon: 'key', label: 'Akun & kata sandi' },
+    ].filter(Boolean) as { href: string; icon: IconName; label: string }[]).slice(0, 4);
 
     return (
         <AdminLayout title="Dashboard" hideTitle>
@@ -296,14 +306,12 @@ export default function Dashboard({ kpis, monthly, todos, statuses, levels, cate
                     </Card>
                         <Card title="Akses cepat">
                             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                                {quick.map((q) => {
-                                    const cls = 'flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-xl border border-ln p-3 text-center text-sm font-semibold text-d transition-colors hover:border-p hover:bg-p/10 hover:text-p';
-                                    return q.inPanel ? (
-                                        <Link key={q.label} href={q.href} className={cls}><Icon name={q.icon} />{q.label}</Link>
-                                    ) : (
-                                        <a key={q.label} href={q.href} target="_blank" rel="noopener noreferrer" className={cls}><Icon name={q.icon} />{q.label}</a>
-                                    );
-                                })}
+                                {quick.map((q) => (
+                                    <Link key={q.label} href={q.href}
+                                        className="flex min-h-[88px] flex-col items-center justify-center gap-2 rounded-xl border border-ln p-3 text-center text-sm font-semibold text-d transition-colors hover:border-p hover:bg-p/10 hover:text-p">
+                                        <Icon name={q.icon} />{q.label}
+                                    </Link>
+                                ))}
                             </div>
                         </Card>
                     </div>
@@ -312,18 +320,15 @@ export default function Dashboard({ kpis, monthly, todos, statuses, levels, cate
                         <Card title="Perlu tindakan">
                             {todos.length ? (
                                 <div className="flex flex-col gap-2.5">
-                                    {todos.map((t) => {
-                                        const inPanel = t.href.startsWith('/admin');
-                                        return (
-                                            <a key={t.text} href={t.href} target={inPanel ? undefined : '_blank'} rel={inPanel ? undefined : 'noopener noreferrer'}
-                                                className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold ${
-                                                    t.red ? 'border-red-200 bg-red-50 text-red-800 hover:bg-red-100' : 'border-a/60 bg-a/15 text-[#5a4200] hover:bg-a/25'
-                                                }`}>
-                                                <Icon name="alert" size={18} className="mt-px shrink-0" />
-                                                <span>{t.text}</span>
-                                            </a>
-                                        );
-                                    })}
+                                    {todos.map((t) => (
+                                        <SmartLink key={t.text} href={t.href}
+                                            className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-semibold ${
+                                                t.red ? 'border-red-200 bg-red-50 text-red-800 hover:bg-red-100' : 'border-a/60 bg-a/15 text-[#5a4200] hover:bg-a/25'
+                                            }`}>
+                                            <Icon name="alert" size={18} className="mt-px shrink-0" />
+                                            <span>{t.text}</span>
+                                        </SmartLink>
+                                    ))}
                                 </div>
                             ) : (
                                 <p className="flex items-center gap-2 text-sm font-semibold text-p"><Icon name="check" size={18} />Semua beres, tidak ada yang perlu ditindaklanjuti.</p>
@@ -334,7 +339,7 @@ export default function Dashboard({ kpis, monthly, todos, statuses, levels, cate
                 </div>
 
                 <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                    <Card title="Status berita" sub="Tayang, terjadwal, dan draf" action={<CornerLink href="/berita" label="Buka arsip berita" />}>
+                    <Card title="Status berita" sub="Tayang, terjadwal, dan draf" action={<CornerLink href={can('posts.manage') ? route('admin.posts.index', undefined, false) : '/berita'} label="Kelola berita" />}>
                         <Donut data={statuses} caption="berita" colors={{ Tayang: 'var(--p)', Terjadwal: GOLD_INK, Draf: 'var(--m)' }} />
                     </Card>
                     <Card title="Prestasi per tingkat" sub={`Total ${fmt(Object.values(levels).reduce((a, b) => a + b, 0))} prestasi tercatat`}>
@@ -392,9 +397,9 @@ export default function Dashboard({ kpis, monthly, todos, statuses, levels, cate
                                     <li key={a.module + a.title + a.at} className="flex items-start gap-3.5 border-t border-ln py-[13px] first:border-t-0 first:pt-0">
                                         <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] ${TONE[a.tone]}`}><Icon name={a.icon} size={18} /></span>
                                         <span className="min-w-0 flex-1">
-                                            <a href={a.href} target="_blank" rel="noopener noreferrer" className="block text-sm font-semibold text-d [overflow-wrap:anywhere] hover:text-p">
+                                            <SmartLink href={a.href} className="block text-sm font-semibold text-d [overflow-wrap:anywhere] hover:text-p">
                                                 {a.verb}: {a.title.length > 60 ? `${a.title.slice(0, 60)}...` : a.title}
-                                            </a>
+                                            </SmartLink>
                                             <small className="mt-0.5 block text-xs text-m">{ago(a.at)} · {a.module}</small>
                                         </span>
                                     </li>
