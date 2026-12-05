@@ -30,7 +30,6 @@ class MenuSeeder extends Seeder
                     ['Bidang Kurikulum', '/program#bidang-kurikulum'],
                     ['Bidang Humas', '/program#bidang-humas'],
                 ]],
-                ['Guru & Tendik', '/guru'],
                 ['Alumni', '/alumni'],
             ]],
             ['Berita', '/berita'],

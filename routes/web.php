@@ -21,7 +21,8 @@ Route::get('/program', [SiteController::class, 'programs'])->name('programs');
 Route::get('/galeri', [SiteController::class, 'gallery'])->name('gallery');
 Route::get('/majalah', [SiteController::class, 'magazines'])->name('magazines');
 Route::get('/perpustakaan', [SiteController::class, 'library'])->name('library');
-Route::get('/guru', [SiteController::class, 'staff'])->name('staff');
+// The staff directory was taken down; old links land on the profile page instead of a 404.
+Route::permanentRedirect('/guru', '/profil');
 Route::get('/alumni', [SiteController::class, 'alumni'])->name('alumni');
 Route::get('/mahad', [SiteController::class, 'mahad'])->name('mahad');
 Route::get('/halaman/{slug}', [SiteController::class, 'page_show'])->where('slug', '[a-z0-9-]+')->name('pages.show');

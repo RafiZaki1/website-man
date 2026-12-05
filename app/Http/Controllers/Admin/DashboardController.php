@@ -105,10 +105,6 @@ class DashboardController extends Controller
             $todos[] = ['text' => "{$drafts} berita masih draf", 'red' => false,
                 'href' => $can('posts.manage') ? route('admin.posts.index', ['status' => 'draf'], false) : '/berita'];
         }
-        if (Staff::where('is_active', true)->count() < 2) {
-            $todos[] = ['text' => 'Direktori guru dan tenaga kependidikan belum diisi', 'red' => false,
-                'href' => $can('content.manage') ? route('admin.resource.index', 'guru', false) : '/guru'];
-        }
         if (! Event::where('is_active', true)->where('starts_at', '>=', now())->exists()) {
             $todos[] = ['text' => 'Belum ada agenda mendatang di kalender', 'red' => true,
                 'href' => $can('content.manage') ? route('admin.resource.create', 'agenda', false) : '/'];

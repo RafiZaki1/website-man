@@ -7,7 +7,7 @@ interface Item { href: string; label: string; icon: IconName; match: (path: stri
 
 const ITEMS: Item[] = [
     { href: '/', label: 'Beranda', icon: 'home', match: (p) => p === '/' },
-    { href: '/profil', label: 'Profil', icon: 'school', match: (p) => p === '/profil' || p === '/guru' || p === '/alumni' },
+    { href: '/profil', label: 'Profil', icon: 'school', match: (p) => p === '/profil' || p === '/alumni' },
     { href: '/berita', label: 'Berita', icon: 'news', match: (p) => p.startsWith('/berita') },
     { href: '/galeri', label: 'Galeri', icon: 'image', match: (p) => p === '/galeri' || p === '/majalah' },
 ];

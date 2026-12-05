@@ -101,20 +101,6 @@ class SiteController extends Controller
         ]);
     }
 
-    public function staff(Request $request): Response
-    {
-        $subject = $request->string('mapel')->toString() ?: null;
-
-        return Inertia::render('Site/Staff', [
-            'staff' => Staff::where('is_active', true)
-                ->when($subject, fn ($q) => $q->where('subject', $subject))
-                ->orderBy('sort')->orderBy('name')->get(['name', 'position', 'subject', 'type', 'photo'])
-                ->map(fn ($s) => [...$s->toArray(), 'photo' => Media::url($s->photo)]),
-            'subjects' => Staff::where('is_active', true)->whereNotNull('subject')->distinct()->orderBy('subject')->pluck('subject'),
-            'filter' => $subject,
-        ]);
-    }
-
     public function alumni(): Response
     {
         return Inertia::render('Site/Alumni', [

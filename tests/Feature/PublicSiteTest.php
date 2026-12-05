@@ -107,6 +107,7 @@ it('returns 404 for drafts and future posts', function () {
 it('redirects the old achievements path and the header search', function () {
     $this->get('/prestasi')->assertRedirect('/berita?kategori=prestasi');
     $this->get('/cari?q=osn')->assertRedirect('/berita?q=osn');
+    $this->get('/guru')->assertRedirect('/profil')->assertStatus(301);
 });
 
 it('renders every public page', function (string $url, string $component) {
@@ -117,7 +118,6 @@ it('renders every public page', function (string $url, string $component) {
     ['/galeri', 'Site/Gallery'],
     ['/majalah', 'Site/Magazines'],
     ['/perpustakaan', 'Site/Library'],
-    ['/guru', 'Site/Staff'],
     ['/alumni', 'Site/Alumni'],
     ['/mahad', 'Site/Mahad'],
     ['/halaman/sejarah', 'Site/Page'],
