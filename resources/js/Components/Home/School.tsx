@@ -1,5 +1,6 @@
 import Icon, { type IconName } from '@/Components/Icon';
 import Khatam from '@/Components/Site/Khatam';
+import Rail from '@/Components/Site/Rail';
 import SectionHead from '@/Components/Site/SectionHead';
 import SmartLink from '@/Components/Site/SmartLink';
 import { LEVEL_LABEL } from '@/lib/format';
@@ -9,43 +10,38 @@ import { Link } from '@inertiajs/react';
 
 type Cfg = Record<string, string | undefined>;
 
-const TINTS = ['tint-1', 'tint-2', 'tint-4', 'tint-3'];
-
 export interface Service { title: string; description: string | null; url: string; icon: string | null }
 
-/** Service shortcuts as soft tiles: icon in a white square, name, one line of description. */
-function ServiceTiles({ items, compact = false }: { items: Service[]; compact?: boolean }) {
-    return (
-        <ul className={`grid gap-3 ${compact ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-3 lg:grid-cols-4'}`}>
-            {items.map((it, i) => {
-                const ext = isExternal(it.url);
-                return (
-                    <li key={it.title} className={compact && items.length % 2 === 1 && i === items.length - 1 ? 'col-span-2' : undefined}>
-                        <SmartLink href={it.url} newTab={ext}
-                            className={`group flex h-full min-h-[7.5rem] flex-col rounded-2xl p-4 transition-shadow hover:shadow-md ${TINTS[i % TINTS.length]}`}>
-                            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-w text-p shadow-sm">
-                                <Icon name={(it.icon as IconName) || 'link'} size={20} />
-                            </span>
-                            <span className="mt-3 flex items-start gap-1 text-sm font-bold leading-snug text-d group-hover:text-p">
-                                {it.title}
-                                {ext && <Icon name="external" size={13} className="mt-0.5 shrink-0 text-m" />}
-                            </span>
-                            {it.description && <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-m">{it.description}</span>}
-                            {ext && <span className="sr-only">(membuka situs lain)</span>}
-                        </SmartLink>
-                    </li>
-                );
-            })}
-        </ul>
-    );
-}
-
+/** Quick access as a dock: one row of icon buttons on desktop, an app-style grid of four on phones. */
 export function Services({ s }: { s: HomeSectionData<{ items: Service[] }> }) {
+    const items = s.data.items;
     return (
-        <section aria-labelledby="services-title" className="py-10 sm:py-14">
-            <div className="container-site">
-                <SectionHead id="services-title" kicker="Layanan" title={s.title} subtitle={s.subtitle} />
-                <div className="mt-6"><ServiceTiles items={s.data.items} /></div>
+        <section aria-labelledby="services-title" className="container-site">
+            <div className="rounded-3xl border border-ln bg-w p-4 shadow-[0_20px_40px_-28px_rgba(6,47,38,0.35)] sm:p-6">
+                <div className="mb-4 flex items-baseline justify-between gap-3 px-1">
+                    <h2 id="services-title" className="text-base font-extrabold sm:text-lg">{s.title || 'Akses cepat'}</h2>
+                    {s.subtitle && <p className="hidden text-sm text-m md:block">{s.subtitle}</p>}
+                </div>
+                <ul className={`grid grid-cols-4 gap-x-1 gap-y-4 sm:grid-cols-4 ${items.length > 6 ? 'lg:grid-cols-7' : 'lg:grid-cols-6'} lg:gap-2`}>
+                    {items.map((it) => {
+                        const ext = isExternal(it.url);
+                        return (
+                            <li key={it.title}>
+                                <SmartLink href={it.url} newTab={ext}
+                                    className="group flex h-full flex-col items-center gap-2 rounded-2xl p-1.5 text-center transition-colors hover:bg-t sm:p-3">
+                                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-t text-p transition-colors group-hover:bg-p group-hover:text-white sm:h-14 sm:w-14">
+                                        <Icon name={(it.icon as IconName) || 'link'} size={24} />
+                                    </span>
+                                    <span className="text-[0.75rem] font-bold leading-tight text-d sm:text-sm">
+                                        {it.title}
+                                        {ext && <span className="sr-only"> (membuka situs lain)</span>}
+                                    </span>
+                                    {it.description && <span className="hidden text-xs leading-snug text-m lg:line-clamp-2">{it.description}</span>}
+                                </SmartLink>
+                            </li>
+                        );
+                    })}
+                </ul>
             </div>
         </section>
     );
@@ -53,93 +49,68 @@ export function Services({ s }: { s: HomeSectionData<{ items: Service[] }> }) {
 
 interface ProfileCfg { quote?: string; name?: string; role?: string; link_label?: string; link_url?: string; history_title?: string; history_link_label?: string; history_link_url?: string; timeline?: { year: string; text: string }[] }
 
-function HeadPhoto({ name }: { name?: string }) {
+/** Head of school's welcome as a full-width green band: portrait, the quote set large, then the founding timeline. */
+export function Profile({ s }: { s: HomeSectionData<unknown, ProfileCfg> }) {
+    const c = s.config;
     const { site } = useSite();
     const photo = typeof site.head_photo === 'string' ? site.head_photo : null;
     const logo = typeof site.logo === 'string' ? site.logo : null;
     return (
-        <figure className="tint-4 relative h-full min-h-[18rem] overflow-hidden rounded-2xl">
-            {photo ? (
-                <img src={photo} alt={name ? `Foto ${name}` : ''} width={600} height={720} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top" />
-            ) : (
-                <div className="absolute inset-0 flex items-center justify-center p-10">
-                    <Khatam className="absolute h-64 w-64 text-p/20" strokeWidth={1.2} />
-                    {logo && <img src={logo} alt="" width={160} height={160} loading="lazy" className="relative h-32 w-32 object-contain" />}
-                </div>
-            )}
-            {name && (
-                <figcaption className="absolute bottom-3 left-3 right-3">
-                    <span className="inline-block rounded-full bg-p px-3 py-1 text-xs font-bold text-white">{name}</span>
-                </figcaption>
-            )}
-        </figure>
-    );
-}
-
-function Welcome({ c, title }: { c: ProfileCfg; title: string | null }) {
-    return (
-        <div className="tint-2 rounded-2xl p-6 sm:p-7">
-            <p className="kicker">Sambutan</p>
-            <h2 id="profile-title" className="mt-2 text-xl font-extrabold leading-snug sm:text-2xl">{title}</h2>
-            {c.quote && (
-                <blockquote className="mt-4 text-[0.9375rem] leading-relaxed text-m">
-                    <span aria-hidden="true" className="mr-0.5 font-bold text-p">“</span>{c.quote}<span aria-hidden="true" className="font-bold text-p">”</span>
-                </blockquote>
-            )}
-            <p className="mt-5 text-sm">
-                <span className="block font-bold text-d">{c.name}</span>
-                <span className="block text-m">{c.role}</span>
-            </p>
-            {c.link_label && c.link_url && (
-                <SmartLink href={c.link_url} className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full border border-ln bg-w px-4 text-xs font-bold text-p hover:border-p">
-                    <Icon name="chat" size={16} />{c.link_label}
-                </SmartLink>
-            )}
-        </div>
-    );
-}
-
-function Timeline({ c }: { c: ProfileCfg }) {
-    if (!c.timeline?.length) return null;
-    return (
-        <div className="mt-4 rounded-2xl border border-ln bg-w p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-lg font-extrabold">{c.history_title}</h3>
-                {c.history_link_label && c.history_link_url && <SmartLink href={c.history_link_url} className="link-more">{c.history_link_label}<Icon name="arrowRight" size={14} /></SmartLink>}
-            </div>
-            <ol className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 lg:grid-cols-6">
-                {c.timeline.map((t) => (
-                    <li key={t.year} className="relative border-t-2 border-tl pt-3">
-                        <span aria-hidden="true" className="absolute -top-[7px] left-0 h-3 w-3 rounded-full border-2 border-w bg-p" />
-                        <p className="text-xl font-extrabold text-p">{t.year}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-m">{t.text}</p>
-                    </li>
-                ))}
-            </ol>
-        </div>
-    );
-}
-
-/** Head of school: photo, welcome card, and (when given) the service tiles beside them, then the founding timeline. */
-export function Profile({ s, services }: { s: HomeSectionData<unknown, ProfileCfg>; services?: Service[] }) {
-    const c = s.config;
-    const withServices = !!services?.length;
-    return (
-        <section aria-labelledby="profile-title" className="pt-4 sm:pt-5">
+        <section aria-labelledby="profile-title" className="on-dark relative isolate overflow-hidden bg-d py-14 text-white sm:py-20">
+            <Khatam className="absolute -right-32 -top-32 -z-10 h-[34rem] w-[34rem] text-white/[0.05]" strokeWidth={0.6} />
+            <Khatam className="absolute -bottom-24 left-[30%] -z-10 h-64 w-64 text-a/10" strokeWidth={1} />
             <div className="container-site">
-                <div className="grid gap-4 lg:grid-cols-12">
-                    <div className={`grid gap-4 sm:grid-cols-[minmax(0,15rem)_1fr] ${withServices ? 'lg:col-span-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]' : 'lg:col-span-12 lg:grid-cols-[minmax(0,18rem)_1fr]'}`}>
-                        <div className="hidden sm:block"><HeadPhoto name={c.name} /></div>
-                        <Welcome c={c} title={s.title} />
-                    </div>
-                    {withServices && (
-                        <div className="lg:col-span-5">
-                            <h2 className="sr-only">Layanan utama</h2>
-                            <ServiceTiles items={services!} compact />
+                <div className="grid items-center gap-10 lg:grid-cols-12">
+                    <div className="flex justify-center lg:col-span-4">
+                        <div className={`relative ${photo ? 'w-56 sm:w-72' : 'w-40 sm:w-72'}`}>
+                            <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border-2 border-a/70" />
+                            <div className={`relative overflow-hidden rounded-[2rem] bg-p ${photo ? 'aspect-[4/5]' : 'aspect-square sm:aspect-[4/5]'}`}>
+                                {photo ? (
+                                    <img src={photo} alt={c.name ? `Foto ${c.name}` : ''} width={480} height={600} loading="lazy" className="h-full w-full object-cover object-top" />
+                                ) : (
+                                    <span className="flex h-full items-center justify-center">
+                                        <Khatam className="absolute h-56 w-56 text-white/15" strokeWidth={1} />
+                                        {logo && <img src={logo} alt="" width={140} height={140} loading="lazy" className="relative h-28 w-28 rounded-full bg-white object-contain p-2" />}
+                                    </span>
+                                )}
+                            </div>
                         </div>
-                    )}
+                    </div>
+                    <figure className="lg:col-span-8">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-a">{s.title}</p>
+                        <h2 id="profile-title" className="sr-only">{s.title}</h2>
+                        {c.quote && (
+                            <blockquote className="relative mt-10">
+                                <span aria-hidden="true" className="absolute -left-1 -top-12 text-[5rem] font-extrabold leading-none text-a/50 sm:-left-3">“</span>
+                                <p className="relative text-xl font-bold leading-snug text-white sm:text-[1.875rem] sm:leading-[1.3]">{c.quote}</p>
+                            </blockquote>
+                        )}
+                        <figcaption className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                            <span className="border-l-4 border-a pl-4">
+                                <span className="block font-bold text-white">{c.name}</span>
+                                <span className="block text-sm text-white/80">{c.role}</span>
+                            </span>
+                            {c.link_label && c.link_url && <SmartLink href={c.link_url} className="btn-ghost-light">{c.link_label}<Icon name="arrowRight" size={16} /></SmartLink>}
+                        </figcaption>
+                    </figure>
                 </div>
-                <Timeline c={c} />
+
+                {c.timeline && c.timeline.length > 0 && (
+                    <div className="mt-14 border-t border-white/15 pt-8">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <h3 className="text-lg font-extrabold text-white">{c.history_title}</h3>
+                            {c.history_link_label && c.history_link_url && <SmartLink href={c.history_link_url} className="link-more">{c.history_link_label}<Icon name="arrowRight" size={14} /></SmartLink>}
+                        </div>
+                        <ol className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-6">
+                            {c.timeline.map((t) => (
+                                <li key={t.year}>
+                                    <p className="text-2xl font-extrabold text-a">{t.year}</p>
+                                    <p className="mt-1 text-sm leading-relaxed text-white/80">{t.text}</p>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                )}
             </div>
         </section>
     );
@@ -147,80 +118,36 @@ export function Profile({ s, services }: { s: HomeSectionData<unknown, ProfileCf
 
 interface Achievement { title: string; holder: string | null; level: string | null; year: number | null; image: string | null; url: string | null }
 
-function Level({ a }: { a: Achievement }) {
-    return (
-        <p className="flex flex-wrap items-center gap-2 text-xs text-m">
-            {a.level && <span className="chip gap-1"><Icon name="trophy" size={12} />{LEVEL_LABEL[a.level] ?? a.level}</span>}
-            {a.year && <span>{a.year}</span>}
-        </p>
-    );
-}
-
-/** "Proud together": the newest achievement large, the rest as tinted cards, closing with a link tile. */
+/** Achievements as a poster rail, each poster carrying its level as a ribbon. */
 export function Achievements({ s }: { s: HomeSectionData<{ items: Achievement[] }, Cfg> }) {
     const c = s.config;
-    const [first, ...rest] = s.data.items;
-    if (!first) return null;
-    const title = (a: Achievement, cls: string) => (
-        <h3 className={`story-title font-bold leading-snug text-d ${cls}`}>
-            {a.url ? <Link href={a.url} className="after:absolute after:inset-0">{a.title}</Link> : a.title}
-        </h3>
-    );
+    if (!s.data.items.length) return null;
     return (
-        <section aria-labelledby="ach-title" className="bg-g py-10 sm:py-14">
+        <section aria-labelledby="ach-title" className="py-12 sm:py-16">
             <div className="container-site">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                        <span className="tint-3 flex h-11 w-11 items-center justify-center rounded-xl text-[#6b4f00]"><Icon name="trophy" size={22} /></span>
-                        <div>
-                            <p className="kicker">Prestasi</p>
-                            <h2 id="ach-title" className="h-section">{s.title}</h2>
-                        </div>
+                <Rail label="Prestasi siswa" head={
+                    <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+                        <SectionHead id="ach-title" kicker="Prestasi" title={s.title} subtitle={s.subtitle} />
+                        {c.more_label && c.more_url && <SmartLink href={c.more_url} className="link-more">{c.more_label}<Icon name="arrowRight" size={14} /></SmartLink>}
                     </div>
-                    {c.more_label && c.more_url && (
-                        <SmartLink href={c.more_url} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-a px-4 text-xs font-bold text-d hover:brightness-105">
-                            {c.more_label}<Icon name="arrowRight" size={14} />
-                        </SmartLink>
-                    )}
-                </div>
-                {s.subtitle && <p className="mt-1.5 text-sm text-m sm:text-base">{s.subtitle}</p>}
-
-                <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                    <article className="story tint-3 relative col-span-2 overflow-hidden rounded-2xl lg:row-span-2">
-                        <div className="aspect-[4/3] overflow-hidden bg-tl">
-                            {first.image && <img src={first.image} alt="" width={800} height={600} loading="lazy" className="h-full w-full object-cover object-top" />}
-                        </div>
-                        <div className="p-5 sm:p-6">
-                            <Level a={first} />
-                            {title(first, 'mt-2 text-lg sm:text-xl')}
-                            {first.holder && <p className="mt-1.5 text-sm text-m">{first.holder}</p>}
-                        </div>
-                    </article>
-                    {rest.map((a, i) => (
-                        <article key={a.title} className={`story relative overflow-hidden rounded-2xl p-2.5 sm:p-3 ${TINTS[i % 3]}`}>
-                            <div className="aspect-[4/3] overflow-hidden rounded-xl bg-tl">
-                                {a.image && <img src={a.image} alt="" width={480} height={360} loading="lazy" className="h-full w-full object-cover object-top" />}
+                }>
+                    {s.data.items.map((a) => (
+                        <article key={a.title} className="story relative">
+                            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-tl">
+                                {a.image && <img src={a.image} alt="" width={480} height={600} loading="lazy" className="h-full w-full object-cover" />}
+                                {a.level && (
+                                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-a px-2.5 py-1 text-[0.6875rem] font-extrabold text-d shadow">
+                                        <Icon name="trophy" size={12} strokeWidth={2.2} />{LEVEL_LABEL[a.level] ?? a.level}
+                                    </span>
+                                )}
                             </div>
-                            <div className="px-1 pb-1 pt-3">
-                                <Level a={a} />
-                                {title(a, 'mt-1.5 line-clamp-3 text-sm')}
-                                {a.holder && <p className="mt-1 line-clamp-1 text-xs text-m">{a.holder}</p>}
-                            </div>
+                            <h3 className="story-title mt-3 line-clamp-2 text-base font-bold leading-snug text-d">
+                                {a.url ? <Link href={a.url} className="after:absolute after:inset-0">{a.title}</Link> : a.title}
+                            </h3>
+                            <p className="mt-1 line-clamp-1 text-sm text-m">{[a.holder, a.year].filter(Boolean).join(' · ')}</p>
                         </article>
                     ))}
-                    {c.more_url && (
-                        <SmartLink href={c.more_url} className="on-dark group flex min-h-[10rem] flex-col justify-between rounded-2xl bg-p p-4 text-white hover:bg-d sm:p-5">
-                            <span>
-                                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-a">Jelajahi</span>
-                                <span className="mt-2 block text-lg font-extrabold leading-snug">Semua prestasi siswa</span>
-                                <span className="mt-1.5 hidden text-sm text-white/85 sm:block">Liputan lengkap capaian akademik, seni, dan olahraga.</span>
-                            </span>
-                            <span className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-w text-p transition-transform group-hover:translate-x-1">
-                                <Icon name="arrowRight" size={18} />
-                            </span>
-                        </SmartLink>
-                    )}
-                </div>
+                </Rail>
             </div>
         </section>
     );

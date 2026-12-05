@@ -116,11 +116,6 @@
     .story:focus-within .story-title {
         @apply text-p underline decoration-2 underline-offset-4;
     }
-    /* Stories printed on a dark photo keep a white title with a gold underline. */
-    .story-dark:hover .story-title,
-    .story-dark:focus-within .story-title {
-        @apply text-white decoration-a;
-    }
     .story img {
         @apply transition-transform duration-300;
     }

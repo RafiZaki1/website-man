@@ -49,7 +49,7 @@ class HomeController extends Controller
 
         return match ($section->key) {
             'announcement' => $this->announcement(),
-            'hero' => ['cover' => $this->featured()?->toCard()],
+            'hero' => $this->hero(),
             'stats' => $this->nonEmpty(StatsItem::where('is_active', true)->orderBy('sort')->get(['value', 'label', 'source_label', 'source_url'])->toArray()),
             'news' => $this->news((int) ($config['limit'] ?? 8)),
             'services' => $this->nonEmpty(Service::where('group', 'utama')->where('is_active', true)->orderBy('sort')->get(['title', 'description', 'url', 'icon'])->toArray()),
@@ -81,6 +81,17 @@ class HomeController extends Controller
         $a = Announcement::current()->where('show_in_bar', true)->orderBy('sort')->latest()->first();
 
         return $a ? $a->only(['title', 'body', 'url', 'url_label']) : null;
+    }
+
+    /** The featured story plus two more recent posters for the hero collage. */
+    protected function hero(): array
+    {
+        $cover = $this->featured();
+        $stack = Post::published()->with('category')->whereNotNull('image')
+            ->when($cover, fn ($q) => $q->where('id', '!=', $cover->id))
+            ->latest('published_at')->limit(2)->get();
+
+        return ['cover' => $cover?->toCard(), 'stack' => $stack->map->toCard()->all()];
     }
 
     protected function featured(): ?Post
