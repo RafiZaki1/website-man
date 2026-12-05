@@ -6,6 +6,7 @@ import { formatDate } from '@/lib/format';
 import { isExternal, useSite } from '@/lib/site';
 import type { HomeSectionData, PostCard } from '@/types';
 import { Link } from '@inertiajs/react';
+import { IS_STATIC } from '@/lib/static';
 
 type Cfg = Record<string, string | undefined>;
 
@@ -60,7 +61,7 @@ export function Hero({ s }: { s: HomeSectionData<{ cover: PostCard | null; stack
                     <h1 id="hero-title" className="display mt-4 text-balance">{s.title}</h1>
                     {s.subtitle && <p className="mt-4 max-w-xl text-base leading-relaxed text-m sm:text-lg">{s.subtitle}</p>}
 
-                    <form action="/cari" method="get" role="search" className="mt-7 flex max-w-xl items-center gap-2 rounded-2xl border border-ln bg-w p-1.5 shadow-[0_12px_32px_-12px_rgba(6,47,38,0.25)] focus-within:border-p">
+                    <form action={IS_STATIC ? '/berita' : '/cari'} method="get" role="search" className="mt-7 flex max-w-xl items-center gap-2 rounded-2xl border border-ln bg-w p-1.5 shadow-[0_12px_32px_-12px_rgba(6,47,38,0.25)] focus-within:border-p">
                         <label htmlFor="hero-q" className="sr-only">{text('search_placeholder') || 'Cari'}</label>
                         <Icon name="search" size={20} className="ml-3 shrink-0 text-m" />
                         <input id="hero-q" name="q" type="search" placeholder={text('search_placeholder') || 'Cari informasi madrasah'}

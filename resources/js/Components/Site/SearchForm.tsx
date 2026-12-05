@@ -1,13 +1,14 @@
 import Icon from '@/Components/Icon';
 import { useSite } from '@/lib/site';
 import { useId } from 'react';
+import { IS_STATIC } from '@/lib/static';
 
 export default function SearchForm({ className = '' }: { className?: string }) {
     const { text } = useSite();
     const id = useId();
 
     return (
-        <form action="/cari" method="get" role="search" className={`relative flex ${className}`}>
+        <form action={IS_STATIC ? '/berita' : '/cari'} method="get" role="search" className={`relative flex ${className}`}>
             <label htmlFor={id} className="sr-only">
                 {text('search_label')}
             </label>

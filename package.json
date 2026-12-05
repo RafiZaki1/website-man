@@ -4,7 +4,8 @@
     "type": "module",
     "scripts": {
         "build": "tsc && vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "export:static": "vite build --mode static && php artisan site:export && vite build"
     },
     "devDependencies": {
         "@headlessui/react": "^2.0.0",

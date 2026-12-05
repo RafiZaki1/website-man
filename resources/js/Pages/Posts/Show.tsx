@@ -7,6 +7,7 @@ import { formatDate } from '@/lib/format';
 import type { PostCard } from '@/types';
 import { Head, Link } from '@inertiajs/react';
 import { useRef, useState } from 'react';
+import { absoluteUrl } from '@/lib/static';
 
 type Neighbour = { title: string; slug: string } | null;
 
@@ -60,6 +61,7 @@ function PosterFigure({ post, className = '' }: { post: Props['post']; className
 
 export default function PostShow({ post, related, older, newer }: Props) {
     const body = useArticle(post.body);
+    const shareUrl = absoluteUrl(post.absolute_url);
     const readRef = useRef<HTMLDivElement>(null);
     // A category that is literally called "Berita" would only repeat the crumb before it.
     const showCategory = post.category && post.category.name.toLowerCase() !== 'berita';
@@ -67,12 +69,12 @@ export default function PostShow({ post, related, older, newer }: Props) {
     return (
         <PublicLayout title={post.title} description={post.excerpt ?? undefined}>
             <Head>
-                <link rel="canonical" href={post.absolute_url} head-key="canonical" />
+                <link rel="canonical" href={shareUrl} head-key="canonical" />
                 <meta property="og:type" content="article" head-key="og:type" />
                 <meta property="og:title" content={post.title} head-key="og:title" />
                 {post.excerpt && <meta property="og:description" content={post.excerpt} head-key="og:description" />}
-                <meta property="og:url" content={post.absolute_url} head-key="og:url" />
-                {post.image_absolute && <meta property="og:image" content={post.image_absolute} head-key="og:image" />}
+                <meta property="og:url" content={shareUrl} head-key="og:url" />
+                {post.image_absolute && <meta property="og:image" content={absoluteUrl(post.image_absolute)} head-key="og:image" />}
                 <meta name="twitter:card" content="summary_large_image" head-key="twitter:card" />
             </Head>
             <ReadingProgress target={readRef} />
@@ -114,7 +116,7 @@ export default function PostShow({ post, related, older, newer }: Props) {
                         <div className="mt-10 max-w-[68ch] rounded-2xl border border-ln bg-g p-5 sm:p-6">
                             <p className="font-bold text-d">Bagikan berita ini</p>
                             <p className="mt-1 text-sm text-m">Kirim ke grup kelas atau wali murid yang perlu tahu.</p>
-                            <div className="mt-4"><ShareButtons url={post.absolute_url} title={post.title} /></div>
+                            <div className="mt-4"><ShareButtons url={shareUrl} title={post.title} /></div>
                             {post.source_url && (
                                 <p className="mt-5 border-t border-ln pt-4 text-sm text-m">
                                     Terbit pertama di{' '}
@@ -144,7 +146,7 @@ export default function PostShow({ post, related, older, newer }: Props) {
                     <aside aria-label="Poster dan bagikan" className="hidden lg:block">
                         <div className="sticky top-6 space-y-6">
                             <PosterFigure post={post} />
-                            <ShareButtons url={post.absolute_url} title={post.title} />
+                            <ShareButtons url={shareUrl} title={post.title} />
                         </div>
                     </aside>
                 </div>

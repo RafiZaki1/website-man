@@ -1,0 +1,159 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo \"Situs statis: tidak ada yang perlu dipasang\"",
+  "buildCommand": "echo \"Situs statis: folder dist dibuat di komputer lokal dengan npm run export:static\"",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/prestasi",
+      "destination": "/berita?kategori=prestasi",
+      "permanent": false
+    },
+    {
+      "source": "/guru",
+      "destination": "/profil",
+      "permanent": true
+    },
+    {
+      "source": "/cari",
+      "destination": "/berita",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "q"
+        }
+      ],
+      "destination": "/_s/berita/k-all--t-all--p-1.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "kategori",
+          "value": "(?<k>[a-z0-9-]+)"
+        },
+        {
+          "type": "query",
+          "key": "tahun",
+          "value": "(?<t>\\d{4})"
+        },
+        {
+          "type": "query",
+          "key": "page",
+          "value": "(?<p>\\d+)"
+        }
+      ],
+      "destination": "/_s/berita/k-:k--t-:t--p-:p.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "kategori",
+          "value": "(?<k>[a-z0-9-]+)"
+        },
+        {
+          "type": "query",
+          "key": "tahun",
+          "value": "(?<t>\\d{4})"
+        }
+      ],
+      "destination": "/_s/berita/k-:k--t-:t--p-1.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "kategori",
+          "value": "(?<k>[a-z0-9-]+)"
+        },
+        {
+          "type": "query",
+          "key": "page",
+          "value": "(?<p>\\d+)"
+        }
+      ],
+      "destination": "/_s/berita/k-:k--t-all--p-:p.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "tahun",
+          "value": "(?<t>\\d{4})"
+        },
+        {
+          "type": "query",
+          "key": "page",
+          "value": "(?<p>\\d+)"
+        }
+      ],
+      "destination": "/_s/berita/k-all--t-:t--p-:p.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "kategori",
+          "value": "(?<k>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/_s/berita/k-:k--t-all--p-1.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "tahun",
+          "value": "(?<t>\\d{4})"
+        }
+      ],
+      "destination": "/_s/berita/k-all--t-:t--p-1.html"
+    },
+    {
+      "source": "/berita",
+      "has": [
+        {
+          "type": "query",
+          "key": "page",
+          "value": "(?<p>\\d+)"
+        }
+      ],
+      "destination": "/_s/berita/k-all--t-all--p-:p.html"
+    },
+    {
+      "source": "/berita",
+      "destination": "/_s/berita/k-all--t-all--p-1.html"
+    },
+    {
+      "source": "/berita/:slug",
+      "destination": "/_s/post/:slug.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/build/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

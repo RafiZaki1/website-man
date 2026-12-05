@@ -8,7 +8,8 @@ import { isExternal, useSite, waHref } from '@/lib/site';
 import SmartLink from '@/Components/Site/SmartLink';
 import type { Paginated, PostCard } from '@/types';
 import { Link, router } from '@inertiajs/react';
-import { useState, type FormEvent } from 'react';
+import { IS_STATIC } from '@/lib/static';
+import { useEffect, useState, type FormEvent } from 'react';
 
 interface Props {
     posts: Paginated<PostCard>;
@@ -29,10 +30,37 @@ function query(f: Filters) {
     return q;
 }
 
-export default function PostsIndex({ posts, filters, popular, announcements, categories, years }: Props) {
+/** Filters asked for in the address bar; only read in the static export, where the server did not apply them. */
+function urlFilters(): Filters | null {
+    if (!IS_STATIC || typeof window === 'undefined') return null;
+    const p = new URLSearchParams(window.location.search);
+    const q = (p.get('q') ?? '').trim().slice(0, 100);
+    return q ? { q, kategori: p.get('kategori'), tahun: Number(p.get('tahun')) || null } : null;
+}
+
+export default function PostsIndex({ posts: serverPosts, filters: serverFilters, popular, announcements, categories, years }: Props) {
     const { text } = useSite();
+    // The static export pre-builds every category/year/page list, but free-text search cannot be pre-built:
+    // there the browser filters a small index of all posts (cari.json) instead.
+    const [wanted] = useState(urlFilters);
+    const [found, setFound] = useState<PostCard[] | null>(null);
+    useEffect(() => {
+        if (!wanted) return;
+        const needle = wanted.q.toLowerCase();
+        fetch('/cari.json')
+            .then((r) => r.json())
+            .then((all: PostCard[]) => setFound(all.filter((p) =>
+                `${p.title} ${p.excerpt ?? ''}`.toLowerCase().includes(needle)
+                && (!wanted.kategori || p.category?.slug === wanted.kategori)
+                && (!wanted.tahun || (p.published_at ?? '').startsWith(String(wanted.tahun))))))
+            .catch(() => setFound([]));
+    }, [wanted]);
+    const filters = wanted ?? serverFilters;
+    const posts: Paginated<PostCard> = wanted ? { ...serverPosts, data: found ?? [], total: found?.length ?? 0, current_page: 1, last_page: 1, links: [] } : serverPosts;
+
     const [q, setQ] = useState(filters.q);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(!!wanted);
+    useEffect(() => { if (found) setLoading(false); }, [found]);
     const go = (f: Filters) => router.get('/berita', query(f), { preserveScroll: true, onStart: () => setLoading(true), onFinish: () => setLoading(false) });
     const submit = (e: FormEvent) => { e.preventDefault(); go({ ...filters, q }); };
 
@@ -93,7 +121,7 @@ export default function PostsIndex({ posts, filters, popular, announcements, cat
                     )}
 
                     <div className={`transition-opacity ${loading ? 'opacity-50' : ''}`}>
-                        {posts.data.length === 0 ? (
+                        {posts.data.length === 0 && !loading ? (
                             <div className="mt-10 rounded-2xl border border-dashed border-ln bg-w p-8">
                                 <h2 className="font-serif text-2xl font-semibold">Belum ada berita yang cocok</h2>
                                 <p className="mt-2 text-m">Coba kata kunci lain, atau lihat semua berita tanpa filter.</p>
