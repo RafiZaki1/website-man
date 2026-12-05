@@ -63,8 +63,6 @@ class HomeController extends Controller
             'mahad' => [],
             'gallery' => $this->gallery((int) ($config['limit'] ?? 4)),
             'library' => $this->nonEmpty(LibraryCategory::where('is_active', true)->orderBy('sort')->get(['name', 'slug', 'code', 'url'])->toArray()),
-            'staff' => ['items' => Staff::where('is_active', true)->orderBy('sort')->limit(4)->get(['name', 'position', 'subject', 'photo'])
-                ->map(fn ($s) => [...$s->toArray(), 'photo' => Media::url($s->photo)])->all()],
             'alumni' => $this->nonEmpty(Alumnus::where('is_published', true)->orderBy('sort')->limit(3)->get(['name', 'graduation_year', 'current', 'quote', 'photo'])->toArray()),
             'agenda' => $this->agenda(),
             default => null,

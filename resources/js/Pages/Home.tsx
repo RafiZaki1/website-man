@@ -1,4 +1,4 @@
-import { AlumniSection, Agenda, GallerySection, Integrity, Library, Mahad, StaffSection } from '@/Components/Home/Community';
+import { AlumniSection, Agenda, GallerySection, Integrity, Library, Mahad } from '@/Components/Home/Community';
 import { AnnouncementBar, Hero, Stats } from '@/Components/Home/Lead';
 import News from '@/Components/Home/News';
 import { Achievements, Profile, ProgramsSection, Services } from '@/Components/Home/School';
@@ -20,7 +20,6 @@ const SECTIONS: Record<string, ComponentType<{ s: any }>> = {
     mahad: Mahad,
     gallery: GallerySection,
     library: Library,
-    staff: StaffSection,
     alumni: AlumniSection,
     agenda: Agenda,
 };

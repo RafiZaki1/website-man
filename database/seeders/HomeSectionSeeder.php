@@ -60,9 +60,6 @@ class HomeSectionSeeder extends Seeder
                 'search_label' => 'Cari kategori bacaan', 'empty_text' => 'Tidak ada kategori yang cocok.',
                 'about_label' => 'Tentang perpustakaan', 'about_url' => '/halaman/tentang-perpustakaan',
             ]],
-            ['staff', 'Guru dan tenaga kependidikan', null, [
-                'empty_text' => 'Direktori guru dan tenaga kependidikan sedang dilengkapi.', 'more_label' => 'Direktori guru', 'more_url' => '/guru',
-            ]],
             ['alumni', 'Jejak alumni', null, ['more_label' => 'Cerita alumni', 'more_url' => '/alumni']],
             ['agenda', 'Agenda madrasah', null, [
                 'empty_text' => 'Belum ada agenda terjadwal.', 'past_label' => 'Agenda yang sudah berlangsung',

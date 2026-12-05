@@ -193,48 +193,6 @@ export function Library({ s }: { s: HomeSectionData<{ items: LibCat[] }, Cfg> })
     );
 }
 
-interface StaffItem { name: string; position: string | null; subject: string | null; photo: string | null }
-
-const initials = (name: string) => name.replace(/^(Drs?|Hj?|Ir|Dr)\.?\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
-
-export function StaffSection({ s }: { s: HomeSectionData<{ items: StaffItem[] }, Cfg> }) {
-    const c = s.config;
-    // With only the head listed, a four-column grid leaves a wide hole; sit the list beside the heading instead.
-    const few = s.data.items.length < 3;
-    return (
-        <section aria-labelledby="staff-title" className="py-10 sm:py-14">
-            <div className={few ? 'container-site grid items-center gap-8 lg:grid-cols-12' : 'container-site'}>
-                <div className={few ? 'lg:col-span-6' : undefined}>
-                    <SectionHead id="staff-title" kicker="Pendidik" title={s.title} action={few ? undefined : { label: c.more_label, url: c.more_url }} />
-                </div>
-                <div className={few ? 'lg:col-span-6' : undefined}>
-                <ul className={few ? 'grid gap-6' : 'mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4'}>
-                    {s.data.items.map((p) => (
-                        <li key={p.name} className="flex items-center gap-4">
-                            {p.photo ? (
-                                <img src={p.photo} alt="" width={64} height={64} loading="lazy" className="h-16 w-16 shrink-0 rounded-full object-cover" />
-                            ) : (
-                                <span aria-hidden="true" className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-t font-serif text-xl font-semibold text-p">{initials(p.name)}</span>
-                            )}
-                            <span>
-                                <span className="block font-semibold text-d">{p.name}</span>
-                                <span className="block text-sm text-m">{[p.position, p.subject].filter(Boolean).join(', ')}</span>
-                            </span>
-                        </li>
-                    ))}
-                </ul>
-                {few && c.empty_text && <p className="mt-6 border-l-2 border-a pl-4 text-m">{c.empty_text}</p>}
-                {few && c.more_label && c.more_url && (
-                    <p className="mt-4">
-                        <SmartLink href={c.more_url} className="link-more">{c.more_label}<Icon name="arrowRight" size={16} /></SmartLink>
-                    </p>
-                )}
-                </div>
-            </div>
-        </section>
-    );
-}
-
 interface Alumnus { name: string; graduation_year: number | null; current: string | null; quote: string | null }
 
 export function AlumniSection({ s }: { s: HomeSectionData<{ items: Alumnus[] }, Cfg> }) {
