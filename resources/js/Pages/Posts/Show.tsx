@@ -129,7 +129,7 @@ export default function PostShow({ post, related, older, newer }: Props) {
 
                 <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-10 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_22rem]">
                     <div ref={readRef} className="min-w-0">
-                        {body.html ? <ArticleBody html={body.html} /> : <p className="text-m">[Isi berita belum tersedia]</p>}
+                        {body.html && <ArticleBody html={body.html} />}
                         {/* On phones the text comes first so the reader starts reading at once; the poster follows it. */}
                         <PosterFigure post={post} className="mx-auto mt-10 max-w-xs lg:hidden" />
 

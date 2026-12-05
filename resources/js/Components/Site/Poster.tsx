@@ -27,7 +27,7 @@ export default function Poster({ src, width, height, alt = '', priority = false,
                     className="h-full w-full object-cover"
                 />
             ) : (
-                <div className="flex h-full items-center justify-center p-4 text-center text-sm text-m">[Foto belum tersedia]</div>
+                <div aria-hidden="true" className="h-full w-full bg-gradient-to-br from-tl to-g" />
             )}
         </div>
     );

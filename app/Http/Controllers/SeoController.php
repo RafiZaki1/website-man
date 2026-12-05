@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Program;
 use Illuminate\Http\Response;
 
 /**
@@ -31,6 +32,9 @@ class SeoController extends Controller
         if (config('site.indexable')) {
             foreach (self::PAGES as $path => $freq) {
                 $urls[] = ['loc' => $path, 'changefreq' => $freq];
+            }
+            foreach (Program::withDetailPage() as $program) {
+                $urls[] = ['loc' => "/program/{$program->slug}", 'lastmod' => $program->updated_at];
             }
             foreach (Page::where('is_published', true)->orderBy('id')->get(['slug', 'updated_at']) as $page) {
                 $urls[] = ['loc' => "/halaman/{$page->slug}", 'lastmod' => $page->updated_at];

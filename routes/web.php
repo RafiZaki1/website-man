@@ -21,6 +21,7 @@ Route::get('/cari', fn (Request $r) => redirect()->route('posts.index', array_fi
 
 Route::get('/profil', [SiteController::class, 'profile'])->name('profile');
 Route::get('/program', [SiteController::class, 'programs'])->name('programs');
+Route::get('/program/{slug}', [SiteController::class, 'program'])->where('slug', '[a-z0-9-]+')->name('programs.show');
 Route::get('/galeri', [SiteController::class, 'gallery'])->name('gallery');
 Route::get('/majalah', [SiteController::class, 'magazines'])->name('magazines');
 Route::get('/perpustakaan', [SiteController::class, 'library'])->name('library');

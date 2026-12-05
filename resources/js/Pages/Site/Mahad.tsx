@@ -27,7 +27,7 @@ export default function Mahad({ page, section, posts }: Props) {
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12">
                     <section aria-labelledby="about-t" className="lg:col-span-8">
                         <h2 id="about-t" className="h-section">Tentang ma'had</h2>
-                        {page?.body ? <div className="prose-article mt-6" dangerouslySetInnerHTML={{ __html: page.body }} /> : <p className="mt-4 text-m">[Profil Ma'had belum tersedia]</p>}
+                        {page?.body && <div className="prose-article mt-6" dangerouslySetInnerHTML={{ __html: page.body }} />}
                     </section>
                     {/* Side rail keeps the registration step in view while the profile is read. */}
                     <aside aria-labelledby="join-t" className="lg:col-span-4">

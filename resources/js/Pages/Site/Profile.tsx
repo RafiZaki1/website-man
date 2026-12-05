@@ -52,7 +52,7 @@ export default function Profile({ sambutan, profil, sejarah, head }: Props) {
                             ) : p.body ? (
                                 <div className="prose-article prose-reading mt-8" dangerouslySetInnerHTML={{ __html: p.body }} />
                             ) : (
-                                <p className="mt-6 text-m">[Isi belum tersedia]</p>
+                                null
                             )}
                         </section>
                     ))}
@@ -92,7 +92,7 @@ function Letter({ body, head, photo }: { body: string | null; head: Props['head'
                         <blockquote className="relative text-lg font-bold leading-snug text-d sm:text-xl">{head.quote}</blockquote>
                     </figure>
                 )}
-                {body ? <div className="prose-article prose-reading letter mt-8" dangerouslySetInnerHTML={{ __html: body }} /> : <p className="mt-6 text-m">[Isi belum tersedia]</p>}
+                {body ? <div className="prose-article prose-reading letter mt-8" dangerouslySetInnerHTML={{ __html: body }} /> : null}
                 {head.name && (
                     <p className="mt-10 border-t border-ln pt-6 text-d">
                         <span className="block text-m">Salam hangat,</span>

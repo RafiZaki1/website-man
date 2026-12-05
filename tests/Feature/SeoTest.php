@@ -40,7 +40,7 @@ it('opens robots.txt and fills the sitemap on the real domain', function () {
     expect($locs)->toContain('https://man2mojokerto.sch.id/prestasi')
         ->toContain("https://man2mojokerto.sch.id/berita/{$post->slug}")
         ->toContain('https://man2mojokerto.sch.id/halaman/sejarah')
-        ->and($locs->count())->toBe(count(\App\Http\Controllers\SeoController::PAGES) + \App\Models\Page::where('is_published', true)->count() + Post::published()->count());
+        ->and($locs->count())->toBe(count(\App\Http\Controllers\SeoController::PAGES) + \App\Models\Program::withDetailPage()->count() + \App\Models\Page::where('is_published', true)->count() + Post::published()->count());
 });
 
 it('gives each page a canonical path, keeping only the news filters', function () {

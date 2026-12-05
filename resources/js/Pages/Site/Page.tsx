@@ -47,7 +47,7 @@ export default function SitePage({ page, others = [], timeline = [] }: Props) {
                     )}
                     {timeline.length > 0 && <h2 className="mb-5 border-t border-ln pt-8 text-xs font-bold uppercase tracking-[0.14em] text-p">Kisah lengkap</h2>}
 
-                    {body.html ? <ArticleBody html={body.html} /> : <p className="text-m">[Isi halaman belum tersedia]</p>}
+                    {body.html && <ArticleBody html={body.html} />}
                 </div>
 
                 <aside aria-label="Navigasi halaman" className="space-y-8 lg:sticky lg:top-6 lg:self-start">

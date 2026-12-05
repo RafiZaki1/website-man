@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Program;
 use App\Models\Redirect;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Http\Kernel;
@@ -92,6 +93,9 @@ class ExportStaticSite extends Command
             '/mahad' => 'mahad.html',
         ];
 
+        foreach (Program::withDetailPage()->pluck('slug') as $slug) {
+            $pages["/program/{$slug}"] = "program/{$slug}.html";
+        }
         foreach (Page::where('is_published', true)->pluck('slug') as $slug) {
             $pages["/halaman/{$slug}"] = "halaman/{$slug}.html";
         }

@@ -13,6 +13,7 @@ use App\Models\Post;
 use App\Models\Program;
 use App\Models\Staff;
 use App\Support\Media;
+use App\Support\Placeholder;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -25,8 +26,11 @@ class SiteController extends Controller
     protected function page(string $slug): ?array
     {
         $page = Page::where('slug', $slug)->where('is_published', true)->first();
+        if (! $page) {
+            return null;
+        }
 
-        return $page?->only(['title', 'slug', 'summary', 'body']);
+        return [...$page->only(['title', 'slug']), 'summary' => Placeholder::text($page->summary), 'body' => Placeholder::strip($page->body)];
     }
 
     public function page_show(string $slug): Response
@@ -34,7 +38,7 @@ class SiteController extends Controller
         $page = Page::where('slug', $slug)->where('is_published', true)->firstOrFail();
 
         return Inertia::render('Site/Page', [
-            'page' => [...$page->only(['title', 'slug', 'summary', 'body', 'meta_description']), 'image' => Media::url($page->image)],
+            'page' => [...$page->only(['title', 'slug', 'meta_description']), 'summary' => Placeholder::text($page->summary), 'body' => Placeholder::strip($page->body), 'image' => Media::url($page->image)],
             'others' => Page::where('is_published', true)->where('id', '!=', $page->id)->orderBy('id')->get(['title', 'slug'])->all(),
             // The history page opens with the same founding timeline the home page shows.
             'timeline' => $slug === 'sejarah' ? (HomeSection::where('key', 'profile')->first()?->config['timeline'] ?? []) : [],
@@ -78,9 +82,42 @@ class SiteController extends Controller
 
     public function programs(): Response
     {
+        $card = fn (Program $p) => [
+            'title' => $p->title,
+            'slug' => $p->slug,
+            'summary' => Placeholder::text($p->description),
+            'icon' => $p->icon,
+            'url' => $p->url,
+            // The detail page exists once there is something to read on it.
+            'has_page' => $p->hasDetailPage(),
+        ];
+        $active = Program::where('is_active', true)->orderBy('sort')->get();
+
         return Inertia::render('Site/Programs', [
-            'unggulan' => Program::where('type', 'unggulan')->where('is_active', true)->orderBy('sort')->get(['title', 'slug', 'description', 'url']),
-            'bidang' => Program::where('type', 'bidang')->where('is_active', true)->orderBy('sort')->get(['title', 'slug', 'description', 'url']),
+            'unggulan' => $active->where('type', 'unggulan')->map($card)->values(),
+            'bidang' => $active->where('type', 'bidang')->map($card)->values(),
+        ]);
+    }
+
+    public function program(string $slug): Response
+    {
+        $program = Program::where('slug', $slug)->where('is_active', true)->firstOrFail();
+        $body = Placeholder::strip($program->body);
+        $related = $program->relatedPosts();
+        abort_if(! $body && $related->isEmpty(), 404);
+
+        return Inertia::render('Site/Program', [
+            'program' => [
+                'title' => $program->title,
+                'type' => $program->type,
+                'summary' => Placeholder::text($program->description),
+                'body' => $body,
+                'icon' => $program->icon,
+                'image' => Media::url($program->image),
+                'url' => $program->url,
+            ],
+            'related' => $related->map->toCard()->all(),
+            'others' => Program::where('is_active', true)->whereKeyNot($program->id)->orderBy('type', 'desc')->orderBy('sort')->get(['title', 'slug']),
         ]);
     }
 

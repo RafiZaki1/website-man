@@ -12,7 +12,7 @@ export default function Library({ about, categories, config }: Props) {
             <Catalog s={{ key: 'library', title: 'Taman Baca Digital', subtitle: 'Kategori disusun menurut klasifikasi Dewey (DDC).', config: { ...config, about_label: undefined, about_url: undefined }, data: { items: categories } }} />
             <div className="container-site py-12 sm:py-16">
                 <h2 className="h-section">{about?.title ?? 'Tentang perpustakaan'}</h2>
-                {about?.body ? <div className="prose-article mt-6" dangerouslySetInnerHTML={{ __html: about.body }} /> : <p className="mt-4 text-m">[Profil perpustakaan belum tersedia]</p>}
+                {about?.body && <div className="prose-article mt-6" dangerouslySetInnerHTML={{ __html: about.body }} />}
             </div>
         </PublicLayout>
     );

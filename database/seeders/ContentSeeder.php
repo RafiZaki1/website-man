@@ -170,12 +170,26 @@ class ContentSeeder extends Seeder
 
     protected function programs(): void
     {
-        $unggulan = ["Madrasah Berbasis Ma'had", 'Madrasah Plus Keterampilan', 'Madrasah Riset', 'Madrasah Digital', 'Madrasah Adiwiyata'];
-        foreach ($unggulan as $i => $title) {
-            Program::firstOrCreate(['slug' => Str::slug($title)], ['type' => 'unggulan', 'title' => $title, 'sort' => $i]);
+        // Names come from the official site's menu. Descriptions were never published there, so they stay empty
+        // (see DATA_YANG_DIBUTUHKAN.md); keywords only pick related news by title or summary.
+        $unggulan = [
+            ["Madrasah Berbasis Ma'had", 'book', "ma'had,asrama,tahfidz,pesantren"],
+            ['Madrasah Plus Keterampilan', 'settings', 'keterampilan'],
+            ['Madrasah Riset', 'search', 'riset,penelitian'],
+            ['Madrasah Digital', 'globe', 'madrasah digital'],
+            ['Madrasah Adiwiyata', 'leaf', 'adiwiyata,lingkungan hidup'],
+        ];
+        foreach ($unggulan as $i => [$title, $icon, $keywords]) {
+            Program::updateOrCreate(['slug' => Str::slug($title)], ['type' => 'unggulan', 'title' => $title, 'icon' => $icon, 'keywords' => $keywords, 'sort' => $i]);
         }
-        foreach (['Bidang Kesiswaan', 'Bidang Sarana dan Prasarana', 'Bidang Kurikulum', 'Bidang Humas'] as $i => $title) {
-            Program::firstOrCreate(['slug' => Str::slug($title)], ['type' => 'bidang', 'title' => $title, 'sort' => $i]);
+        $bidang = [
+            ['Bidang Kesiswaan', 'users', 'OSIM,ekstrakurikuler,pramuka,PMR,paskibra'],
+            ['Bidang Sarana dan Prasarana', 'school', 'renovasi,pembangunan,sarana'],
+            ['Bidang Kurikulum', 'clipboard', 'kurikulum,agenda akademik'],
+            ['Bidang Humas', 'news', 'Media FAST,majalah'],
+        ];
+        foreach ($bidang as $i => [$title, $icon, $keywords]) {
+            Program::updateOrCreate(['slug' => Str::slug($title)], ['type' => 'bidang', 'title' => $title, 'icon' => $icon, 'keywords' => $keywords, 'sort' => $i]);
         }
     }
 

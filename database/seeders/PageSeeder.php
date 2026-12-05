@@ -6,7 +6,8 @@ use App\Models\Page;
 use Illuminate\Database\Seeder;
 
 /**
- * Static pages. Text marked [placeholder] was empty on the official site and needs the madrasah's input.
+ * Static pages. Details the official site never published (library hours, ma'had fees) are listed in
+ * DATA_YANG_DIBUTUHKAN.md instead of being written here.
  */
 class PageSeeder extends Seeder
 {
@@ -88,7 +89,7 @@ class PageSeeder extends Seeder
                 .'<li><strong>Mei 2026</strong>: Forum Kaur TU MAN/MTsN Mojokerto Raya melakukan studi tiru layanan PTSP terintegrasi ZI ke MAN Kota Surabaya.</li></ul>'
                 .'<h2>Enam area perubahan</h2><ol><li>Manajemen perubahan</li><li>Penataan tata laksana</li><li>Penataan sistem manajemen SDM</li><li>Penguatan akuntabilitas kinerja</li><li>Penguatan pengawasan</li><li>Peningkatan kualitas pelayanan publik</li></ol>'
                 .'<p>Masyarakat dapat menyampaikan pengaduan dan saran melalui layanan pengaduan di halaman <a href="/halaman/standar-pelayanan-publik">Standar Pelayanan Publik</a>.</p>'
-                .'<p>Sumber: <a href="https://man2mojokerto.sch.id/?s=zona+integritas">berita Humas MAN 2 Mojokerto</a>.</p>',
+                ,
             ],
             'tentang-perpustakaan' => [
                 'Tentang Perpustakaan',
@@ -96,8 +97,7 @@ class PageSeeder extends Seeder
                 '<p>Perpustakaan MAN 2 Mojokerto melayani siswa, guru, dan karyawan dengan koleksi cetak dan koleksi digital. Sejak 2021 perpustakaan mengembangkan layanan perpustakaan digital, yang dipaparkan dalam visitasi Madrasah Digital, dan kini dapat diakses melalui Taman Baca Digital dengan dua belas kategori bacaan.</p>'
                 .'<h2>Layanan</h2><ul><li>Peminjaman dan pengembalian buku (termasuk dalam 36 standar pelayanan publik madrasah)</li><li>Ruang baca dan referensi untuk tugas serta riset siswa</li><li>Taman Baca Digital: bacaan daring per kategori, dapat dibuka dari rumah</li><li>Informasi melalui majalah cetak, Majalah FAST digital, dan majalah dinding</li></ul>'
                 .'<h2>Catatan kegiatan</h2><ul><li><strong>2021</strong>: kepala perpustakaan mengikuti penyusunan modul pustakawan dan pelatihan digital library.</li><li><strong>Desember 2021</strong>: perpustakaan digital ditampilkan dalam visitasi Madrasah Digital.</li><li><strong>Juni 2022</strong>: perpustakaan menerima hibah buku dari Pemimpin Redaksi Media Guru.</li></ul>'
-                .'<p>[placeholder: jam layanan dan tata tertib peminjaman, mohon dilengkapi petugas perpustakaan.]</p>'
-                .'<p>Sumber: <a href="https://man2mojokerto.sch.id/?s=perpustakaan">berita Humas MAN 2 Mojokerto</a>.</p>',
+                ,
             ],
             'mahad-fazat' => [
                 "Ma'had Fazat",
@@ -105,8 +105,7 @@ class PageSeeder extends Seeder
                 "<p>Ma'had Fazat adalah asrama santri MAN 2 Mojokerto, wujud program madrasah berbasis pesantren dalam program 5 M yang dicanangkan kepala madrasah. Gedung asrama dibangun melalui pembiayaan SBSN dan diresmikan pada Desember 2021.</p>"
                 ."<h2>Program santri</h2><ul><li><strong>Tahfidz Al-Qur'an</strong>: setoran hafalan terbimbing, dengan ujian terbuka tahfidz. Pada April 2023 ujian diikuti 41 siswa dengan hafalan 1 sampai 30 juz.</li><li><strong>Pengabdian masyarakat</strong>: diklat calon guru TPQ (Januari 2023) agar lulusan siap mengajar di lingkungannya.</li></ul>"
                 ."<h2>Fasilitas</h2><p>Gedung asrama santri dan aula Ma'had Fazat, yang juga dipakai untuk kegiatan madrasah dan Kemenag. Aula ini menjadi tempat berbagai acara seperti peluncuran Mojokerto Guyub (Juni 2023) dan pembinaan Zona Integritas (Februari 2025).</p>"
-                ."<p>[placeholder: kuota santri, biaya, dan alur pendaftaran asrama, mohon dilengkapi pengelola ma'had.]</p>"
-                ."<p>Sumber: <a href=\"https://man2mojokerto.sch.id/?s=mahad\">berita Humas MAN 2 Mojokerto</a>.</p>",
+
             ],
         ];
 
